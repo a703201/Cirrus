@@ -43,6 +43,8 @@ export class AppStore {
 
   private context: common.UIAbilityContext | undefined = undefined;
   private readonly repo: WeatherRepository = new WeatherRepository();
+  private weatherRequestId: number = 0;
+  private searchRequestId: number = 0;
 
   async init(context: common.UIAbilityContext): Promise<void> {
     this.context = context;
@@ -109,28 +111,48 @@ export class AppStore {
     return this.settings.language;
   }
 
-  async refresh(): Promise<void> {
+  async refresh(forceRefresh: boolean = false): Promise<void> {
+    const requestId: number = ++this.weatherRequestId;
     const loc: LocationInfo | undefined = this.currentLocation();
     if (!loc) {
+      this.weather = undefined;
+      this.error = '';
+      this.loading = false;
+      this.refreshing = false;
       return;
     }
+    const lang: string = this.resolveLang();
+    const sourceId: string = this.settings.sourceId;
     this.loading = this.weather === undefined;
     this.refreshing = true;
     this.error = '';
     try {
-      this.weather = await this.repo.getWeather(loc, this.resolveLang(), this.settings.sourceId);
-      await NotificationUtil.publishAlerts(this.weather);
-      await NotificationUtil.publishDailySummary(this.weather);
+      const data: WeatherData = await this.repo.getWeather(loc, lang, sourceId, forceRefresh);
+      if (requestId !== this.weatherRequestId || this.currentId !== loc.id ||
+        this.settings.sourceId !== sourceId || this.resolveLang() !== lang) {
+        return;
+      }
+      this.weather = data;
+      await NotificationUtil.publishAlerts(data);
+      await NotificationUtil.publishDailySummary(data);
     } catch (e) {
-      this.error = `${e}`;
-      Log.e(`refresh failed: ${this.error}`);
+      if (requestId === this.weatherRequestId && this.currentId === loc.id &&
+        this.settings.sourceId === sourceId && this.resolveLang() === lang) {
+        this.error = `${e}`;
+        Log.e(`refresh failed: ${this.error}`);
+      }
     } finally {
-      this.loading = false;
-      this.refreshing = false;
+      if (requestId === this.weatherRequestId) {
+        this.loading = false;
+        this.refreshing = false;
+      }
     }
   }
 
   async selectLocation(id: string): Promise<void> {
+    if (!this.locations.some((loc: LocationInfo) => loc.id === id)) {
+      return;
+    }
     if (id === this.currentId) {
       return;
     }
@@ -161,12 +183,27 @@ export class AppStore {
       };
       const existing: LocationInfo | undefined =
         this.locations.find((l: LocationInfo) => l.id === loc.id);
-      if (!existing) {
+      let locationChanged: boolean = false;
+      if (existing) {
+        locationChanged = Math.abs(existing.latitude - loc.latitude) > 0.00001 ||
+          Math.abs(existing.longitude - loc.longitude) > 0.00001 || existing.timezone !== loc.timezone;
+        await rdbStore.updateLocation(loc);
+        if (locationChanged) {
+          await rdbStore.clearWeather(loc.id);
+          this.weather = undefined;
+        }
+        await this.reloadLocations();
+        await this.syncLocations();
+      } else {
         await rdbStore.addLocation(loc);
         await this.reloadLocations();
         await this.syncLocations();
       }
-      await this.selectLocation(loc.id);
+      if (this.currentId === loc.id) {
+        await this.refresh(true);
+      } else {
+        await this.selectLocation(loc.id);
+      }
     } catch (e) {
       this.error = `${e}`;
       Log.e(`useCurrentLocation failed: ${this.error}`);
@@ -240,24 +277,39 @@ export class AppStore {
   }
 
   async searchLocations(query: string): Promise<void> {
-    if (query.length === 0) {
+    const requestId: number = ++this.searchRequestId;
+    const normalizedQuery: string = query.trim();
+    if (normalizedQuery.length === 0) {
       this.searchResults = [];
+      this.searching = false;
       return;
     }
+    const lang: string = this.resolveLang();
+    const sourceId: string = this.settings.sourceId;
     this.searching = true;
     try {
-      const list: LocationInfo[] = await this.repo.search(query, this.resolveLang(), this.settings.sourceId);
-      this.searchResults = this.rankAndClean(list, query);
+      const list: LocationInfo[] = await this.repo.search(normalizedQuery, lang, sourceId);
+      if (requestId !== this.searchRequestId || this.settings.sourceId !== sourceId ||
+        this.resolveLang() !== lang) {
+        return;
+      }
+      this.searchResults = this.rankAndClean(list, normalizedQuery);
     } catch (e) {
-      this.error = `${e}`;
-      Log.e(`search failed: ${this.error}`);
+      if (requestId === this.searchRequestId) {
+        this.error = `${e}`;
+        Log.e(`search failed: ${this.error}`);
+      }
     } finally {
-      this.searching = false;
+      if (requestId === this.searchRequestId) {
+        this.searching = false;
+      }
     }
   }
 
   clearSearch(): void {
+    this.searchRequestId++;
     this.searchResults = [];
+    this.searching = false;
   }
 
   async addLocation(loc: LocationInfo): Promise<void> {
@@ -280,8 +332,18 @@ export class AppStore {
       }
     }
     if (id === this.currentId || this.currentLocation() === undefined) {
-      this.currentId = this.locations.length > 0 ? this.locations[0].id : '';
-      await this.refresh();
+      if (this.locations.length > 0) {
+        this.currentId = this.locations[0].id;
+        this.weather = undefined;
+        await this.refresh(true);
+      } else {
+        this.weatherRequestId++;
+        this.currentId = '';
+        this.weather = undefined;
+        this.error = '';
+        this.loading = false;
+        this.refreshing = false;
+      }
     }
   }
 
@@ -314,6 +376,11 @@ export class AppStore {
     const sourceChanged: boolean = next.sourceId !== this.settings.sourceId;
     const keyChanged: boolean = next.qweatherApiKey !== this.settings.qweatherApiKey;
     const languageChanged: boolean = next.language !== this.settings.language;
+    if (languageChanged || sourceChanged || keyChanged) {
+      this.searchRequestId++;
+      this.searching = false;
+      this.searchResults = [];
+    }
     this.settings = next;
     QWeatherConfig.setApiKey(next.qweatherApiKey);
     themeModel.themeMode = next.theme;
@@ -324,7 +391,7 @@ export class AppStore {
     }
     await settingsStore.save(next);
     await distributedStore.putSettings(next);
-    if (sourceChanged || keyChanged) {
+    if (sourceChanged || keyChanged || languageChanged) {
       this.weather = undefined;
       await this.refresh();
     }

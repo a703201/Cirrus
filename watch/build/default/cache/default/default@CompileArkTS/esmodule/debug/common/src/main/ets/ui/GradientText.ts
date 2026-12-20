@@ -9,6 +9,7 @@ export class GradientText extends ViewV2 {
         this.initParam("fontWeight", (params && "fontWeight" in params) ? params.fontWeight : FontWeight.Lighter);
         this.initParam("colors", (params && "colors" in params) ? params.colors : ['#F59E0B', '#3B82F6']);
         this.initParam("flip", (params && "flip" in params) ? params.flip : true);
+        this.flipTransition = new NumericTextTransition({ enableBlur: true });
         this.finalizeConstruction();
     }
     public resetStateVarsOnReuse(params: Object): void {
@@ -28,32 +29,19 @@ export class GradientText extends ViewV2 {
     readonly colors: ResourceColor[];
     @Param
     readonly flip: boolean;
-    /**
-     * `LinearGradientStyle` expects color stops `[ResourceColor, number][]` (color + position
-     * weight in 0..1), not a bare `ResourceColor[]`. Build evenly spaced stops from the colors.
-     */
-    private gradientStops(): Array<[
-        ResourceColor,
-        number
-    ]> {
-        const stops: Array<[
-            ResourceColor,
-            number
-        ]> = [];
-        const n: number = this.colors.length;
-        for (let i = 0; i < n; i++) {
-            const weight: number = n > 1 ? i / (n - 1) : 0;
-            stops.push([this.colors[i], weight]);
-        }
-        return stops;
+    // 翻牌 transition 复用同一实例，避免 build 重跑时反复 new 卡在 blur 中间态。
+    private flipTransition: NumericTextTransition;
+    /** 主色 = colors 首色；单色实心填充，规避 shaderStyle 真机描边 bug。 */
+    private inkColor(): ResourceColor {
+        return this.colors.length > 0 ? this.colors[0] : '#111417';
     }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.text);
             Text.fontSize(this.fontSize);
             Text.fontWeight(this.fontWeight);
-            Text.contentTransition(this.flip ? new NumericTextTransition({ enableBlur: true }) : undefined);
-            Text.shaderStyle(new LinearGradientStyle({ colors: this.gradientStops(), direction: GradientDirection.Bottom }));
+            Text.fontColor(this.inkColor());
+            Text.contentTransition(this.flip ? this.flipTransition : undefined);
         }, Text);
         Text.pop();
     }

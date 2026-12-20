@@ -1,0 +1,5310 @@
+{
+  "target": "weather-app",
+  "files": [
+    {
+      "file": "weather-app\\hvigorfile.ts",
+      "importedModules": [
+        "@ohos/hvigor-ohos-plugin"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\BuildProfile.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\hvigorfile.ts",
+      "importedModules": [
+        "@ohos/hvigor-ohos-plugin"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\common\\Index.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\models\\Settings.ts",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\models\\WeatherData.ts",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\models\\WmoCode.ts",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\AnimatedNumber.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          13,
+          19
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\DesignTokens.ets",
+      "importedModules": [
+        "@kit.ArkUI"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\GradientText.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          25,
+          31
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\HeroInteraction.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\MaterialUtil.ets",
+      "importedModules": [
+        "../models/Settings",
+        "../utils/Log",
+        "@kit.ArkUI"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\ThemeUtil.ets",
+      "importedModules": [
+        "../models/Settings",
+        "../utils/Log",
+        "@kit.AbilityKit"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\ui\\WeatherCard.ets",
+      "importedModules": [
+        "../models/Settings",
+        "../models/WmoCode",
+        "./DesignTokens",
+        "./GradientText",
+        "./HeroInteraction",
+        "./MaterialUtil"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {
+        "aboutToDisappear": true
+      },
+      "buildBlocks": [
+        [
+          172,
+          244
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\utils\\DateTimeUtil.ts",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\utils\\LangUtil.ts",
+      "importedModules": [
+        "./Log",
+        "@kit.LocalizationKit"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\utils\\Log.ts",
+      "importedModules": [
+        "@kit.PerformanceAnalysisKit"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\common\\src\\main\\ets\\utils\\UnitUtil.ts",
+      "importedModules": [
+        "../models/Settings"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\BuildProfile.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\hvigorfile.ts",
+      "importedModules": [
+        "@ohos/hvigor-ohos-plugin"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\data\\Index.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\local\\CacheStore.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\local\\DistributedStore.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.ArkData",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\local\\RdbStore.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.ArkData",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "relationalStore-getRdbStore",
+          "api": "relationalStore.getRdbStore",
+          "method": "getRdbStore",
+          "module": "@kit.ArkData",
+          "line": 30,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\local\\SettingsStore.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.ArkData",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "preferences-getPreferences",
+          "api": "preferences.getPreferences",
+          "method": "getPreferences",
+          "module": "@kit.ArkData",
+          "line": 23,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\location\\LocationProvider.ets",
+      "importedModules": [
+        "@kit.LocationKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "geoLocationManager-getCurrentLocation",
+          "api": "geoLocationManager.getCurrentLocation",
+          "method": "getCurrentLocation",
+          "module": "@kit.LocationKit",
+          "line": 10,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "geoLocationManager-getCurrentLocation",
+          "api": "geoLocationManager.getCurrentLocation",
+          "method": "getCurrentLocation",
+          "module": "@kit.LocationKit",
+          "line": 15,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\repository\\WeatherRepository.ets",
+      "importedModules": [
+        "../local/RdbStore",
+        "../sources/registry",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\scheduler\\RefreshScheduler.ets",
+      "importedModules": [
+        "@kit.BackgroundTasksKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\OpenMeteoSource.ets",
+      "importedModules": [
+        "./WeatherSource",
+        "@kit.NetworkKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "http-createHttp",
+          "api": "http.createHttp",
+          "method": "createHttp",
+          "module": "@kit.NetworkKit",
+          "line": 145,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\QWeatherCodes.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\QWeatherConfig.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\QWeatherSource.ets",
+      "importedModules": [
+        "./QWeatherCodes",
+        "./QWeatherConfig",
+        "./WeatherSource",
+        "@kit.NetworkKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "http-createHttp",
+          "api": "http.createHttp",
+          "method": "createHttp",
+          "module": "@kit.NetworkKit",
+          "line": 126,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "http-createHttp",
+          "api": "http.createHttp",
+          "method": "createHttp",
+          "module": "@kit.NetworkKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\registry.ets",
+      "importedModules": [
+        "./OpenMeteoSource",
+        "./QWeatherSource",
+        "./WeatherSource"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\data\\src\\main\\ets\\sources\\WeatherSource.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\hvigorfile.ts",
+      "importedModules": [
+        "@ohos/hvigor-ohos-plugin"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\entryability\\EntryAbility.ets",
+      "importedModules": [
+        "../push/PushService",
+        "../store/AppStore",
+        "../store/ThemeModel",
+        "../system/SystemBar",
+        "@kit.AbilityKit",
+        "@kit.ArkUI",
+        "@kit.BasicServicesKit",
+        "common",
+        "data"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": true,
+        "isWorkerFile": false
+      },
+      "lifecycle": {
+        "onCreate": true,
+        "onWindowStageCreate": true,
+        "onDestroy": true
+      },
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "UIAbility-onWindowStageCreate",
+          "api": "UIAbility.onWindowStageCreate",
+          "method": "onWindowStageCreate",
+          "module": "@kit.AbilityKit",
+          "line": 35,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "UIAbility-onCreate",
+          "api": "UIAbility.onCreate",
+          "method": "onCreate",
+          "module": "@kit.AbilityKit",
+          "line": 12,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\alerts\\AlertsPage.ets",
+      "importedModules": [
+        "../../store/AppStore",
+        "../../store/ThemeModel",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          15,
+          87
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\home\\DailyPage.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          10,
+          51
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\home\\DetailsPage.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          30,
+          70
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\home\\HomePage.ets",
+      "importedModules": [
+        "../../store/AppStore",
+        "../../store/ThemeModel",
+        "./DailyPage",
+        "./DetailsPage",
+        "./HourlyPage",
+        "./MinutelyPage",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          25,
+          155
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\home\\HourlyPage.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          9,
+          48
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\home\\MinutelyPage.ets",
+      "importedModules": [
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          28,
+          72
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\locations\\LocationsPage.ets",
+      "importedModules": [
+        "../../store/AppStore",
+        "../../store/ThemeModel",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          24,
+          178
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\settings\\PrivacyView.ets",
+      "importedModules": [
+        "../../store/ThemeModel",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          14,
+          40
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\settings\\SettingsPage.ets",
+      "importedModules": [
+        "../../store/AppStore",
+        "../../store/ThemeModel",
+        "@kit.ArkUI",
+        "common",
+        "data"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": true,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          39,
+          178
+        ],
+        [
+          407,
+          452
+        ]
+      ],
+      "usages": [
+        {
+          "apiId": "promptAction-showToast",
+          "api": "promptAction.showToast",
+          "method": "showToast",
+          "module": "@kit.ArkUI",
+          "line": 386,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "promptAction-showToast",
+          "api": "promptAction.showToast",
+          "method": "showToast",
+          "module": "@kit.ArkUI",
+          "line": 393,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "promptAction-showToast",
+          "api": "promptAction.showToast",
+          "method": "showToast",
+          "module": "@kit.ArkUI",
+          "line": 397,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "promptAction-showToast",
+          "api": "promptAction.showToast",
+          "method": "showToast",
+          "module": "@kit.ArkUI",
+          "line": 403,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\tv\\TvHome.ets",
+      "importedModules": [
+        "../../store/AppStore",
+        "../../store/ThemeModel",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          17,
+          73
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\widget\\WeatherForm.ets",
+      "importedModules": [],
+      "flags": {
+        "hasEntry": true,
+        "hasComponent": true,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [
+        [
+          20,
+          84
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\features\\widget\\WeatherFormAbility.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.BasicServicesKit",
+        "@kit.FormKit",
+        "@kit.LocalizationKit",
+        "common",
+        "data"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\notify\\NotificationUtil.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.NotificationKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+      "importedModules": [
+        "../features/alerts/AlertsPage",
+        "../features/home/HomePage",
+        "../features/locations/LocationsPage",
+        "../features/settings/PrivacyView",
+        "../features/settings/SettingsPage",
+        "../features/tv/TvHome",
+        "../store/AppStore",
+        "../store/ThemeModel",
+        "../store/UiState",
+        "../system/SystemBar",
+        "@kit.ArkUI",
+        "@kit.BasicServicesKit",
+        "@kit.UIDesignKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": true,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {
+        "aboutToAppear": true,
+        "aboutToDisappear": true
+      },
+      "buildBlocks": [
+        [
+          228,
+          246
+        ]
+      ],
+      "usages": [
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 20,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 33,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 34,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 35,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 36,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 37,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 39,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 41,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 44,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 49,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 50,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 54,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 55,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 56,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 57,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 60,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 61,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 62,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 66,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 67,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 79,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 87,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 88,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 89,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 90,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 91,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 93,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 94,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 96,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 98,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 99,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 100,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 104,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 105,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 106,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 107,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 111,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 112,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 116,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 117,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 118,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 119,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 120,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 125,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 128,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 131,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 132,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 136,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 137,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 141,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 142,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 147,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 152,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 153,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 154,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 155,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 157,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 167,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 170,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 171,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 174,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 177,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 178,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 179,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 181,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 191,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 194,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 195,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 198,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 201,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 202,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 203,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 205,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 215,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 218,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 219,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 222,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 228,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 229,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 230,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 232,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 233,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 234,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 236,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 239,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 240,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 241,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 242,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 243,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsNavigation",
+          "api": "HdsNavigation",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 244,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 20,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 33,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 34,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 35,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 36,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 37,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 39,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 41,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 44,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 49,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 50,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 54,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 55,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 56,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 57,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 60,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 61,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 62,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 66,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 67,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 79,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 87,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 88,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 89,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 90,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 91,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 93,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 94,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 96,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 98,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 99,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 100,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 104,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 105,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 106,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 107,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 111,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 112,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 116,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 117,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 118,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 119,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 120,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 125,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 128,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 131,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 132,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 136,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 137,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 141,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 142,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 147,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 152,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 153,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 154,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 155,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 157,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 167,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 170,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 171,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 174,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 177,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 178,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 179,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 181,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 191,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 194,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 195,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 198,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 201,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 202,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 203,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 205,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 215,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 218,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 219,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 222,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 228,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 229,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 230,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 232,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 233,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 234,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 236,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 239,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 240,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 241,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 242,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 243,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-HdsTabs",
+          "api": "HdsTabs",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 244,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 20,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 33,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 34,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 35,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 36,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 37,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 39,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 41,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 44,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 49,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 50,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 54,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 55,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 56,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 57,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 60,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 61,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 62,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 66,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 67,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 79,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 80,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 87,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 88,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 89,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 90,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 91,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 92,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 93,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 94,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 95,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 96,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 98,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 99,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 100,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 104,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 105,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 106,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 107,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 108,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 109,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 111,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 112,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 113,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 114,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 116,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 117,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 118,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 119,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 120,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 125,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 128,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 131,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 132,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 136,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 137,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 138,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 139,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 141,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 142,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 147,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 152,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 153,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 154,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 155,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 157,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 160,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 162,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 163,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 167,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 169,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 170,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 171,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 172,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 174,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 175,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 177,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 178,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 179,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 181,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 184,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 186,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 187,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 191,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 193,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 194,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 195,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 196,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 198,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 199,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 201,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 202,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 203,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 205,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 208,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 210,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 211,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 215,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 217,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 218,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 219,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 220,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 222,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 223,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 228,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 229,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 230,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 232,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 233,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 234,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 236,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 239,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 240,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 241,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 242,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 243,
+          "inBuild": true,
+          "inBuildDirect": true
+        },
+        {
+          "apiId": "hds-hdsMaterial",
+          "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+          "method": "",
+          "module": "@kit.UIDesignKit",
+          "line": 244,
+          "inBuild": true,
+          "inBuildDirect": true
+        }
+      ]
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\push\\PushService.ets",
+      "importedModules": [
+        "@kit.PushKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\store\\AppStore.ets",
+      "importedModules": [
+        "../notify/NotificationUtil",
+        "./ThemeModel",
+        "@kit.AbilityKit",
+        "@kit.LocalizationKit",
+        "common",
+        "data"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\store\\ThemeModel.ets",
+      "importedModules": [
+        "@kit.ArkUI",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\store\\UiState.ets",
+      "importedModules": [
+        "@kit.ArkUI"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\entry\\src\\main\\ets\\system\\SystemBar.ets",
+      "importedModules": [
+        "@kit.ArkUI",
+        "@kit.BasicServicesKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\watch\\hvigorfile.ts",
+      "importedModules": [
+        "@ohos/hvigor-ohos-plugin"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {},
+      "buildBlocks": [],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\watch\\src\\main\\ets\\pages\\WatchHome.ets",
+      "importedModules": [
+        "@kit.LocalizationKit",
+        "common",
+        "data"
+      ],
+      "flags": {
+        "hasEntry": true,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": false,
+        "isWorkerFile": false
+      },
+      "lifecycle": {
+        "aboutToAppear": true
+      },
+      "buildBlocks": [
+        [
+          33,
+          43
+        ]
+      ],
+      "usages": []
+    },
+    {
+      "file": "weather-app\\watch\\src\\main\\ets\\watchability\\WatchAbility.ets",
+      "importedModules": [
+        "@kit.AbilityKit",
+        "@kit.ArkUI",
+        "@kit.BasicServicesKit",
+        "common"
+      ],
+      "flags": {
+        "hasEntry": false,
+        "hasComponent": false,
+        "hasCustomDialog": false,
+        "hasAbility": true,
+        "isWorkerFile": false
+      },
+      "lifecycle": {
+        "onCreate": true,
+        "onWindowStageCreate": true
+      },
+      "buildBlocks": [],
+      "usages": [
+        {
+          "apiId": "UIAbility-onWindowStageCreate",
+          "api": "UIAbility.onWindowStageCreate",
+          "method": "onWindowStageCreate",
+          "module": "@kit.AbilityKit",
+          "line": 11,
+          "inBuild": false,
+          "inBuildDirect": false
+        },
+        {
+          "apiId": "UIAbility-onCreate",
+          "api": "UIAbility.onCreate",
+          "method": "onCreate",
+          "module": "@kit.AbilityKit",
+          "line": 7,
+          "inBuild": false,
+          "inBuildDirect": false
+        }
+      ]
+    }
+  ],
+  "moduleJson5": {
+    "requestPermissions": [],
+    "deviceTypes": [
+      "default"
+    ],
+    "apiReleaseType": "",
+    "name": "common"
+  },
+  "buildProfile": {
+    "compileSdkVersion": null,
+    "compatibleSdkVersion": null,
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": "26.0.1",
+        "compatibleSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+        "targetSdkVersion": "26.0.1"
+      }
+    ]
+  },
+  "configFound": {
+    "moduleJson5": "weather-app\\common\\src\\main\\module.json5",
+    "buildProfile": "weather-app\\build-profile.json5"
+  }
+}

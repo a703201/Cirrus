@@ -157,6 +157,14 @@
       "value": "No active alerts"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "Current source has no weather alerts. Switch to QWeather in Settings to see official warnings."
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "Not supported"
+    },
+    {
       "name": "updated_at",
       "value": "Updated at"
     },

@@ -1,0 +1,3755 @@
+[
+  {
+    "severity": "ERROR",
+    "file": "weather-app\\entry\\src\\main\\ets\\features\\settings\\SettingsPage.ets",
+    "line": 0,
+    "rule": "decorator-scope",
+    "api": "状态装饰器",
+    "message": "使用了 @State/@Prop/@Link 等状态装饰器，但文件未声明 @Component",
+    "suggestion": "状态装饰器只能用于 @Component（或 @Entry）结构体；请确认组件声明。"
+  },
+  {
+    "severity": "WARNING",
+    "file": "module.json5",
+    "line": 0,
+    "rule": "permission",
+    "api": "geoLocationManager.getCurrentLocation",
+    "message": "使用了需要权限 ohos.permission.LOCATION 的 API，但 module.json5 的 requestPermissions 未声明",
+    "suggestion": "在 module.json5 的 module.requestPermissions 增加 {\"name\": \"ohos.permission.LOCATION\"}；敏感权限还需运行时申请。"
+  },
+  {
+    "severity": "WARNING",
+    "file": "module.json5",
+    "line": 0,
+    "rule": "permission",
+    "api": "geoLocationManager.getCurrentLocation",
+    "message": "使用了需要权限 ohos.permission.APPROXIMATELY_LOCATION 的 API，但 module.json5 的 requestPermissions 未声明",
+    "suggestion": "在 module.json5 的 module.requestPermissions 增加 {\"name\": \"ohos.permission.APPROXIMATELY_LOCATION\"}；敏感权限还需运行时申请。"
+  },
+  {
+    "severity": "WARNING",
+    "file": "module.json5",
+    "line": 0,
+    "rule": "permission",
+    "api": "http.createHttp",
+    "message": "使用了需要权限 ohos.permission.INTERNET 的 API，但 module.json5 的 requestPermissions 未声明",
+    "suggestion": "在 module.json5 的 module.requestPermissions 增加 {\"name\": \"ohos.permission.INTERNET\"}；敏感权限还需运行时申请。"
+  },
+  {
+    "severity": "WARNING",
+    "file": "weather-app\\common\\src\\main\\ets\\ui\\MaterialUtil.ets",
+    "line": 0,
+    "rule": "containment",
+    "api": "Tabs→TabContent",
+    "message": "检测到 Tabs 但未发现其必须的直接子组件 TabContent",
+    "suggestion": "Tabs 的直接子组件必须是 TabContent（ForEach/LazyForEach 应返回 TabContent）。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\data\\src\\main\\ets\\local\\RdbStore.ets",
+    "line": 30,
+    "rule": "api-context",
+    "api": "relationalStore.getRdbStore",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ability', 'ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 20,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 20,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 20,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 33,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 33,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 33,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 34,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 34,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 34,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 35,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 35,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 35,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 36,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 36,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 36,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 37,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 37,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 37,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 39,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 39,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 39,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 41,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 41,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 41,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 44,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 44,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 44,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 49,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 49,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 49,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 50,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 50,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 50,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 54,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 54,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 54,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 55,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 55,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 55,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 56,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 56,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 56,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 57,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 57,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 57,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 60,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 60,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 60,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 61,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 61,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 61,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 62,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 62,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 62,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 66,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 66,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 66,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 67,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 67,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 67,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 79,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 79,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 79,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 80,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 87,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 87,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 87,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 88,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 88,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 88,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 89,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 89,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 89,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 90,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 90,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 90,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 91,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 91,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 91,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 92,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 93,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 93,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 93,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 94,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 94,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 94,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 95,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 96,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 96,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 96,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 98,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 98,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 98,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 99,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 99,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 99,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 100,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 100,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 100,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 104,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 104,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 104,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 105,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 105,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 105,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 106,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 106,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 106,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 107,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 107,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 107,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 108,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 109,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 111,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 111,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 111,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 112,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 112,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 112,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 113,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 114,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 116,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 116,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 116,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 117,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 117,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 117,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 118,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 118,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 118,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 119,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 119,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 119,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 120,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 120,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 120,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 125,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 125,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 125,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 128,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 128,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 128,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 131,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 131,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 131,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 132,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 132,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 132,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 136,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 136,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 136,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 137,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 137,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 137,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 138,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 139,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 141,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 141,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 141,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 142,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 142,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 142,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 147,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 147,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 147,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 152,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 152,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 152,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 153,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 153,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 153,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 154,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 154,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 154,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 155,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 155,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 155,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 157,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 157,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 157,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 160,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 162,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 163,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 167,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 167,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 167,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 169,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 170,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 170,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 170,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 171,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 171,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 171,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 172,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 174,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 174,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 174,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 175,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 177,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 177,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 177,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 178,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 178,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 178,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 179,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 179,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 179,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 181,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 181,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 181,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 184,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 186,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 187,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 191,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 191,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 191,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 193,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 194,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 194,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 194,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 195,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 195,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 195,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 196,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 198,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 198,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 198,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 199,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 201,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 201,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 201,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 202,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 202,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 202,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 203,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 203,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 203,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 205,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 205,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 205,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 208,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 210,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 211,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 215,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 215,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 215,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 217,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 218,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 218,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 218,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 219,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 219,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 219,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 220,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 222,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 222,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 222,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "HdsNavigation",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "HdsTabs",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  },
+  {
+    "severity": "INFO",
+    "file": "weather-app\\entry\\src\\main\\ets\\pages\\Index.ets",
+    "line": 223,
+    "rule": "api-context",
+    "api": "hdsMaterial.MaterialType / hdsMaterial.MaterialLevel",
+    "message": "无法静态确定调用上下文，请确认是否在允许范围 ['ui-component']",
+    "suggestion": "可结合源码人工确认，或补充 api_matrix.json 的上下文约束。"
+  }
+]

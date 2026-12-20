@@ -1,4 +1,4 @@
-import { WeatherAlert, Tokens } from 'common';
+import { WeatherAlert, Tokens, sourceSupportsAlerts } from 'common';
 import { appStore } from '../../store/AppStore';
 import { themeModel } from '../../store/ThemeModel';
 
@@ -14,7 +14,19 @@ export struct AlertsPage {
 
   build() {
     Column({ space: 12 }) {
-      if ((appStore.weather?.alerts?.length ?? 0) === 0) {
+      if (!sourceSupportsAlerts(appStore.settings.sourceId)) {
+        Row() {
+          Text($r('app.string.alerts_unsupported'))
+            .fontSize(Tokens.FONT_BODY)
+            .fontColor(Tokens.subInk(this.dark()))
+            .lineHeight(20)
+            .layoutWeight(1)
+        }
+        .width('100%')
+        .padding(16)
+        .backgroundColor(Tokens.cardBg(this.dark()))
+        .borderRadius(Tokens.RADIUS_LG)
+      } else if ((appStore.weather?.alerts?.length ?? 0) === 0) {
         Row() {
           Text($r('app.string.no_alerts'))
             .fontSize(Tokens.FONT_BODY)

@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleName²../models/Settings¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚÆ/**
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ‘ÔrD’²hostDependencyName®hostModuleName²../models/Settings¦commonÚ&/**
  * App-level settings model (persisted via SettingsStore / Preferences).
  * Kept source-agnostic; UI reads these to drive units / theme / source / language / material tier.
  */
@@ -41,4 +41,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
   language: 'system',
   materialLevel: MaterialTier.AUTO,
   qweatherApiKey: ''
-};ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache
+};
+
+/**
+ * æ•°æ®æºæ˜¯å¦æä¾›å¤©æ°”é¢„è­¦ã€‚
+ * Open-Meteo å…¬å¼€ API æ— é¢„è­¦å­—æ®µä¹Ÿæ— é¢„è­¦ç«¯ç‚¹ï¼›å’Œé£å¤©æ°”æœ‰ /warning/nowã€‚
+ * UI æ®æ­¤åŒºåˆ†ã€Œæ— é¢„è­¦ã€ä¸ã€Œæ•°æ®æºä¸æ”¯æŒé¢„è­¦ã€ï¼Œé¿å…æ˜¾ç¤ºè¯¯å¯¼æ€§çš„ 0ã€‚
+ */
+export function sourceSupportsAlerts(sourceId: string): boolean {
+  return sourceId === 'qweather';
+}ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

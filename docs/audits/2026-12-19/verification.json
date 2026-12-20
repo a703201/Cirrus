@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-19",
+  "project": "weather-app",
+  "gitHead": "888d06db78d302bc418836d53dd548783675c19d",
+  "gitCommitPerformed": false,
+  "sdk": {
+    "compatibleSdkVersion": "26.0.0",
+    "compileSdkVersion": "26.0.1",
+    "targetSdkVersion": "26.0.1",
+    "runtimeOS": "HarmonyOS",
+    "installedSdkDisplayName": "HarmonyOS 26.0.1",
+    "installedSdkVersion": "26.0.1.130",
+    "releaseType": "Release"
+  },
+  "build": {
+    "command": "hvigorw --no-daemon --mode module -p product=default -p buildMode=debug assembleHap --analyze=normal",
+    "result": "success",
+    "tasks": 86,
+    "duration": "1 min 41 s 121 ms",
+    "modules": ["entry", "watch"],
+    "warningRecords": 35,
+    "log": "api26.0.1-build.log"
+  },
+  "mergedProfiles": {
+    "entry": {
+      "minAPIVersion": 260000026,
+      "minMinorAPIVersion": 0,
+      "minPatchAPIVersion": 0,
+      "targetAPIVersion": 260001026,
+      "targetMinorAPIVersion": 0,
+      "targetPatchAPIVersion": 1,
+      "compileSdkVersion": "26.0.1.130",
+      "apiReleaseType": "Release"
+    },
+    "watch": {
+      "minAPIVersion": 260000026,
+      "minMinorAPIVersion": 0,
+      "minPatchAPIVersion": 0,
+      "targetAPIVersion": 260001026,
+      "targetMinorAPIVersion": 0,
+      "targetPatchAPIVersion": 1,
+      "compileSdkVersion": "26.0.1.130",
+      "apiReleaseType": "Release"
+    }
+  },
+  "limitations": [
+    "本次未安装或启动新构建 HAP",
+    "未进行真实设备截图、录屏、性能和能耗测量",
+    "未使用真实和风凭据验证服务",
+    "静态扫描包含启发式误报，需结合人工复核阅读",
+    "未验证远程 Push、分布式同步和后台调度的云端链路"
+  ]
+}

@@ -1,7 +1,7 @@
 if (!("finalizeConstruction" in ViewPU.prototype)) {
     Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
 }
-import { Tokens } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
+import { Tokens, sourceSupportsAlerts } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import type { WeatherAlert } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import { appStore } from "@bundle:com.Lumio.Cirrus/entry/ets/store/AppStore";
 import { themeModel } from "@bundle:com.Lumio.Cirrus/entry/ets/store/ThemeModel";
@@ -26,7 +26,7 @@ export class AlertsPage extends ViewV2 {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             If.create();
-            if ((appStore.weather?.alerts?.length ?? 0) === 0) {
+            if (!sourceSupportsAlerts(appStore.settings.sourceId)) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create();
@@ -36,7 +36,27 @@ export class AlertsPage extends ViewV2 {
                         Row.borderRadius(Tokens.RADIUS_LG);
                     }, Row);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331676, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331659, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.fontSize(Tokens.FONT_BODY);
+                        Text.fontColor(Tokens.subInk(this.dark()));
+                        Text.lineHeight(20);
+                        Text.layoutWeight(1);
+                    }, Text);
+                    Text.pop();
+                    Row.pop();
+                });
+            }
+            else if ((appStore.weather?.alerts?.length ?? 0) === 0) {
+                this.ifElseBranchUpdateFunction(1, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Row.create();
+                        Row.width('100%');
+                        Row.padding(16);
+                        Row.backgroundColor(Tokens.cardBg(this.dark()));
+                        Row.borderRadius(Tokens.RADIUS_LG);
+                    }, Row);
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create({ "id": 50331687, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.subInk(this.dark()));
                         Text.layoutWeight(1);
@@ -46,7 +66,7 @@ export class AlertsPage extends ViewV2 {
                 });
             }
             else {
-                this.ifElseBranchUpdateFunction(1, () => {
+                this.ifElseBranchUpdateFunction(2, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         List.create({ space: 10 });
                         List.layoutWeight(1);

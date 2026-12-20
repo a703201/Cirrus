@@ -1,6 +1,6 @@
 # Cirrus（卷云）— HarmonyOS NEXT 天气应用 · 工程脚手架
 
-> 参考 Breezy Weather / Geometric Weather ｜ 平台 HarmonyOS NEXT（**API 26**，用户指定最新稳定版）
+> 参考 Breezy Weather / Geometric Weather ｜ 平台 HarmonyOS NEXT（最低兼容 **26.0.0**，编译与目标 **26.0.1**）
 > 架构：Stage 模型 + ArkUI 声明式 ｜ 设备：手机 / 平板 / 折叠屏 / PC / TV / 手表
 > 当前版本：**V1.3.2**（versionCode `10302`）｜ 变更记录见 **[CHANGELOG.md](./CHANGELOG.md)**
 

@@ -1,7 +1,7 @@
 if (!("finalizeConstruction" in ViewPU.prototype)) {
     Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
 }
-import { WeatherCard, wmoDescription, DateTimeUtil, Tokens } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
+import { WeatherCard, wmoDescription, DateTimeUtil, Tokens, sourceSupportsAlerts } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import type { SkyPalette } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import { appStore } from "@bundle:com.Lumio.Cirrus/entry/ets/store/AppStore";
 import { themeModel } from "@bundle:com.Lumio.Cirrus/entry/ets/store/ThemeModel";
@@ -40,7 +40,7 @@ export class HomePage extends ViewV2 {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Refresh.create({ refreshing: { value: this.refreshing, changeEvent: newValue => { this.refreshing = newValue; } } });
             Refresh.onRefreshing(() => {
-                appStore.refresh().then(() => {
+                appStore.refresh(true).then(() => {
                     this.refreshing = false;
                 });
             });
@@ -66,10 +66,10 @@ export class HomePage extends ViewV2 {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             If.create();
-            if (appStore.error.length > 0 && appStore.weather) {
+            if (appStore.weather && (appStore.weather.cacheState === 'stale' || appStore.error.length > 0)) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331675, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331686, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_CAPTION);
                         Text.fontColor('#E5484D');
                         Text.width('100%');
@@ -95,7 +95,7 @@ export class HomePage extends ViewV2 {
                         Column.justifyContent(FlexAlign.Center);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331674, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331685, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.subInk(this.dark()));
                     }, Text);
@@ -114,8 +114,8 @@ export class HomePage extends ViewV2 {
                                     condition: wmoDescription(appStore.weather.current.weatherCode, appStore.resolveLang()),
                                     locationName: (appStore.currentLocation()?.name ?? '').length > 0
                                         ? (appStore.currentLocation()?.name ?? '')
-                                        : { "id": 50331655, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
-                                    updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt),
+                                        : { "id": 50331661, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
+                                    updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt, appStore.weather.location.timezone, appStore.resolveLang()),
                                     weatherCode: appStore.weather.current.weatherCode,
                                     isDay: appStore.weather.current.isDay,
                                     materialTier: appStore.settings.materialLevel,
@@ -132,8 +132,8 @@ export class HomePage extends ViewV2 {
                                         condition: wmoDescription(appStore.weather.current.weatherCode, appStore.resolveLang()),
                                         locationName: (appStore.currentLocation()?.name ?? '').length > 0
                                             ? (appStore.currentLocation()?.name ?? '')
-                                            : { "id": 50331655, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
-                                        updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt),
+                                            : { "id": 50331661, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
+                                        updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt, appStore.weather.location.timezone, appStore.resolveLang()),
                                         weatherCode: appStore.weather.current.weatherCode,
                                         isDay: appStore.weather.current.isDay,
                                         materialTier: appStore.settings.materialLevel,
@@ -152,8 +152,8 @@ export class HomePage extends ViewV2 {
                                     condition: wmoDescription(appStore.weather.current.weatherCode, appStore.resolveLang()),
                                     locationName: (appStore.currentLocation()?.name ?? '').length > 0
                                         ? (appStore.currentLocation()?.name ?? '')
-                                        : { "id": 50331655, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
-                                    updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt),
+                                        : { "id": 50331661, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" },
+                                    updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt, appStore.weather.location.timezone, appStore.resolveLang()),
                                     weatherCode: appStore.weather.current.weatherCode,
                                     isDay: appStore.weather.current.isDay,
                                     materialTier: appStore.settings.materialLevel,
@@ -186,7 +186,7 @@ export class HomePage extends ViewV2 {
                         });
                     }, Row);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331691, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331750, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_HEADLINE);
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor(Tokens.ink(this.dark()));
@@ -194,9 +194,13 @@ export class HomePage extends ViewV2 {
                     }, Text);
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create(`${appStore.weather.alerts?.length ?? 0}`);
-                        Text.fontSize(Tokens.FONT_BODY);
-                        Text.fontColor((appStore.weather.alerts?.length ?? 0) > 0 ? '#E5484D' : Tokens.subInk(this.dark()));
+                        Text.create(sourceSupportsAlerts(appStore.settings.sourceId)
+                            ? `${appStore.weather.alerts?.length ?? 0}`
+                            : { "id": 50331660, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.fontSize(sourceSupportsAlerts(appStore.settings.sourceId) ? Tokens.FONT_BODY : Tokens.FONT_CAPTION);
+                        Text.fontColor(sourceSupportsAlerts(appStore.settings.sourceId)
+                            ? ((appStore.weather.alerts?.length ?? 0) > 0 ? '#E5484D' : Tokens.subInk(this.dark()))
+                            : Tokens.subInk(this.dark()));
                     }, Text);
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
@@ -215,7 +219,7 @@ export class HomePage extends ViewV2 {
                                     minutely: appStore.weather.minutely,
                                     summary: appStore.weather.minutelySummary ?? '',
                                     dark: this.dark()
-                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 85, col: 13 });
+                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 90, col: 13 });
                                 ViewV2.create(componentCall);
                                 let paramsLambda = () => {
                                     return {
@@ -243,7 +247,7 @@ export class HomePage extends ViewV2 {
                                     airQuality: appStore.weather.airQuality,
                                     unit: appStore.settings.temperatureUnit,
                                     dark: this.dark()
-                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 90, col: 13 });
+                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 95, col: 13 });
                                 ViewV2.create(componentCall);
                                 let paramsLambda = () => {
                                     return {
@@ -271,13 +275,15 @@ export class HomePage extends ViewV2 {
                                 let componentCall = new HourlyPage(this, {
                                     weather: appStore.weather,
                                     unit: appStore.settings.temperatureUnit,
+                                    lang: appStore.resolveLang(),
                                     dark: this.dark()
-                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 96, col: 13 });
+                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 101, col: 13 });
                                 ViewV2.create(componentCall);
                                 let paramsLambda = () => {
                                     return {
                                         weather: appStore.weather,
                                         unit: appStore.settings.temperatureUnit,
+                                        lang: appStore.resolveLang(),
                                         dark: this.dark()
                                     };
                                 };
@@ -287,6 +293,7 @@ export class HomePage extends ViewV2 {
                                 this.updateStateVarsOfChildByElmtId(elmtId, {
                                     weather: appStore.weather,
                                     unit: appStore.settings.temperatureUnit,
+                                    lang: appStore.resolveLang(),
                                     dark: this.dark()
                                 });
                             }
@@ -300,7 +307,7 @@ export class HomePage extends ViewV2 {
                                     unit: appStore.settings.temperatureUnit,
                                     lang: appStore.resolveLang(),
                                     dark: this.dark()
-                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 101, col: 13 });
+                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/features/home/HomePage.ets", line: 107, col: 13 });
                                 ViewV2.create(componentCall);
                                 let paramsLambda = () => {
                                     return {
@@ -333,7 +340,7 @@ export class HomePage extends ViewV2 {
                         Column.justifyContent(FlexAlign.Center);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331675, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331686, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.subInk(this.dark()));
                     }, Text);
@@ -357,7 +364,7 @@ export class HomePage extends ViewV2 {
                         Column.justifyContent(FlexAlign.Center);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331677, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331688, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.subInk(this.dark()));
                     }, Text);

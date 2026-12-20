@@ -164,7 +164,7 @@ class Index extends ViewV2 {
                 }
             });
             TabContent.tabBar({ builder: () => {
-                    this.tabBarItem.call(this, 0, { "id": 50331692, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331799, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331798, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                    this.tabBarItem.call(this, 0, { "id": 50331751, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331763, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331762, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                 } });
         }, TabContent);
         TabContent.pop();
@@ -191,7 +191,7 @@ class Index extends ViewV2 {
                 }
             });
             TabContent.tabBar({ builder: () => {
-                    this.tabBarItem.call(this, 1, { "id": 50331694, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331796, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331797, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                    this.tabBarItem.call(this, 1, { "id": 50331753, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331760, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331761, "type": 20000, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                 } });
         }, TabContent);
         TabContent.pop();
@@ -294,7 +294,7 @@ class Index extends ViewV2 {
                                     }
                                 }
                             },
-                            content: { title: { mainTitle: { "id": 50331693, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
+                            content: { title: { mainTitle: { "id": 50331752, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
                         HdsNavDestination.margin({ top: 38 });
@@ -338,7 +338,7 @@ class Index extends ViewV2 {
                                     }
                                 }
                             },
-                            content: { title: { mainTitle: { "id": 50331691, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
+                            content: { title: { mainTitle: { "id": 50331750, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
                         HdsNavDestination.margin({ top: 38 });
@@ -382,7 +382,7 @@ class Index extends ViewV2 {
                                     }
                                 }
                             },
-                            content: { title: { mainTitle: { "id": 50331684, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
+                            content: { title: { mainTitle: { "id": 50331742, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
                         HdsNavDestination.margin({ top: 38 });

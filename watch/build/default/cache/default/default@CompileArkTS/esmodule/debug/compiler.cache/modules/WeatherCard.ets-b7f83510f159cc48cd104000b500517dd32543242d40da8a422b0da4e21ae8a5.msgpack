@@ -1,13 +1,16 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\WeatherCard.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleName±../ui/WeatherCard¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚimport { TemperatureUnit, MaterialTier } from '../models/Settings';
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\WeatherCard.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ‘ÔrD’²hostDependencyName®hostModuleName±../ui/WeatherCard¦commonÚ!”import { TemperatureUnit, MaterialTier } from '../models/Settings';
+import { Tokens } from './DesignTokens';
 import { MaterialUtil } from './MaterialUtil';
 import { GradientText } from './GradientText';
 import { wmoIconKey } from '../models/WmoCode';
+import { GestureStage, HeroInteractionState, GestureMapper } from './HeroInteraction';
 
 /**
- * Hero å¤©æ°”å¡ï¼ˆå·äº‘Â·æ°”è±¡æ‹ŸçœŸï¼Œdocs/13 Â§7ï¼‰.
- * - å†…å®¹å¡é‡‡ç”¨ç¨³å®šç»ç’ƒï¼ˆImmersiveMaterial å¯¹å†…å®¹åŒºä¸ç”Ÿæ•ˆï¼‰ã€‚
- * - æ¸©åº¦ï¼šæ•°å­—ç¿»ç‰Œ + æ¸å˜å­—ï¼›å¤©æ°”å›¾æ ‡ï¼šweather-icons å­—ä½“å›¾ï¼ˆcommon mediaï¼‰ã€‚
- * - ç‰ˆå¼ï¼šåœ°ç‚¹ â†’ å¤§æ¸©åº¦+å›¾æ ‡ â†’ ç°è±¡ â†’ é«˜ä½æ¸©/ä½“æ„Ÿ â†’ æ›´æ–°æ—¶é—´ï¼ˆæ¸…æ™°è§†è§‰å±‚çº§ï¼‰ã€‚
+ * Hero å¤©æ°”å¡ï¼ˆapple-design Ã— å·äº‘Â·æ°”è±¡æ‹ŸçœŸ Ã— æ²‰æµ¸å…‰æ„Ÿäº¤äº’å±‚ï¼‰ã€‚
+ * - å­—å·å±‚çº§ï¼šåœ°ç‚¹(17 Medium) â†’ å¤§æ¸©åº¦(84 Light) â†’ ç°è±¡(16) â†’ é«˜ä½æ¸©/ä½“æ„Ÿ(13)ï¼›
+ * - æè´¨ï¼šå†…å®¹é¢ lighter åŠé€æ˜ï¼›æ·±è‰²æ¨¡å¼è‡ªåŠ¨æ¢æ·±è‰²åŠé€æ˜ï¼›
+ * - äº¤äº’ï¼šå…‰éšæŒ‡åŠ¨ï¼ˆå¾„å‘å…‰æ–‘è·Ÿéšè§¦ç‚¹ï¼‰+ æœ‰é™éçº¿æ€§å½¢å˜ + å›å¼¹ï¼Œ
+ *   çŠ¶æ€è®¡ç®—å…¨éƒ¨å§”æ‰˜ç»™ HeroInteractionState / GestureMapperï¼Œæœ¬ç»„ä»¶åªæ¶ˆè´¹ã€‚
  */
 @ComponentV2
 export struct WeatherCard {
@@ -22,6 +25,20 @@ export struct WeatherCard {
   @Param high: number = -999;
   @Param low: number = -999;
   @Param apparent: number = -999;
+  @Param dark: boolean = false;
+
+  @Local interaction: HeroInteractionState = new HeroInteractionState();
+  @Local cardWidth: number = 1;
+  @Local cardHeight: number = 1;
+
+  private stage: GestureStage = GestureStage.IDLE;
+  private startY: number = 0;
+  private returnTimer: number = -1;
+  // 16ms å¸§èŠ‚æµï¼šMove é«˜é¢‘äº‹ä»¶å…ˆç¼“å­˜ï¼ŒæŒ‰å¸§èŠ‚å¥åˆå¹¶æˆä¸€æ¬¡çŠ¶æ€æ›´æ–°ã€‚
+  private pendingDistance: number = 0;
+  private pendingX: number = 0;
+  private pendingY: number = 0;
+  private frameTimer: number = -1;
 
   private convert(v: number): number {
     return this.unit === TemperatureUnit.FAHRENHEIT ? Math.round(v * 9 / 5 + 32) : Math.round(v);
@@ -31,69 +48,199 @@ export struct WeatherCard {
     return `${this.convert(this.temperature)}Â°`;
   }
 
-  /**
-   * å¤©æ°”å›¾æ ‡èµ„æºï¼šæ–‡ä»¶å = `wx_<base>_<day|night>`ï¼Œä¸ `wmoIconKey()` è¾“å‡ºä¸€è‡´ï¼Œ
-   * èµ„æºç½®äº common æ¨¡å— mediaï¼ˆerikflowers/weather-iconsï¼ŒMITï¼Œè§ READMEï¼‰ã€‚
-   */
   private iconResource(): Resource {
-    const key: string = wmoIconKey(this.weatherCode, this.isDay);
-    return $r('common.media.' + key);
+    return $r('common.media.' + wmoIconKey(this.weatherCode, this.isDay));
+  }
+
+  /**
+   * å­—è‰²æŒ‰ä¸»é¢˜æ·±æµ…ï¼ˆdarkï¼‰å–ï¼Œä¿è¯åœ¨å¡ç‰‡èƒŒæ™¯ä¸Šå§‹ç»ˆå¯è¯»ï¼›
+   * isDay åªå†³å®šå¤©æ°”å›¾æ ‡æ°›å›´ï¼Œä¸å†³å®šæ•°å­—é¢œè‰²ã€‚
+   * GradientText å–é¦–è‰²ä½œå®å¿ƒå­—è‰²ï¼šæµ…è‰²ä¸»é¢˜=å“ç‰Œè“ï¼Œæ·±è‰²ä¸»é¢˜=æš–ç™½ã€‚
+   */
+  private tempGradient(): ResourceColor[] {
+    return this.dark ? ['#FFFFFF', '#9FC0FF'] : ['#2F6FED', '#111417'];
+  }
+
+  /** å…‰çº¿å‹¾å‹’ï¼šç»†æè¾¹ã€‚ */
+  private edgeColor(): ResourceColor {
+    return this.dark ? '#33FFFFFF' : '#1F2E7CF6';
+  }
+
+  /** å…‰æ–‘ä¸­å¿ƒè‰²ï¼šéšå½¢å˜é‡å¢å¼ºäº®åº¦ï¼Œä¸¤ä½ hex alpha é¿å…é¢‘ç¹æ„é€ å¯¹è±¡ã€‚ */
+  private glowCenterColor(): string {
+    const alpha: number = Math.round((0.10 + this.interaction.deformRatio * 0.18) * 255);
+    const hex: string = alpha.toString(16).padStart(2, '0');
+    return this.dark ? `#${hex}FFFFFF` : `#${hex}2E7CF6`;
+  }
+
+  private clearReturnTimer(): void {
+    if (this.returnTimer >= 0) {
+      clearTimeout(this.returnTimer);
+      this.returnTimer = -1;
+    }
+  }
+
+  private clearFrameTimer(): void {
+    if (this.frameTimer >= 0) {
+      clearTimeout(this.frameTimer);
+      this.frameTimer = -1;
+    }
+  }
+
+  /** ç¼“å­˜æœ¬å¸§è§¦ç‚¹ï¼Œ16ms å†…å¤šæ¬¡ Move åˆå¹¶æˆä¸€æ¬¡ applyï¼Œé™ä½ build é‡è·‘é¢‘ç‡ã€‚ */
+  private scheduleGestureUpdate(distance: number, x: number, y: number): void {
+    this.pendingDistance = distance;
+    this.pendingX = x;
+    this.pendingY = y;
+    if (this.frameTimer >= 0) {
+      return;
+    }
+    this.frameTimer = setTimeout(() => {
+      this.frameTimer = -1;
+      const ratio: number = GestureMapper.mapDeform(this.pendingDistance);
+      const lightX: number = GestureMapper.normalize(this.pendingX, this.cardWidth);
+      const lightY: number = GestureMapper.normalize(this.pendingY, this.cardHeight);
+      this.interaction.apply(
+        1 + ratio * 0.018,
+        1 - ratio * 0.012,
+        this.pendingDistance * 0.22,
+        lightX,
+        lightY,
+        ratio
+      );
+    }, 16);
+  }
+
+  /** æ‰‹æŒ‡æŠ¬èµ· â†’ å½¢å˜ä¸å…‰ç‚¹æŒ‰ä¸åŒèŠ‚å¥æ”¶æ‹¢ï¼ˆç»Ÿä¸€ animateTo 320ms Frictionï¼‰ã€‚ */
+  private resetInteraction(): void {
+    const uiContext: UIContext | undefined = this.getUIContext();
+    if (uiContext) {
+      uiContext.animateTo({ duration: 320, curve: Curve.Friction }, () => {
+        this.interaction.reset();
+      });
+    } else {
+      this.interaction.reset();
+    }
+  }
+
+  /** å››æ€çŠ¶æ€æœºï¼šå›å¼¹ä¸­å¿½ç•¥æ–°æŒ‰å‹ï¼Œé¿å…å¿«é€Ÿè¿ç‚¹æ‰“æ–­ä¸Šä¸€è½®å›å¼¹ã€‚ */
+  private handleTouch(event: TouchEvent): void {
+    switch (event.type) {
+      case TouchType.Down: {
+        if (this.stage === GestureStage.RETURNING || event.touches.length === 0) {
+          break;
+        }
+        this.stage = GestureStage.PRESSED;
+        this.startY = event.touches[0].windowY;
+        break;
+      }
+      case TouchType.Move: {
+        if ((this.stage !== GestureStage.PRESSED && this.stage !== GestureStage.DRAGGING)
+          || event.touches.length === 0) {
+          break;
+        }
+        this.stage = GestureStage.DRAGGING;
+        const distance: number = event.touches[0].windowY - this.startY;
+        this.scheduleGestureUpdate(distance, event.touches[0].x, event.touches[0].y);
+        break;
+      }
+      case TouchType.Up:
+      case TouchType.Cancel: {
+        if (this.stage !== GestureStage.PRESSED && this.stage !== GestureStage.DRAGGING) {
+          break;
+        }
+        this.stage = GestureStage.RETURNING;
+        this.clearFrameTimer();
+        this.resetInteraction();
+        this.clearReturnTimer();
+        this.returnTimer = setTimeout(() => {
+          this.stage = GestureStage.IDLE;
+          this.returnTimer = -1;
+        }, 320);
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  aboutToDisappear(): void {
+    this.clearReturnTimer();
+    this.clearFrameTimer();
   }
 
   build() {
-    Column({ space: 2 }) {
-      Text(this.locationName)
-        .fontSize(17)
-        .fontWeight(FontWeight.Medium)
-        .fontColor('#1A1A1A')
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    Stack() {
+      Column({ space: 2 }) {
+        Text(this.locationName)
+          .fontSize(Tokens.FONT_HEADLINE)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(Tokens.ink(this.dark))
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
 
-      Row({ space: 12 }) {
-        Image(this.iconResource())
-          .width(52)
-          .height(52)
-          .fillColor(this.isDay ? '#3B82F6' : '#7EA6F0')
-        GradientText({
-          text: this.tempText(),
-          fontSize: 88,
-          fontWeight: FontWeight.Lighter,
-          colors: this.isDay ? ['#1A1A1A', '#3B82F6'] : ['#F2F2F2', '#7EA6F0']
-        })
-      }
-      .alignItems(VerticalAlign.Center)
-      .margin({ top: 2 })
-
-      Text(this.condition)
-        .fontSize(17)
-        .fontColor('#3F3F3F')
-        .letterSpacing(0.3)
-
-      if (this.high > -900 && this.low > -900) {
         Row({ space: 12 }) {
-          Text(`â†‘ ${this.convert(this.high)}Â°`).fontSize(14).fontColor('#3F3F3F')
-          Text(`â†“ ${this.convert(this.low)}Â°`).fontSize(14).fontColor('#3F3F3F')
-          if (this.apparent > -900) {
-            Text(`ï½œ ${this.convert(this.apparent)}Â°`).fontSize(14).fontColor('#595959')
-          }
+          Image(this.iconResource())
+            .width(48)
+            .height(48)
+            .fillColor(this.dark ? '#9FC0FF' : '#2F6FED')
+          GradientText({
+            text: this.tempText(),
+            fontSize: Tokens.FONT_DISPLAY,
+            fontWeight: FontWeight.Lighter,
+            colors: this.tempGradient()
+          })
         }
-        .margin({ top: 8 })
-      }
+        .alignItems(VerticalAlign.Center)
+        .margin({ top: 4 })
 
-      if (this.updatedAt.length > 0) {
-        Text(this.updatedAt)
-          .fontSize(12)
-          .fontColor('#6B6B6B')
-          .margin({ top: 8 })
+        Text(this.condition)
+          .fontSize(Tokens.FONT_BODY + 1)
+          .fontColor(Tokens.subInk(this.dark))
+          .letterSpacing(0.3)
+
+        if (this.high > -900 && this.low > -900) {
+          Row({ space: 12 }) {
+            Text(`â†‘ ${this.convert(this.high)}Â°`).fontSize(Tokens.FONT_CAPTION + 1).fontColor(Tokens.subInk(this.dark))
+            Text(`â†“ ${this.convert(this.low)}Â°`).fontSize(Tokens.FONT_CAPTION + 1).fontColor(Tokens.subInk(this.dark))
+            if (this.apparent > -900) {
+              Text(`ï½œ ${this.convert(this.apparent)}Â°`).fontSize(Tokens.FONT_CAPTION + 1).fontColor(Tokens.subInk(this.dark))
+            }
+          }
+          .margin({ top: 10 })
+        }
+
+        if (this.updatedAt.length > 0) {
+          Text(this.updatedAt)
+            .fontSize(11)
+            .fontColor(Tokens.subInk(this.dark))
+            .margin({ top: 8 })
+        }
       }
+      .width('100%')
+      .padding({ top: 26, bottom: 26, left: 20, right: 20 })
     }
     .width('100%')
-    .padding({ top: 26, bottom: 26, left: 20, right: 20 })
-    .backgroundColor('rgba(255,255,255,0.38)')
+    .backgroundColor(Tokens.cardBg(this.dark))
+    .radialGradient({
+      center: [`${this.interaction.lightX * 100}%`, `${this.interaction.lightY * 100}%`],
+      radius: '85%',
+      colors: [[this.glowCenterColor(), 0.0], ['#00000000', 1.0]]
+    })
     .backgroundBlurStyle(MaterialUtil.cardBlurStyle(this.materialTier))
-    .borderRadius(28)
+    .borderRadius(Tokens.RADIUS_XL)
+    .border({ width: 1, color: this.edgeColor() })
+    .scale({ x: this.interaction.scaleX, y: this.interaction.scaleY })
+    .translate({ y: this.interaction.translateY })
+    .onTouch((event: TouchEvent) => {
+      this.handleTouch(event);
+    })
+    .onAreaChange((oldValue: Area, newValue: Area) => {
+      this.cardWidth = Number(newValue.width);
+      this.cardHeight = Number(newValue.height);
+    })
     .accessibilityGroup(true)
     .accessibilityText(`${this.tempText()} ${this.condition}`)
   }
 }
-ÀÔrE”®./MaterialUtil²../models/Settings±../models/WmoCode®./GradientTextÔrF–ªassertions¨external¢id¤metaªresolvedByµsyntheticNamedExportsAÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\MaterialUtil.etsAªoh-resolveÂFAÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsAªoh-resolveÂFAÂÙME:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WmoCode.tsAªoh-resolveÂFAÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\GradientText.etsAªoh-resolveÂÂÔrG”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache”ÔrH•¤type¥start£endªspecifiers¦source±ImportDeclarationÍÂÍ’ÔrI•¤type¥start£end¨imported¥local¯ImportSpecifierÍËÍÚÔrJ”¤type¥start£end¤nameªIdentifierÍËÍÚ¯TemperatureUnitJªIdentifierÍËÍÚ¯TemperatureUnitI¯ImportSpecifierÍÜÍèJªIdentifierÍÜÍè¬MaterialTierJªIdentifierÍÜÍè¬MaterialTierÔrK•¤type¥start£end¥value£raw§LiteralÍğÍ²../models/Settings´'../models/Settings'H±ImportDeclarationÍÍ5‘I¯ImportSpecifierÍÍJªIdentifierÍÍ¬MaterialUtilJªIdentifierÍÍ¬MaterialUtilK§LiteralÍ$Í4®./MaterialUtil°'./MaterialUtil'H±ImportDeclarationÍ7Íe‘I¯ImportSpecifierÍ@ÍLJªIdentifierÍ@ÍL¬GradientTextJªIdentifierÍ@ÍL¬GradientTextK§LiteralÍTÍd®./GradientText°'./GradientText'H±ImportDeclarationÍgÍ–‘I¯ImportSpecifierÍpÍzJªIdentifierÍpÍzªwmoIconKeyJªIdentifierÍpÍzªwmoIconKeyK§LiteralÍ‚Í•±../models/WmoCode³'../models/WmoCode'
+ÀÔrE–®./DesignTokens²../models/Settings®./MaterialUtil®./GradientText±../models/WmoCode±./HeroInteractionÔrF–ªassertions¨external¢id¤metaªresolvedByµsyntheticNamedExportsAÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\DesignTokens.etsAªoh-resolveÂFAÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsAªoh-resolveÂFAÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\MaterialUtil.etsAªoh-resolveÂFAÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\GradientText.etsAªoh-resolveÂFAÂÙME:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WmoCode.tsAªoh-resolveÂFAÂÙRE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\HeroInteraction.etsAªoh-resolveÂÂÔrG”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache–ÔrH•¤type¥start£endªspecifiers¦source±ImportDeclarationÍÂÍ’ÔrI•¤type¥start£end¨imported¥local¯ImportSpecifierÍËÍÚÔrJ”¤type¥start£end¤nameªIdentifierÍËÍÚ¯TemperatureUnitJªIdentifierÍËÍÚ¯TemperatureUnitI¯ImportSpecifierÍÜÍèJªIdentifierÍÜÍè¬MaterialTierJªIdentifierÍÜÍè¬MaterialTierÔrK•¤type¥start£end¥value£raw§LiteralÍğÍ²../models/Settings´'../models/Settings'H±ImportDeclarationÍÍ/‘I¯ImportSpecifierÍÍJªIdentifierÍÍ¦TokensJªIdentifierÍÍ¦TokensK§LiteralÍÍ.®./DesignTokens°'./DesignTokens'H±ImportDeclarationÍ1Í_‘I¯ImportSpecifierÍ:ÍFJªIdentifierÍ:ÍF¬MaterialUtilJªIdentifierÍ:ÍF¬MaterialUtilK§LiteralÍNÍ^®./MaterialUtil°'./MaterialUtil'H±ImportDeclarationÍaÍ‘I¯ImportSpecifierÍjÍvJªIdentifierÍjÍv¬GradientTextJªIdentifierÍjÍv¬GradientTextK§LiteralÍ~Í®./GradientText°'./GradientText'H±ImportDeclarationÍ‘ÍÀ‘I¯ImportSpecifierÍšÍ¤JªIdentifierÍšÍ¤ªwmoIconKeyJªIdentifierÍšÍ¤ªwmoIconKeyK§LiteralÍ¬Í¿±../models/WmoCode³'../models/WmoCode'H±ImportDeclarationÍÂÍ“I¯ImportSpecifierÍËÍ×JªIdentifierÍËÍ×¬GestureStageJªIdentifierÍËÍ×¬GestureStageI¯ImportSpecifierÍÙÍíJªIdentifierÍÙÍí´HeroInteractionStateJªIdentifierÍÙÍí´HeroInteractionStateI¯ImportSpecifierÍïÍüJªIdentifierÍïÍü­GestureMapperJªIdentifierÍïÍü­GestureMapperK§LiteralÍÍ±./HeroInteraction³'./HeroInteraction'

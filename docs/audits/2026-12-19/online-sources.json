@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/materials.json",
+    "status": 200,
+    "length": 76540,
+    "file": "apple-materials.json",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://developer.apple.com/tutorials/data/documentation/technologyoverviews/adopting-liquid-glass.json",
+    "status": 200,
+    "length": 151768,
+    "file": "apple-adopting-glass.json",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/accessibility.json",
+    "status": 200,
+    "length": 84920,
+    "file": "apple-accessibility.json",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-0000001263280421",
+    "status": 200,
+    "length": 4664,
+    "file": "huawei-release.html",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://dev.qweather.com/docs/configuration/api-host/",
+    "status": 200,
+    "length": 32330,
+    "file": "qweather-host.html",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://dev.qweather.com/docs/api/weather/weather-now/",
+    "status": 200,
+    "length": 356,
+    "file": "qweather-now.html",
+    "retrieved": "2026-12-19"
+  },
+  {
+    "url": "https://open-meteo.com/en/docs",
+    "status": 200,
+    "length": 624012,
+    "file": "openmeteo-docs.html",
+    "retrieved": "2026-12-19"
+  }
+]

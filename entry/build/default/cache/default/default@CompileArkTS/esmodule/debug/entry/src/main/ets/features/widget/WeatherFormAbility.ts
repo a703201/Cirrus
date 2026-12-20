@@ -108,7 +108,7 @@ export default class WeatherFormAbility extends FormExtensionAbility {
             condition: wmoDescription(cur.weatherCode, lang),
             tempMax: hi !== undefined ? `↑${hi}°` : '',
             tempMin: lo !== undefined ? `↓${lo}°` : '',
-            updatedAt: `更新 ${DateTimeUtil.formatHour(weather.fetchedAt)}`,
+            updatedAt: `更新 ${DateTimeUtil.formatHour(weather.fetchedAt, weather.location.timezone, lang)}`,
             iconKey: iconKey
         };
     }

@@ -99,7 +99,7 @@ export class TvHome extends ViewV2 {
                             if (ri.item.id === appStore.currentId) {
                                 this.ifElseBranchUpdateFunction(0, () => {
                                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                                        Text.create({ "id": 50331660, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                                        Text.create({ "id": 50331668, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                                         Text.fontSize(20);
                                         Text.fontColor('#3B82F6');
                                     }, Text);

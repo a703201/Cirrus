@@ -62,10 +62,10 @@ export interface CurrentWeather {
   pressure: number;
   cloud: number;
   visibility: number;
-  uvIndex: number;
+  uvIndex?: number;
   weatherCode: number;
   isDay: boolean;
-  precipProb: number;
+  precipProb?: number;
 }
 
 export interface HourlyPoint {
@@ -99,6 +99,7 @@ export interface AirQuality {
   aqi: number;
   pm25: number;
   pm10: number;
+  standard?: string;
 }
 
 export interface WeatherAlert {
@@ -110,6 +111,11 @@ export interface WeatherAlert {
 }
 
 export interface WeatherData {
+  schemaVersion?: number;
+  language?: string;
+  observedAt?: number;
+  cacheState?: 'network' | 'fresh' | 'stale';
+  alertsStatus?: 'ready' | 'failed' | 'unsupported';
   location: LocationInfo;
   current: CurrentWeather;
   hourly: HourlyPoint[];

@@ -4,6 +4,7 @@ import { WeatherData, HourlyPoint, DateTimeUtil, TemperatureUnit, UnitUtil, Toke
 export struct HourlyPage {
   @Param weather: WeatherData | undefined = undefined;
   @Param unit: TemperatureUnit = TemperatureUnit.CELSIUS;
+  @Param lang: string = 'en';
   @Param dark: boolean = false;
 
   build() {
@@ -18,7 +19,7 @@ export struct HourlyPage {
           Repeat<HourlyPoint>(this.weather?.hourly ?? [])
             .each((ri: RepeatItem<HourlyPoint>) => {
               Column({ space: 6 }) {
-                Text(DateTimeUtil.formatHour(ri.item.time))
+                Text(DateTimeUtil.formatHour(ri.item.time, this.weather?.location.timezone ?? '', this.lang))
                   .fontSize(Tokens.FONT_CAPTION)
                   .fontColor(Tokens.subInk(this.dark))
                 Text(`${UnitUtil.convertTemp(ri.item.temperature, this.unit)}°`)
@@ -33,7 +34,7 @@ export struct HourlyPage {
               .backgroundColor(Tokens.cardBg(this.dark))
               .borderRadius(Tokens.RADIUS_MD)
               .accessibilityGroup(true)
-              .accessibilityText(`${DateTimeUtil.formatHour(ri.item.time)} ${UnitUtil.convertTemp(ri.item.temperature, this.unit)}度 降水概率${ri.item.precipProb}%`)
+              .accessibilityText(`${DateTimeUtil.formatHour(ri.item.time, this.weather?.location.timezone ?? '', this.lang)} ${UnitUtil.convertTemp(ri.item.temperature, this.unit)}度 降水概率${ri.item.precipProb}%`)
             })
             .key((h: HourlyPoint) => h.time.toString())
         }

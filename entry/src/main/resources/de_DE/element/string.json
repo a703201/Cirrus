@@ -313,6 +313,14 @@
       "value": "Keine aktiven Warnungen"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "Diese Quelle bietet keine Wetterwarnungen. Wechsle in den Einstellungen zu QWeather, um offizielle Warnungen zu sehen."
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "Nicht unterstützt"
+    },
+    {
       "name": "updated_at",
       "value": "Aktualisiert um"
     },

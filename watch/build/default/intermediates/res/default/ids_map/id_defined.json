@@ -167,5 +167,9 @@
 			"type":	"media",
 			"name":	"wx_thunderstorm_hail_light_day",
 			"id":	"0x04000029"
+		}, {
+			"type":	"string",
+			"name":	"perm_internet",
+			"id":	"0x0400002A"
 		}]
 }

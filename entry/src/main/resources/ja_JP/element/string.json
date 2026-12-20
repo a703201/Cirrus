@@ -313,6 +313,14 @@
       "value": "警報なし"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "現在のデータソースは気象警報を提供しません。設定で和風天気に切り替えると公式警報を確認できます。"
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "非対応"
+    },
+    {
       "name": "updated_at",
       "value": "更新日時"
     },

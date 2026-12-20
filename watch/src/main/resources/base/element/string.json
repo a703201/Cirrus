@@ -1,6 +1,7 @@
 {
   "string": [
     { "name": "module_desc", "value": "Cirrus wearable" },
-    { "name": "entry_desc", "value": "Watch ability" }
+    { "name": "entry_desc", "value": "Watch ability" },
+    { "name": "perm_internet", "value": "Retrieve weather forecasts and air quality" }
   ]
 }

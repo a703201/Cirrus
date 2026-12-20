@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚ†/**
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚG/**
  * Normalized weather data model (UI-consumed).
  * Mirrors æ¥å£æ–‡æ¡£ Â§2. Every weather source maps its raw response into these types.
  */
@@ -62,10 +62,10 @@ export interface CurrentWeather {
   pressure: number;
   cloud: number;
   visibility: number;
-  uvIndex: number;
+  uvIndex?: number;
   weatherCode: number;
   isDay: boolean;
-  precipProb: number;
+  precipProb?: number;
 }
 
 export interface HourlyPoint {
@@ -99,6 +99,7 @@ export interface AirQuality {
   aqi: number;
   pm25: number;
   pm10: number;
+  standard?: string;
 }
 
 export interface WeatherAlert {
@@ -110,6 +111,11 @@ export interface WeatherAlert {
 }
 
 export interface WeatherData {
+  schemaVersion?: number;
+  language?: string;
+  observedAt?: number;
+  cacheState?: 'network' | 'fresh' | 'stale';
+  alertsStatus?: 'ready' | 'failed' | 'unsupported';
   location: LocationInfo;
   current: CurrentWeather;
   hourly: HourlyPoint[];
@@ -122,4 +128,5 @@ export interface WeatherData {
   minutelySummary?: string;
   source: string;
   fetchedAt: number;
-}ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache
+}
+ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

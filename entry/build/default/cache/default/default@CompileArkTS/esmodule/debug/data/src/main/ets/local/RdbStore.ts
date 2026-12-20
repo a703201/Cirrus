@@ -88,6 +88,25 @@ export class RdbStore {
             Log.e(`addLocation failed: ${e}`);
         }
     }
+    async updateLocation(loc: LocationInfo): Promise<void> {
+        if (!this.store) {
+            return;
+        }
+        try {
+            const predicates: relationalStore.RdbPredicates = new relationalStore.RdbPredicates(TABLE_LOCATION);
+            predicates.equalTo('id', loc.id);
+            const values: relationalStore.ValuesBucket = {
+                'name': loc.name,
+                'latitude': loc.latitude,
+                'longitude': loc.longitude,
+                'timezone': loc.timezone
+            };
+            await this.store.update(values, predicates);
+        }
+        catch (e) {
+            Log.e(`updateLocation failed: ${e}`);
+        }
+    }
     async hasLocation(id: string): Promise<boolean> {
         return (await this.getLocation(id)) !== undefined;
     }
@@ -135,6 +154,7 @@ export class RdbStore {
             const predicates: relationalStore.RdbPredicates = new relationalStore.RdbPredicates(TABLE_LOCATION);
             predicates.equalTo('id', id);
             await this.store.delete(predicates);
+            await this.clearWeather(id);
         }
         catch (e) {
             Log.e(`removeLocation failed: ${e}`);
@@ -237,6 +257,19 @@ export class RdbStore {
         }
         catch (e) {
             Log.e(`saveWeather failed: ${e}`);
+        }
+    }
+    async clearWeather(locId: string): Promise<void> {
+        if (!this.store) {
+            return;
+        }
+        try {
+            const predicates: relationalStore.RdbPredicates = new relationalStore.RdbPredicates(TABLE_CACHE);
+            predicates.like('cache_key', `${locId}@%`);
+            await this.store.delete(predicates);
+        }
+        catch (e) {
+            Log.e(`clearWeather failed: ${e}`);
         }
     }
 }

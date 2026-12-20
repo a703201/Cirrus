@@ -74,7 +74,8 @@
       "dynamicDependencies": {},
       "dev": false,
       "dynamic": false,
-      "maskedByOverrideDependencyMap": false
+      "maskedByOverrideDependencyMap": false,
+      "addonSdk": false
     },
     "data@file:data": {
       "storePath": "data",
@@ -84,7 +85,8 @@
       "dynamicDependencies": {},
       "dev": false,
       "dynamic": false,
-      "maskedByOverrideDependencyMap": false
+      "maskedByOverrideDependencyMap": false,
+      "addonSdk": false
     }
   }
 }

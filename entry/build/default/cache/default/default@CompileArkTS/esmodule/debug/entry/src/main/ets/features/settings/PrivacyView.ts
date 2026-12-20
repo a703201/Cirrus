@@ -37,7 +37,7 @@ export class PrivacyView extends ViewV2 {
         this.thirdPartyCard.bind(this)();
         this.policyCard.bind(this)();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331750, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331703, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_CAPTION);
             Text.fontColor(Tokens.sectionTitle(this.dark()));
             Text.textAlign(TextAlign.Center);
@@ -58,17 +58,17 @@ export class PrivacyView extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331739, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331692, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.ink(this.dark()));
         }, Text);
         Text.pop();
-        this.itemRow.bind(this)({ "id": 50331745, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331744, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331741, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331740, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331749, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331748, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331747, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331746, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331743, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331742, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331698, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331697, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331694, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331693, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331702, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331701, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331700, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331699, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331696, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331695, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
         Column.pop();
     }
     permissionsCard(parent = null) {
@@ -81,15 +81,15 @@ export class PrivacyView extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331757, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331710, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.ink(this.dark()));
         }, Text);
         Text.pop();
-        this.itemRow.bind(this)({ "id": 50331752, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331751, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331754, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331753, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331756, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331755, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331705, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331704, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331707, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331706, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331709, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331708, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
         Column.pop();
     }
     thirdPartyCard(parent = null) {
@@ -102,14 +102,14 @@ export class PrivacyView extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331773, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331726, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.ink(this.dark()));
         }, Text);
         Text.pop();
-        this.itemRow.bind(this)({ "id": 50331772, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331771, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331775, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331774, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331725, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331724, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331728, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331727, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
         Column.pop();
     }
     policyCard(parent = null) {
@@ -122,18 +122,18 @@ export class PrivacyView extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331770, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331723, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.ink(this.dark()));
         }, Text);
         Text.pop();
-        this.itemRow.bind(this)({ "id": 50331759, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331758, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331769, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331768, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331767, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331766, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331765, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331764, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331763, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331762, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
-        this.itemRow.bind(this)({ "id": 50331761, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331760, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331712, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331711, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331722, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331721, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331720, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331719, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331718, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331717, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331716, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331715, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+        this.itemRow.bind(this)({ "id": 50331714, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, { "id": 50331713, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
         Column.pop();
     }
     itemRow(label: Resource, body: Resource, parent = null) {

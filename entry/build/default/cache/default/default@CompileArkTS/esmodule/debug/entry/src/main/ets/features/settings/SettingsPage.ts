@@ -60,7 +60,7 @@ export class SettingsPage extends ViewV2 {
             Column.width('100%');
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331694, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331753, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(30);
             Text.fontWeight(FontWeight.Bold);
             Text.letterSpacing(-0.6);
@@ -86,7 +86,7 @@ export class SettingsPage extends ViewV2 {
             Row.bindMenu({ builder: this.themeMenu.bind(this) }, { placement: Placement.BottomRight });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331686, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331745, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -120,7 +120,7 @@ export class SettingsPage extends ViewV2 {
             Row.bindMenu({ builder: this.materialMenu.bind(this) }, { placement: Placement.BottomRight });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331683, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331741, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -154,7 +154,7 @@ export class SettingsPage extends ViewV2 {
             Row.bindMenu({ builder: this.unitMenu.bind(this) }, { placement: Placement.BottomRight });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331690, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331749, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -194,7 +194,7 @@ export class SettingsPage extends ViewV2 {
             Row.bindMenu({ builder: this.sourceMenu.bind(this) }, { placement: Placement.BottomRight });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331685, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331744, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -231,20 +231,20 @@ export class SettingsPage extends ViewV2 {
                         Row.accessibilityGroup(true);
                     }, Row);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331785, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331743, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_HEADLINE);
                         Text.fontColor(Tokens.ink(this.dk()));
                         Text.layoutWeight(1);
                     }, Text);
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331789, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331731, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.subInk(this.dk()));
                     }, Text);
                     Text.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331787, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331654, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_BODY);
                         Text.fontColor(Tokens.accent(this.dk()));
                         Text.padding({ left: 10, right: 4, top: 4, bottom: 4 });
@@ -282,7 +282,7 @@ export class SettingsPage extends ViewV2 {
             Row.bindMenu({ builder: this.languageMenu.bind(this) }, { placement: Placement.BottomRight });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331681, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331739, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -325,7 +325,7 @@ export class SettingsPage extends ViewV2 {
             });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331693, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331752, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -356,7 +356,7 @@ export class SettingsPage extends ViewV2 {
             });
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331684, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331742, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_HEADLINE);
             Text.fontColor(Tokens.ink(this.dk()));
             Text.layoutWeight(1);
@@ -386,7 +386,7 @@ export class SettingsPage extends ViewV2 {
                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                     MenuItem.create({
                         content: src.needApiKey && !src.isAvailable()
-                            ? { "id": 50331793, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } : src.displayName
+                            ? { "id": 50331738, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } : src.displayName
                     });
                     MenuItem.selected(src.id === appStore.settings.sourceId);
                     MenuItem.onClick(() => {
@@ -409,7 +409,7 @@ export class SettingsPage extends ViewV2 {
             Menu.create();
         }, Menu);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331695, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331754, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.temperatureUnit === TemperatureUnit.CELSIUS);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ temperatureUnit: TemperatureUnit.CELSIUS });
@@ -417,7 +417,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331696, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331755, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.temperatureUnit === TemperatureUnit.FAHRENHEIT);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ temperatureUnit: TemperatureUnit.FAHRENHEIT });
@@ -431,7 +431,7 @@ export class SettingsPage extends ViewV2 {
             Menu.create();
         }, Menu);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331687, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331746, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.theme === ThemeMode.AUTO);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ theme: ThemeMode.AUTO });
@@ -439,7 +439,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331689, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331748, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.theme === ThemeMode.LIGHT);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ theme: ThemeMode.LIGHT });
@@ -447,7 +447,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331688, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331747, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.theme === ThemeMode.DARK);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ theme: ThemeMode.DARK });
@@ -461,7 +461,7 @@ export class SettingsPage extends ViewV2 {
             Menu.create();
         }, Menu);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331669, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331679, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.materialLevel === MaterialTier.AUTO);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ materialLevel: MaterialTier.AUTO });
@@ -469,7 +469,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331670, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331680, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.materialLevel === MaterialTier.EXQUISITE);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ materialLevel: MaterialTier.EXQUISITE });
@@ -477,7 +477,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331671, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331681, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.materialLevel === MaterialTier.GENTLE);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ materialLevel: MaterialTier.GENTLE });
@@ -485,7 +485,7 @@ export class SettingsPage extends ViewV2 {
         }, MenuItem);
         MenuItem.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331672, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331682, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.materialLevel === MaterialTier.SMOOTH);
             MenuItem.onClick(() => {
                 appStore.updateSettings({ materialLevel: MaterialTier.SMOOTH });
@@ -499,7 +499,7 @@ export class SettingsPage extends ViewV2 {
             Menu.create();
         }, Menu);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            MenuItem.create({ content: { "id": 50331682, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            MenuItem.create({ content: { "id": 50331740, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             MenuItem.selected(appStore.settings.language === 'system');
             MenuItem.onClick(() => {
                 this.setLanguage('system');
@@ -571,28 +571,28 @@ export class SettingsPage extends ViewV2 {
     }
     private unitLabel(): Resource {
         return appStore.settings.temperatureUnit === TemperatureUnit.CELSIUS
-            ? { "id": 50331695, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } : { "id": 50331696, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            ? { "id": 50331754, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } : { "id": 50331755, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
     }
     private themeLabel(): Resource {
         if (appStore.settings.theme === ThemeMode.LIGHT) {
-            return { "id": 50331689, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            return { "id": 50331748, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
         if (appStore.settings.theme === ThemeMode.DARK) {
-            return { "id": 50331688, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            return { "id": 50331747, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
-        return { "id": 50331687, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+        return { "id": 50331746, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
     }
     private materialLabel(): Resource {
         if (appStore.settings.materialLevel === MaterialTier.EXQUISITE) {
-            return { "id": 50331670, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            return { "id": 50331680, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
         if (appStore.settings.materialLevel === MaterialTier.GENTLE) {
-            return { "id": 50331671, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            return { "id": 50331681, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
         if (appStore.settings.materialLevel === MaterialTier.SMOOTH) {
-            return { "id": 50331672, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+            return { "id": 50331682, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
-        return { "id": 50331669, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+        return { "id": 50331679, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
     }
     private languageLabel(): ResourceStr {
         switch (appStore.settings.language) {
@@ -611,7 +611,7 @@ export class SettingsPage extends ViewV2 {
             case 'de-DE':
                 return 'Deutsch';
             default:
-                return { "id": 50331682, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+                return { "id": 50331740, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
         }
     }
     public updateStateVars(params) {
@@ -687,23 +687,23 @@ class QWeatherKeyDialog extends ViewPU {
     private async save(): Promise<void> {
         const key: string = this.input.trim();
         if (key.length === 0) {
-            promptAction.showToast({ message: { "id": 50331792, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            promptAction.showToast({ message: { "id": 50331734, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             return;
         }
         this.verifying = true;
         const ok: boolean = await QWeatherSource.verify(key);
         this.verifying = false;
         if (!ok) {
-            promptAction.showToast({ message: { "id": 50331783, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+            promptAction.showToast({ message: { "id": 50331736, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
             return;
         }
         await appStore.updateSettings({ qweatherApiKey: key });
-        promptAction.showToast({ message: { "id": 50331784, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+        promptAction.showToast({ message: { "id": 50331737, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
         this.close();
     }
     private async clear(): Promise<void> {
         await appStore.updateSettings({ qweatherApiKey: '' });
-        promptAction.showToast({ message: { "id": 50331781, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
+        promptAction.showToast({ message: { "id": 50331730, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } });
         this.close();
     }
     initialRender() {
@@ -714,14 +714,14 @@ class QWeatherKeyDialog extends ViewPU {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331791, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331733, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(18);
             Text.fontWeight(FontWeight.Medium);
             Text.width('100%');
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331790, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331732, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(13);
             Text.fontColor('#595959');
             Text.lineHeight(19);
@@ -729,7 +729,7 @@ class QWeatherKeyDialog extends ViewPU {
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            TextInput.create({ placeholder: { "id": 50331782, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, text: this.input });
+            TextInput.create({ placeholder: { "id": 50331735, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, text: this.input });
             TextInput.type(InputType.Password);
             TextInput.onChange((v: string) => {
                 this.input = v;
@@ -745,7 +745,7 @@ class QWeatherKeyDialog extends ViewPU {
             if (appStore.settings.qweatherApiKey.length > 0) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Button.createWithLabel({ "id": 50331777, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Button.createWithLabel({ "id": 50331652, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Button.layoutWeight(1);
                         Button.onClick(() => {
                             this.clear();
@@ -761,7 +761,7 @@ class QWeatherKeyDialog extends ViewPU {
         }, If);
         If.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Button.createWithLabel({ "id": 50331786, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.createWithLabel({ "id": 50331651, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Button.layoutWeight(1);
             Button.onClick(() => {
                 this.close();
@@ -769,7 +769,7 @@ class QWeatherKeyDialog extends ViewPU {
         }, Button);
         Button.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Button.createWithLabel({ "id": 50331778, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.createWithLabel({ "id": 50331656, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Button.layoutWeight(1);
             Button.enabled(!this.verifying);
             Button.onClick(() => {

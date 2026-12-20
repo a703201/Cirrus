@@ -1,52 +1,11 @@
 import http from "@ohos:net.http";
-import { Log, UnitUtil } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
-import type { LocationInfo, WeatherData, HourlyPoint, DailyPoint, MinutelyPoint, AirQuality } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
+import { Log } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
+import type { LocationInfo, WeatherData, AirQuality } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import type { WeatherSource } from './WeatherSource';
+import { normalizeOpenMeteo } from "@bundle:com.Lumio.Cirrus/entry@data/ets/sources/OpenMeteoNormalizer";
 const BASE_URL: string = 'https://api.open-meteo.com/v1/forecast';
 const GEO_URL: string = 'https://geocoding-api.open-meteo.com/v1/search';
 const AIR_URL: string = 'https://air-quality-api.open-meteo.com/v1/air-quality';
-interface OmCurrent {
-    temperature_2m: number;
-    apparent_temperature: number;
-    relative_humidity_2m: number;
-    wind_speed_10m: number;
-    wind_direction_10m: number;
-    surface_pressure: number;
-    cloud_cover: number;
-    visibility: number;
-    weather_code: number;
-    is_day: number;
-    precipitation_probability?: number;
-}
-interface OmHourly {
-    time: string[];
-    temperature_2m: number[];
-    weather_code: number[];
-    precipitation_probability: number[];
-    precipitation: number[];
-    wind_speed_10m: number[];
-}
-interface OmDaily {
-    time: string[];
-    weather_code: number[];
-    temperature_2m_max: number[];
-    temperature_2m_min: number[];
-    precipitation_probability_max: number[];
-    sunrise: string[];
-    sunset: string[];
-    uv_index_max: number[];
-}
-interface OmMinutely15 {
-    time: string[];
-    precipitation: number[];
-}
-interface OmResponse {
-    timezone: string;
-    current: OmCurrent;
-    hourly: OmHourly;
-    daily: OmDaily;
-    minutely_15?: OmMinutely15;
-}
 interface OmGeoResult {
     id: number;
     name: string;
@@ -85,7 +44,7 @@ export class OpenMeteoSource implements WeatherSource {
         }
         const url: string = this.buildForecastUrl(loc);
         const raw: string = await this.request(url);
-        const data: WeatherData = this.toNormalized(loc, raw);
+        const data: WeatherData = this.toNormalized(loc, raw, lang);
         // P2-1: 空气质量（best-effort，失败不影响主流程）。
         data.airQuality = await this.fetchAirQuality(loc);
         return data;
@@ -112,15 +71,17 @@ export class OpenMeteoSource implements WeatherSource {
             `latitude=${loc.latitude}`,
             `longitude=${loc.longitude}`,
             'current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,' +
-                'wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover,visibility,is_day',
-            'hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m',
+                'wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover,visibility,is_day,uv_index,' +
+                'precipitation_probability',
+            'hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index',
             // 注意：daily 没有 precipitation_probability 变量（传了 Open-Meteo 直接 HTTP 400），
             // 日降水概率须用 precipitation_probability_max（单位 %）。hourly/current 的同名变量合法。
             'daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max',
             'minutely_15=precipitation',
             'timezone=auto',
+            'timeformat=unixtime',
             'forecast_days=16',
-            'past_days=1',
+            'past_days=0',
             'wind_speed_unit=kmh'
         ].join('&');
         return `${BASE_URL}?${params}`;
@@ -148,66 +109,8 @@ export class OpenMeteoSource implements WeatherSource {
             req.destroy();
         }
     }
-    private toNormalized(loc: LocationInfo, raw: string): WeatherData {
-        const om: OmResponse = JSON.parse(raw) as OmResponse;
-        const c: OmCurrent = om.current;
-        const hourly: HourlyPoint[] = [];
-        const len: number = Math.min(om.hourly.time.length, 48);
-        for (let i = 0; i < len; i++) {
-            hourly.push({
-                time: new Date(om.hourly.time[i]).getTime(),
-                temperature: om.hourly.temperature_2m[i],
-                weatherCode: om.hourly.weather_code[i],
-                precipProb: om.hourly.precipitation_probability[i],
-                precip: om.hourly.precipitation[i],
-                windSpeed: om.hourly.wind_speed_10m[i]
-            });
-        }
-        const daily: DailyPoint[] = [];
-        for (let i = 0; i < om.daily.time.length; i++) {
-            daily.push({
-                date: om.daily.time[i],
-                tempMax: om.daily.temperature_2m_max[i],
-                tempMin: om.daily.temperature_2m_min[i],
-                weatherCodeDay: om.daily.weather_code[i],
-                weatherCodeNight: om.daily.weather_code[i],
-                precipProb: om.daily.precipitation_probability_max[i],
-                sunrise: new Date(om.daily.sunrise[i]).getTime(),
-                sunset: new Date(om.daily.sunset[i]).getTime(),
-                uvIndexMax: om.daily.uv_index_max[i]
-            });
-        }
-        // P2-5: 分钟级降水（minutely_15，取未来 2 小时 = 前 8 个点；部分模型不提供时为空）。
-        const minutely: MinutelyPoint[] = [];
-        const m15: OmMinutely15 | undefined = om.minutely_15;
-        if (m15) {
-            const mlen: number = Math.min(m15.time.length, 8);
-            for (let i = 0; i < mlen; i++) {
-                minutely.push({ time: new Date(m15.time[i]).getTime(), precip: m15.precipitation[i] });
-            }
-        }
-        return {
-            location: loc,
-            current: {
-                temperature: c.temperature_2m,
-                apparent: c.apparent_temperature,
-                humidity: c.relative_humidity_2m,
-                windSpeed: c.wind_speed_10m,
-                windDir: c.wind_direction_10m,
-                pressure: c.surface_pressure,
-                cloud: c.cloud_cover,
-                visibility: UnitUtil.visibilityMetersToKm(c.visibility),
-                uvIndex: 0,
-                weatherCode: c.weather_code,
-                isDay: c.is_day === 1,
-                precipProb: c.precipitation_probability ?? 0
-            },
-            hourly: hourly,
-            daily: daily,
-            minutely: minutely,
-            source: this.id,
-            fetchedAt: Date.now()
-        };
+    private toNormalized(loc: LocationInfo, raw: string, lang: string): WeatherData {
+        return normalizeOpenMeteo(loc, raw, lang);
     }
     private parseGeo(raw: string): LocationInfo[] {
         const obj: OmGeoResponse = JSON.parse(raw) as OmGeoResponse;

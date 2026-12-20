@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÚ	¥/**
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚG/**
  * Normalized weather data model (UI-consumed).
  * Mirrors æ¥å£æ–‡æ¡£ Â§2. Every weather source maps its raw response into these types.
  */
@@ -15,19 +15,37 @@ export interface LocationInfo {
   admin2?: string;
   /** å›½å®¶/åœ°åŒºï¼ˆå¯é€‰ï¼‰ã€‚ */
   country?: string;
+  /** äººå£ï¼ˆç”¨äºæœç´¢æ’åºï¼Œå¯é€‰ï¼‰ã€‚ */
+  population?: number;
+  /** åœ°ç‚¹ç±»å‹ç¼–ç ï¼ˆå¦‚ PPLA2/PPLCï¼Œç”¨äºæœç´¢æ’åºï¼Œå¯é€‰ï¼‰ã€‚ */
+  featureCode?: string;
 }
 
-/** ä½ç½®å‰¯æ ‡é¢˜ï¼ˆè¡Œæ”¿åŒºåˆ’ï¼‰ï¼Œç”¨äºæœç´¢ç»“æœæ¶ˆæ­§ï¼Œå¦‚ã€ŒåŒ—äº¬å¸‚ Â· æœé˜³åŒº Â· ä¸­å›½ã€ã€‚ */
+/**
+ * ä½ç½®ä¸»æ ‡é¢˜ï¼šåŸå¸‚ + åŒºå¿ï¼Œå¦‚ã€ŒåŒ—äº¬å¸‚æˆ¿å±±åŒºã€ã€‚
+ * å…³é”®ä¿®æ­£ï¼šå½“åŸå¸‚åä¸åœ°åäº’ä¸ºåŒ…å«å…³ç³»ï¼ˆä¸Šæµ· / ä¸Šæµ·å¸‚ï¼‰æ—¶**ä¸å¾—å†æ‹¼æ¥**ï¼Œ
+ * å¦åˆ™ä¼šå‡ºç°ã€Œä¸Šæµ·å¸‚ä¸Šæµ·ã€è¿™ç±»é‡å¤æ ‡é¢˜ã€‚
+ */
+export function locationTitle(loc: LocationInfo): string {
+  const city: string = (loc.admin2 ?? '').length > 0 ? (loc.admin2 ?? '') : (loc.admin1 ?? '');
+  const name: string = loc.name;
+  if (city.length === 0 || city === name) {
+    return name;
+  }
+  if (city.startsWith(name) || name.startsWith(city)) {
+    return name.length >= city.length ? name : city;
+  }
+  return `${city}${name}`;
+}
+
+/** ä½ç½®å‰¯æ ‡é¢˜ï¼šçœ / å›½å®¶ï¼ˆä¸ä¸»æ ‡é¢˜ä¸­çš„åŸå¸‚å»é‡ï¼‰ã€‚ */
 export function locationSubtitle(loc: LocationInfo): string {
   const parts: string[] = [];
   const a1: string = loc.admin1 ?? '';
   const a2: string = loc.admin2 ?? '';
   const c: string = loc.country ?? '';
-  if (a1.length > 0) {
+  if (a1.length > 0 && a1 !== a2) {
     parts.push(a1);
-  }
-  if (a2.length > 0 && a2 !== a1) {
-    parts.push(a2);
   }
   if (c.length > 0) {
     parts.push(c);
@@ -44,10 +62,10 @@ export interface CurrentWeather {
   pressure: number;
   cloud: number;
   visibility: number;
-  uvIndex: number;
+  uvIndex?: number;
   weatherCode: number;
   isDay: boolean;
-  precipProb: number;
+  precipProb?: number;
 }
 
 export interface HourlyPoint {
@@ -81,6 +99,7 @@ export interface AirQuality {
   aqi: number;
   pm25: number;
   pm10: number;
+  standard?: string;
 }
 
 export interface WeatherAlert {
@@ -92,6 +111,11 @@ export interface WeatherAlert {
 }
 
 export interface WeatherData {
+  schemaVersion?: number;
+  language?: string;
+  observedAt?: number;
+  cacheState?: 'network' | 'fresh' | 'stale';
+  alertsStatus?: 'ready' | 'failed' | 'unsupported';
   location: LocationInfo;
   current: CurrentWeather;
   hourly: HourlyPoint[];
@@ -104,4 +128,5 @@ export interface WeatherData {
   minutelySummary?: string;
   source: string;
   fetchedAt: number;
-}ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache
+}
+ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

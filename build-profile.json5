@@ -19,9 +19,10 @@
       {
         "name": "default",
         "signingConfig": "default",
+        "compileSdkVersion": "26.0.1",
         "compatibleSdkVersion": "26.0.0",
         "runtimeOS": "HarmonyOS",
-        "targetSdkVersion": "26.0.0"
+        "targetSdkVersion": "26.0.1"
       }
     ],
     "buildModeSet": [

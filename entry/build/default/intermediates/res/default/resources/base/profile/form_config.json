@@ -3,7 +3,7 @@
 			"name":	"weather_card",
 			"src":	"./ets/features/widget/WeatherForm.ets",
 			"uiSyntax":	"arkts",
-			"description":	"$string:50331657",
+			"description":	"$string:50331663",
 			"isDefault":	true,
 			"defaultDimension":	"2*2",
 			"supportDimensions":	["1*2", "2*2", "2*4"],

@@ -1,4 +1,4 @@
-import { WeatherCard, wmoDescription, SkyPalette, DateTimeUtil, Tokens } from 'common';
+import { WeatherCard, wmoDescription, SkyPalette, DateTimeUtil, Tokens, sourceSupportsAlerts } from 'common';
 import { appStore } from '../../store/AppStore';
 import { themeModel } from '../../store/ThemeModel';
 import { HourlyPage } from './HourlyPage';
@@ -26,7 +26,7 @@ export struct HomePage {
     Refresh({ refreshing: $$this.refreshing }) {
       Scroll(this.scroller) {
         Column({ space: Tokens.SPACE_LG }) {
-          if (appStore.error.length > 0 && appStore.weather) {
+          if (appStore.weather && (appStore.weather.cacheState === 'stale' || appStore.error.length > 0)) {
             Text($r('app.string.msg_offline'))
               .fontSize(Tokens.FONT_CAPTION)
               .fontColor('#E5484D')
@@ -50,7 +50,8 @@ export struct HomePage {
               locationName: (appStore.currentLocation()?.name ?? '').length > 0
                 ? (appStore.currentLocation()?.name ?? '')
                 : $r('app.string.current_location'),
-              updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt),
+              updatedAt: DateTimeUtil.formatHour(appStore.weather.fetchedAt,
+                appStore.weather.location.timezone, appStore.resolveLang()),
               weatherCode: appStore.weather.current.weatherCode,
               isDay: appStore.weather.current.isDay,
               materialTier: appStore.settings.materialLevel,
@@ -67,9 +68,13 @@ export struct HomePage {
                 .fontWeight(FontWeight.Medium)
                 .fontColor(Tokens.ink(this.dark()))
                 .layoutWeight(1)
-              Text(`${appStore.weather.alerts?.length ?? 0}`)
-                .fontSize(Tokens.FONT_BODY)
-                .fontColor((appStore.weather.alerts?.length ?? 0) > 0 ? '#E5484D' : Tokens.subInk(this.dark()))
+              Text(sourceSupportsAlerts(appStore.settings.sourceId)
+                ? `${appStore.weather.alerts?.length ?? 0}`
+                : $r('app.string.alerts_unsupported_hint'))
+                .fontSize(sourceSupportsAlerts(appStore.settings.sourceId) ? Tokens.FONT_BODY : Tokens.FONT_CAPTION)
+                .fontColor(sourceSupportsAlerts(appStore.settings.sourceId)
+                  ? ((appStore.weather.alerts?.length ?? 0) > 0 ? '#E5484D' : Tokens.subInk(this.dark()))
+                  : Tokens.subInk(this.dark()))
               Text('›').fontSize(16).fontColor(Tokens.sectionTitle(this.dark())).accessibilityLevel('no')
             }
             .width('100%')
@@ -96,6 +101,7 @@ export struct HomePage {
             HourlyPage({
               weather: appStore.weather,
               unit: appStore.settings.temperatureUnit,
+              lang: appStore.resolveLang(),
               dark: this.dark()
             })
             DailyPage({
@@ -137,7 +143,7 @@ export struct HomePage {
       .edgeEffect(EdgeEffect.Spring)
     }
     .onRefreshing(() => {
-      appStore.refresh().then(() => {
+      appStore.refresh(true).then(() => {
         this.refreshing = false;
       });
     })

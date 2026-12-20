@@ -313,6 +313,14 @@
       "value": "활성 경보 없음"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "현재 데이터 소스는 기상 특보를 제공하지 않습니다. 설정에서 QWeather로 전환하면 공식 특보를 볼 수 있습니다."
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "미지원"
+    },
+    {
       "name": "updated_at",
       "value": "업데이트"
     },

@@ -1,0 +1,545 @@
+<!doctype html>
+<html class="relative min-h-full" lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Host | 开发配置 | 和风天气开发者服务</title>
+<meta name="description" content="了解如何查看和使用开发者专属的 API Host，以安全地访问和风天气 API。">
+<link rel="canonical" href="https://dev.qweather.com/docs/configuration/api-host/">
+<link rel="alternate" hreflang="zh" href="https://dev.qweather.com/docs/configuration/api-host/">
+<link rel="alternate" hreflang="en" href="https://dev.qweather.com/en/docs/configuration/api-host/">
+<meta property="og:title" content="API Host">
+<meta property="og:locale" content="zh">
+<meta property="og:description" content="了解如何查看和使用开发者专属的 API Host，以安全地访问和风天气 API。">
+<meta property="og:url" content="https://dev.qweather.com/docs/configuration/api-host/">
+<meta property="og:site_name" content="和风天气开发者服务">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","description":"了解如何查看和使用开发者专属的 API Host，以安全地访问和风天气 API。","headline":"API Host","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://dl.qweather.com/common/qweather-logo-1x.png"},"name":"和风天气开发者服务"},"url":"https://dev.qweather.com/docs/configuration/api-host/"}
+</script>
+<meta name="google-site-verification" content="WFu5M6w9XiYrf3hgUBLxCA1Jrgb_CWTzXTPycVIqngg">
+<meta name="msvalidate.01" content="EDFBFE217D2B905D82BE1D5A1BC9AB28">
+<meta name="baidu-site-verification" content="code-emsTMHxQLF">
+
+    <link rel="stylesheet" href="/assets/css/style.css?ac55e968f50763026230d4d6f8cd439d">
+<link rel="stylesheet" href="/assets/docsearch/docsearch.css?1621fed2736924428d3161a98de07a1b">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#1a2226">
+<link rel="manifest" href="/assets/favicon/site.webmanifest">
+<meta name="msapplication-config" content="/assets/favicon/browserconfig.xml">
+<meta name="theme-color" content="#1a2226">
+<meta name="apple-itunes-app" content="app-id=1461458147, app-argument=weather">
+
+
+    
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NZFFWJH');</script>
+
+
+  </head>
+  <body class="bg-white font-sans text-base text-qw-text mb-[316px] max-[767px]:mb-[468px]">
+    <nav class="main-nav min-h-[50px] w-full px-[15px]">
+  <div class="flex flex-wrap md:flex-nowrap items-center -mx-[15px]">
+    <div class="brand flex-none px-[15px]">
+      <a class="text-qw-heading hover:text-black hover:no-underline py-2.5 inline-block" href="/">
+        <svg class="logo inline-block align-middle mr-2.5" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="30" height="30" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M14.936 11.53c-.907.799-1.434 1.36-2.616 1.634a7.158 7.158 0 0 0 .715-9.529A7.27 7.27 0 0 0 8.66.935a7.313 7.313 0 0 0-5.08.858A7.212 7.212 0 0 0 .354 5.778a7.144 7.144 0 0 0 .253 5.104 7.229 7.229 0 0 0 3.604 3.652c1.612.74 3.44.868 5.14.361a7.864 7.864 0 0 0 4.344-.864c1.126-.589 1.588-1.46 2.305-2.5h-1.064ZM6.51 14.152a5.743 5.743 0 0 1-3.551-1.69 5.642 5.642 0 0 1-.514-7.317 5.727 5.727 0 0 1 3.28-2.162 5.767 5.767 0 0 1 3.912.45 5.696 5.696 0 0 1 2.692 2.851 5.628 5.628 0 0 1 .197 3.9 5.682 5.682 0 0 1-2.39 3.105 7.005 7.005 0 0 1-1.07-.146c-1.302-.294-2.437-1.113-3.237-2.056-.002 0-.003-.003-.004-.004a3.2 3.2 0 0 1-.7-1.929 2.254 2.254 0 0 1 .548-1.517 2.473 2.473 0 0 1 1.91-.89c.198 0 .396.023.589.07a1.423 1.423 0 0 1 .24.07c.327.139.603.377.784.682a1.48 1.48 0 0 1-.44 1.98 1.509 1.509 0 0 1-1.403.162.17.17 0 0 0-.192.045.167.167 0 0 0-.017.195 1.675 1.675 0 0 0 1.426.8l.048-.001a2.821 2.821 0 0 0 1.203-.342A2.747 2.747 0 0 0 11.26 7.99a2.862 2.862 0 0 0-.47-1.585 3.49 3.49 0 0 0-.072-.098c-.02-.028-.042-.055-.064-.083l-.036-.045c-.79-1.03-2.033-1.634-3.45-1.593-1.27.036-2.417.53-3.223 1.382a4.357 4.357 0 0 0-.724 4.99 7.827 7.827 0 0 0 3.44 3.205c-.051-.004-.101-.006-.151-.011Z"/>
+        </svg>
+        <span class="sitename inline-block align-middle leading-5 font-bold">和风天气开发者服务</span>
+      </a>
+    </div>
+    <div class="second-menu flex-none md:order-last ml-auto px-[15px]">
+      <a class="menu-console block rounded-[10px] font-bold text-sm text-qw-blue border-2 border-qw-blue py-1 px-2 my-[9px] hover:bg-qw-blue hover:text-white focus:bg-qw-blue focus:text-white" href="https://id.qweather.com/#/login?redirect=https://console.qweather.com" target="_blank" rel="noopener noreferrer">控制台</a>
+    </div>
+    <div class="menu w-full md:w-auto md:flex-1 px-[15px]">
+      <ul class="list-none p-0 m-0 flex">
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 pt-[15px] pb-[15px] px-[3px] text-qw-heading hover:text-black hover:no-underline" href="/">首页</a></li>
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 pt-[15px] pb-[5px] border-b-2 border-black font-bold px-[3px] text-qw-heading hover:text-black hover:no-underline" href="/docs/">文档</a></li>
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 py-[15px] px-[3px] text-qw-heading hover:text-black hover:no-underline" href="https://icons.qweather.com" target="_blank" rel="noopener noreferrer">图标</a></li>
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 pt-[15px] pb-[15px] px-[3px] text-qw-heading hover:text-black hover:no-underline" href="/showcase/">展示</a></li>
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 pt-[15px] pb-[15px] px-[3px] text-qw-heading hover:text-black hover:no-underline" href="/help/">帮助</a></li>
+        <li class="mr-auto md:mr-2.5"><a class="block leading-5 pt-[15px] pb-[15px] px-[3px] text-qw-heading hover:text-black hover:no-underline" href="/price/">价格</a></li>
+        <li class="md:mr-2.5"><div id="docsearch"></div></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <main>
+      
+  <section class="doc-bc bg-[#231815] min-h-10 leading-5 text-sm hidden sm:block sticky top-0 z-10">
+  <div class="w-full px-[15px]">
+    <ul class="list-none p-0 m-0 flex">
+      
+      <li class="py-2.5 mr-[5px]"><a class="inline-block text-qw-neutral-300 hover:text-white hover:no-underline [font-weight:lighter]" href="/docs/">文档</a></li>
+      
+      <li class="py-2.5 mr-[5px] text-qw-neutral-300" aria-hidden="true">&gt;</li>
+      <li class="py-2.5 mr-[5px]"><a class="inline-block text-qw-neutral-300 hover:text-white hover:no-underline [font-weight:lighter]" href="/docs/configuration/">开发配置</a></li>
+      
+      <li class="py-2.5 mr-[5px] text-qw-neutral-300" aria-hidden="true">&gt;</li>
+      <li class="py-2.5 mr-[5px]"><a class="inline-block text-white hover:text-white hover:no-underline font-normal" href="/docs/configuration/api-host/">API Host</a></li>
+    </ul>
+  </div>
+</section>
+<section class="doc-bc-mobile sticky top-0 z-10 block sm:hidden">
+  <div class="w-full px-[15px]">
+      <select class="min-h-[30px] text-qw-cool-white bg-black/80 w-full p-2.5 mt-2.5 rounded-[10px] leading-5" onchange="if (this.value) window.location.href=this.value">
+      <option value="">文档目录</option>
+      <optgroup label="开始使用">
+        <option value="/docs/features/">特性</option>
+        <option value="/docs/configuration/">开发配置</option>
+        <option value="/docs/account/">帐号管理</option>
+      </optgroup>
+      <optgroup label="开发文档">
+        <option value="/docs/api/geoapi/">GeoAPI</option>
+        <option value="/docs/api/weather/">天气预报</option>
+        <option value="/docs/api/minutely/">分钟预报</option>
+        <option value="/docs/api/warning/">预警</option>
+        <option value="/docs/api/indices/">天气指数</option>
+        <option value="/docs/api/air-quality/">空气质量</option>
+        <option value="/docs/api/time-machine/">时光机</option>
+        <option value="/docs/api/tropical-cyclone/">热带气旋（台风）</option>
+        <option value="/docs/api/ocean/">海洋数据</option>
+        <option value="/docs/api/solar-radiation/">太阳辐射</option>
+        <option value="/docs/api/astronomy/">天文</option>
+        <option value="/docs/api/console/">控制台API</option>
+      </optgroup>
+      <optgroup label="实用资料">
+        <option value="/docs/resource/glossary/">专用词汇表</option>
+        <option value="/docs/resource/error-code/">错误码</option>
+        <option value="/docs/resource/language/">多语言</option>
+        <option value="/docs/resource/location-list/">常见城市列表</option>
+        <option value="/docs/resource/metadata/">元数据</option>
+        <option value="/docs/resource/unit/">单位</option>
+      </optgroup>
+      <optgroup label="最佳实践">
+        <option value="/docs/best-practices/no-assumptions/">不要假设</option>
+        <option value="/docs/best-practices/optimize-requests/">优化请求</option>
+        <option value="/docs/best-practices/gzip/">处理Gzip</option>
+        <option value="/docs/best-practices/cache/">缓存你的数据</option>
+        <option value="/docs/best-practices/security-guidelines/">安全指南</option>
+      </optgroup>
+      <optgroup label="财务与费用">
+        <option value="/docs/finance/billing-and-payment/">计费方式和支付</option>
+        <option value="/docs/finance/pricing/">按量计费定价</option>
+        <option value="/docs/finance/savings-plans/">节省计划</option>
+        <option value="/docs/finance/vat-invoice/">增值税发票</option>
+      </optgroup>
+      <optgroup label="条款">
+        <option value="/docs/terms/restriction/">使用限制</option>
+        <option value="/docs/terms/attribution/">注明来源</option>
+        <option value="/docs/terms/tos/">服务条款</option>
+      </optgroup>
+    </select>
+  </div>
+</section>
+
+  <div class="main-content w-full flex px-[15px] pb-10">
+    <aside class="docs-nav min-w-[180px] border-r border-qw-neutral-200 text-sm hidden md:block shrink-0 pt-[30px] pb-[15px] pr-[15px] mr-5">
+      
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/start/">开始使用</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/features/">
+            <span class="group-hover:underline">特性</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/configuration/">
+            <span class="group-hover:underline">开发配置</span>
+          </a>
+          <div class="sub-nav border-l border-qw-blue ml-2.5 mt-[5px] pl-2.5">
+            <ul class="list-none p-0 m-0"><li class="mb-[5px] last:mb-0">
+                  <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/configuration/project-and-key/"><span class="group-hover:underline">项目和凭据</span>
+                  </a>
+                </li><li class="mb-[5px] last:mb-0">
+                  <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 font-bold text-black hover:text-black bg-qw-info-bg rounded-md" href="/docs/configuration/api-host/"><span class="group-hover:underline">API Host</span>
+                  </a>
+                </li><li class="mb-[5px] last:mb-0">
+                  <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/configuration/authentication/"><span class="group-hover:underline">身份认证</span>
+                  </a>
+                </li><li class="mb-[5px] last:mb-0">
+                  <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/configuration/api-config/"><span class="group-hover:underline">构建 API 请求</span>
+                  </a>
+                </li><li class="mb-[5px] last:mb-0">
+                  <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/configuration/sdk-config/"><span class="group-hover:underline">SDK 配置</span>
+                  </a>
+                </li>
+            </ul>
+          </div>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/account/">
+            <span class="group-hover:underline">帐号管理</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/api/">开发文档</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/geoapi/">
+            <span class="group-hover:underline">GeoAPI</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/weather/">
+            <span class="group-hover:underline">天气预报</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/minutely/">
+            <span class="group-hover:underline">分钟预报</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/warning/">
+            <span class="group-hover:underline">预警</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/indices/">
+            <span class="group-hover:underline">天气指数</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/air-quality/">
+            <span class="group-hover:underline">空气质量</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/time-machine/">
+            <span class="group-hover:underline">时光机</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/tropical-cyclone/">
+            <span class="group-hover:underline">热带气旋（台风）</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/ocean/">
+            <span class="group-hover:underline">海洋数据</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/solar-radiation/">
+            <span class="group-hover:underline">太阳辐射</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/astronomy/">
+            <span class="group-hover:underline">天文</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/api/console/">
+            <span class="group-hover:underline">控制台API</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/resource/">实用资料</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/glossary/">
+            <span class="group-hover:underline">专用词汇表</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/error-code/">
+            <span class="group-hover:underline">错误码</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/language/">
+            <span class="group-hover:underline">多语言</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/location-list/">
+            <span class="group-hover:underline">常见城市列表</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/metadata/">
+            <span class="group-hover:underline">元数据</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/resource/unit/">
+            <span class="group-hover:underline">单位</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/best-practices/">最佳实践</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/best-practices/no-assumptions/">
+            <span class="group-hover:underline">不要假设</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/best-practices/optimize-requests/">
+            <span class="group-hover:underline">优化请求</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/best-practices/gzip/">
+            <span class="group-hover:underline">处理Gzip</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/best-practices/cache/">
+            <span class="group-hover:underline">缓存你的数据</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/best-practices/security-guidelines/">
+            <span class="group-hover:underline">安全指南</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/finance/">财务与费用</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/finance/billing-and-payment/">
+            <span class="group-hover:underline">计费方式和支付</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/finance/pricing/">
+            <span class="group-hover:underline">按量计费定价</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/finance/savings-plans/">
+            <span class="group-hover:underline">节省计划</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/finance/vat-invoice/">
+            <span class="group-hover:underline">增值税发票</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+  <div class="nav-section start mb-2.5 pb-2.5 border-b border-qw-neutral-200 last:border-b-0">
+    <h4 class="mb-2.5"><a class="text-qw-heading hover:text-black" href="/docs/terms/">条款</a></h4>
+    <ul class="list-none p-0 m-0 text-qw-slate">
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/terms/restriction/">
+            <span class="group-hover:underline">使用限制</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/terms/attribution/">
+            <span class="group-hover:underline">注明来源</span>
+          </a>
+        </li>
+        <li class="mb-[5px] last:mb-0">
+          <a class="group hover:no-underline block py-0.75 px-2.5 leading-5 text-inherit hover:text-black" href="/docs/terms/tos/">
+            <span class="group-hover:underline">服务条款</span>
+          </a>
+        </li>
+    </ul>
+  </div>
+
+    </aside>
+    <article class="article pt-5 flex-1 min-w-0">
+      <div class="qw-container">
+        <div class="flex flex-wrap -mx-[15px]">
+          <div class="w-full lg:w-10/12 px-[15px] py-[15px] min-w-0 border border-qw-neutral-200 rounded-[10px]">
+            <section class="article-headline leading-none mb-[30px] pb-[15px] border-b border-qw-neutral-200">
+              <h1 class="mr-2.5 inline-block">API Host</h1>
+            </section>
+            <section class="doc-content"><p>API Host是开发者独立的API地址，用于取代传统的公共API地址，这将提供更高的安全性和保护开发者的隐私。</p>
+<p>对于每个开发者帐号来说，API Host都是独立、唯一的，同时API Host也是身份认证的一部分，这意味着即使开发者的凭据泄露了，盗用者如果不知道API Host也是无法请求数据的。</p>
+<h3 id="your-api-host">查看你的API Host<a class="ml-[5px] text-qw-neutral-300 hover:text-qw-blue" href="#your-api-host" aria-label="永久链接">#</a></h3>
+<p>你可以在<a href="https://console.qweather.com/setting">控制台-设置</a>中查看你的API Host。API Host 由系统随机分配，看起来像是：</p>
+<pre tabindex="0"><code>h2a9cf3mhs.xy.qweatherapi.com
+</code></pre><h3 id="use-api-host">使用API Host<a class="ml-[5px] text-qw-neutral-300 hover:text-qw-blue" href="#use-api-host" aria-label="永久链接">#</a></h3>
+<p>你需要将 API Host 粘贴至 API 请求 URL，请参考<a href="/docs/configuration/api-config/">如何发送API请求</a>。</p>
+<blockquote class="bqdanger"><p><strong>警告：</strong> 如果是使用的是原公共API地址，例如<code>api.qweather.com</code>、<code>devapi.qweather.com</code>或<code>geoapi.qweather.com</code>，请尽快更换为你自己的API Host以提供更高的安全性，<a href="https://blog.qweather.com/announce/public-api-domain-change-to-api-host/">原公共API地址将从2026年起逐步停止服务</a>。</p>
+</blockquote>
+</section>
+          </div>
+          
+          <aside class="docs-toc sticky top-[61px] z-10 self-start text-sm lg:w-2/12 px-[15px] hidden lg:block [&_ul]:list-none [&_ul]:p-0 [&_ul]:mt-0 [&_ul]:mb-0 [&_li]:mb-[5px] [&_li>ul]:pl-2.5 [&_li>ul]:mt-[5px] [&_ul:last-child]:mb-0 [&_li:last-child]:mb-0">
+            <h4 class="mb-2.5">本页导航</h4>
+            <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#your-api-host">查看你的API Host</a></li>
+        <li><a href="#use-api-host">使用API Host</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+          </aside>
+          
+        </div>
+      </div>
+    </article>
+  </div>
+
+    </main>
+    <footer class="absolute bottom-0 w-full bg-[#1D1D1E] text-[#c0c0c0] text-sm tracking-[0.2px] min-h-[280px] pt-[30px]">
+  <div class="qw-container mb-[15px]">
+    <div class="content flex flex-wrap">
+      <div class="w-full md:w-5/12 text-center md:text-left mb-[30px] md:mb-0">
+        <a class="hover:no-underline text-qw-cool-white hover:text-white mb-[15px] inline-block" href="/">
+          <svg class="logo inline-block align-middle" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="30" height="30" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M14.936 11.53c-.907.799-1.434 1.36-2.616 1.634a7.158 7.158 0 0 0 .715-9.529A7.27 7.27 0 0 0 8.66.935a7.313 7.313 0 0 0-5.08.858A7.212 7.212 0 0 0 .354 5.778a7.144 7.144 0 0 0 .253 5.104 7.229 7.229 0 0 0 3.604 3.652c1.612.74 3.44.868 5.14.361a7.864 7.864 0 0 0 4.344-.864c1.126-.589 1.588-1.46 2.305-2.5h-1.064ZM6.51 14.152a5.743 5.743 0 0 1-3.551-1.69 5.642 5.642 0 0 1-.514-7.317 5.727 5.727 0 0 1 3.28-2.162 5.767 5.767 0 0 1 3.912.45 5.696 5.696 0 0 1 2.692 2.851 5.628 5.628 0 0 1 .197 3.9 5.682 5.682 0 0 1-2.39 3.105 7.005 7.005 0 0 1-1.07-.146c-1.302-.294-2.437-1.113-3.237-2.056-.002 0-.003-.003-.004-.004a3.2 3.2 0 0 1-.7-1.929 2.254 2.254 0 0 1 .548-1.517 2.473 2.473 0 0 1 1.91-.89c.198 0 .396.023.589.07a1.423 1.423 0 0 1 .24.07c.327.139.603.377.784.682a1.48 1.48 0 0 1-.44 1.98 1.509 1.509 0 0 1-1.403.162.17.17 0 0 0-.192.045.167.167 0 0 0-.017.195 1.675 1.675 0 0 0 1.426.8l.048-.001a2.821 2.821 0 0 0 1.203-.342A2.747 2.747 0 0 0 11.26 7.99a2.862 2.862 0 0 0-.47-1.585 3.49 3.49 0 0 0-.072-.098c-.02-.028-.042-.055-.064-.083l-.036-.045c-.79-1.03-2.033-1.634-3.45-1.593-1.27.036-2.417.53-3.223 1.382a4.357 4.357 0 0 0-.724 4.99 7.827 7.827 0 0 0 3.44 3.205c-.051-.004-.101-.006-.151-.011Z"/>
+          </svg>
+          <h3 class="text-white inline-block align-middle">和风天气开发者服务</h3>
+        </a>
+        <div class="mb-[15px]">
+          <a class="text-qw-cool-white hover:text-white mr-[5px]" href="https://www.qweather.com/contact/" target="_blank" rel="noopener noreferrer">联系</a>&bull;
+          <a class="text-qw-cool-white hover:text-white mx-[5px]" href="https://blog.qweather.com" target="_blank" rel="noopener noreferrer">博客</a>&bull;
+          <a class="text-qw-cool-white hover:text-white ml-[5px]" href="https://github.com/qwd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="mb-[15px] md:mb-0">
+          <label class="mr-2.5" for="change-language">Language</label>
+          <select class="min-h-[30px] rounded-[5px] border border-qw-slate bg-white px-2.5 py-1 text-qw-text leading-normal" id="change-language" onchange="if (this.value) window.location.href=this.value">
+  <option value="/docs/configuration/api-host/" selected="selected">中文</option>
+  <option value="/en/docs/configuration/api-host/">English</option>
+</select>
+
+        </div>
+      </div>
+      
+      <div class="w-1/3 md:flex-1 text-center md:text-left">
+        <h3 class="text-qw-cool-white mb-[15px]">文档</h3>
+        <ul class="list-none p-0 m-0">
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/start/">开始使用</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/configuration/">开发配置</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/api/">开发文档</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/finance/">财务与费用</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/best-practices/">最佳实践</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/resource/">实用资料</a></li>
+          
+        </ul>
+      </div>
+      
+      <div class="w-1/3 md:flex-1 text-center md:text-left">
+        <h3 class="text-qw-cool-white mb-[15px]">特性</h3>
+        <ul class="list-none p-0 m-0">
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/features/service-and-data/">服务和数据</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/features/global-deployment/">全球部署</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="/docs/features/performance/">性能</a></li>
+          
+        </ul>
+      </div>
+      
+      <div class="w-1/3 md:flex-1 text-center md:text-left">
+        <h3 class="text-qw-cool-white mb-[15px]">更多</h3>
+        <ul class="list-none p-0 m-0">
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com">天气预报</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="https://map.qweather.com">天气地图</a></li>
+          
+          <li class="mb-[5px]"><a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com/app/">下载APP</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </div>
+  <div class="terms min-h-10 bg-[#2B2C2E] mb-0 py-2.5 leading-5 text-xs">
+    <div class="qw-container">
+      <div class="flex flex-wrap">
+        <div class="w-full md:w-auto mb-[5px] md:mb-0">
+          <ul class="flex list-none p-0 m-0">
+            <li class="mr-2.5">&copy; 2026 <a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com/en/" target="_blank" rel="noopener noreferrer">QWeather</a></li>
+            
+            <li class="mr-2.5"><a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com/terms/developers-eula/" target="_blank" rel="noopener noreferrer">许可协议</a></li>
+            
+            <li class="mr-2.5"><a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com/terms/privacy" target="_blank" rel="noopener noreferrer">隐私政策</a></li>
+            
+            <li class="mr-2.5"><a class="text-qw-cool-white hover:text-white" href="https://www.qweather.com/terms/disclaimer/" target="_blank" rel="noopener noreferrer">免责声明</a></li>
+            
+          </ul>
+        </div>
+        <div class="w-full md:flex-1 md:text-right mb-[5px] md:mb-0">
+          <a class="text-qw-cool-white hover:text-white" href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">京ICP备15048401号-11</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <script src="/assets/docsearch/docsearch@3.js" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.querySelector("#docsearch") && typeof docsearch === "function") {
+      const docSearchTranslations = {
+        modal: {
+          searchBox: {
+            resetButtonTitle: "清空",
+            cancelButtonText: "取消",
+          },
+          errorScreen: {
+            titleText: "无法获取结果",
+            helpText: "请检查你的网络连接。",
+          },
+          footer: {
+            selectText: "选择",
+            navigateText: "移动",
+            closeText: "关闭",
+          },
+          noResultsScreen: {
+            noResultsText: "找不到",
+            suggestedQueryText: "试试搜索",
+          },
+        },
+      };
+
+      docsearch({
+        container: "#docsearch",
+        appId: "T25W3F5EZF",
+        indexName: "qweather",
+        apiKey: "b6d7e64ad9d29597614562aa723ea028",
+        disableUserPersonalization: true,
+        placeholder: "搜索文档",
+        translations: docSearchTranslations
+      });
+    }
+
+    for (const link of document.links) {
+      if (link.hostname && link.hostname !== document.location.hostname) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    }
+  });
+</script>
+
+  </body>
+</html>
+

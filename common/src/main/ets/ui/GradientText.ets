@@ -1,9 +1,10 @@
 /**
- * 渐变文本（P1-4, docs/13 §4.4/§10, docs/11 §5）.
- * Hero temperature uses `Text.shaderStyle` with a linear shader so the number
- * itself carries the sky gradient; combined with the numeric-flip transition.
+ * 温度文本（P1-4, docs/13 §4.4/§10, docs/11 §5）.
  *
- * ⚠️ `shaderStyle` / `LinearGradientStyle` 属 API 20+ 新特性，签名以 DevEco 编译期为准。
+ * ⚠️ 历史实现用 `Text.shaderStyle(LinearGradientStyle)` 给数字做渐变填充，
+ * 但该 API 20+ 新特性在 API 26 真机上渲染异常——数字只剩空心描边、无填充。
+ * 依据「关掉特效仍可用」的可读性原则，改用稳定的单色 `fontColor`：
+ * 取 colors 首色为主色，数字始终实心可读；渐变氛围由卡片背景光晕承载。
  */
 @ComponentV2
 export struct GradientText {
@@ -13,25 +14,19 @@ export struct GradientText {
   @Param colors: ResourceColor[] = ['#F59E0B', '#3B82F6'];
   @Param flip: boolean = true;
 
-  /**
-   * `LinearGradientStyle` expects color stops `[ResourceColor, number][]` (color + position
-   * weight in 0..1), not a bare `ResourceColor[]`. Build evenly spaced stops from the colors.
-   */
-  private gradientStops(): Array<[ResourceColor, number]> {
-    const stops: Array<[ResourceColor, number]> = [];
-    const n: number = this.colors.length;
-    for (let i = 0; i < n; i++) {
-      const weight: number = n > 1 ? i / (n - 1) : 0;
-      stops.push([this.colors[i], weight]);
-    }
-    return stops;
+  // 翻牌 transition 复用同一实例，避免 build 重跑时反复 new 卡在 blur 中间态。
+  private flipTransition: NumericTextTransition = new NumericTextTransition({ enableBlur: true });
+
+  /** 主色 = colors 首色；单色实心填充，规避 shaderStyle 真机描边 bug。 */
+  private inkColor(): ResourceColor {
+    return this.colors.length > 0 ? this.colors[0] : '#111417';
   }
 
   build() {
     Text(this.text)
       .fontSize(this.fontSize)
       .fontWeight(this.fontWeight)
-      .contentTransition(this.flip ? new NumericTextTransition({ enableBlur: true }) : undefined)
-      .shaderStyle(new LinearGradientStyle({ colors: this.gradientStops(), direction: GradientDirection.Bottom }))
+      .fontColor(this.inkColor())
+      .contentTransition(this.flip ? this.flipTransition : undefined)
   }
 }

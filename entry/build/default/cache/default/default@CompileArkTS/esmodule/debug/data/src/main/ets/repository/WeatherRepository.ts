@@ -9,20 +9,25 @@ const NOW_TTL_MS: number = 30 * 60 * 1000;
  * Offline-first: serve RDB cache when fresh, else fetch & persist.
  */
 export class WeatherRepository {
-    async getWeather(loc: LocationInfo, lang: string, sourceId: string): Promise<WeatherData> {
+    async getWeather(loc: LocationInfo, lang: string, sourceId: string, forceRefresh: boolean = false): Promise<WeatherData> {
         const cached: WeatherData | undefined = await rdbStore.loadWeather(loc.id, sourceId);
-        if (cached && this.isFresh(cached.fetchedAt)) {
+        const needsOpenMeteoMigration: boolean = cached !== undefined && cached.source === 'open-meteo' &&
+            cached.schemaVersion !== 2;
+        if (!forceRefresh && !needsOpenMeteoMigration && cached && this.isFresh(cached.fetchedAt)) {
             Log.i(`cache hit for ${loc.name} via ${sourceId}`);
+            cached.cacheState = 'fresh';
             return cached;
         }
         try {
             const data: WeatherData = await getSource(sourceId).getCurrentAndForecast(loc, lang);
+            data.cacheState = 'network';
             await rdbStore.saveWeather(data);
             return data;
         }
         catch (error) {
             Log.e(`fetch failed for ${loc.name}: ${error}`);
             if (cached) {
+                cached.cacheState = 'stale';
                 return cached;
             }
             throw new Error(String(error));
@@ -32,6 +37,7 @@ export class WeatherRepository {
         return getSource(sourceId).searchLocation(query, lang);
     }
     private isFresh(fetchedAt: number, ttlMs: number = NOW_TTL_MS): boolean {
-        return Date.now() - fetchedAt < ttlMs;
+        const age: number = Date.now() - fetchedAt;
+        return Number.isFinite(age) && age >= 0 && age < ttlMs;
     }
 }

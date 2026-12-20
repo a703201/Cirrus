@@ -1,9 +1,10 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\GradientText.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ’ÔrD’²hostDependencyName®hostModuleName²../ui/GradientText¦commonD®./GradientText¦commonÚ­/**
- * æ¸å˜æ–‡æœ¬ï¼ˆP1-4, docs/13 Â§4.4/Â§10, docs/11 Â§5ï¼‰.
- * Hero temperature uses `Text.shaderStyle` with a linear shader so the number
- * itself carries the sky gradient; combined with the numeric-flip transition.
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙOE:\Codes\Project\Transplant\weather-app\common\src\main\ets\ui\GradientText.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ’ÔrD’²hostDependencyName®hostModuleName²../ui/GradientText¦commonD®./GradientText¦commonÚJ/**
+ * æ¸©åº¦æ–‡æœ¬ï¼ˆP1-4, docs/13 Â§4.4/Â§10, docs/11 Â§5ï¼‰.
  *
- * âš ï¸ `shaderStyle` / `LinearGradientStyle` å± API 20+ æ–°ç‰¹æ€§ï¼Œç­¾åä»¥ DevEco ç¼–è¯‘æœŸä¸ºå‡†ã€‚
+ * âš ï¸ å†å²å®ç°ç”¨ `Text.shaderStyle(LinearGradientStyle)` ç»™æ•°å­—åšæ¸å˜å¡«å……ï¼Œ
+ * ä½†è¯¥ API 20+ æ–°ç‰¹æ€§åœ¨ API 26 çœŸæœºä¸Šæ¸²æŸ“å¼‚å¸¸â€”â€”æ•°å­—åªå‰©ç©ºå¿ƒæè¾¹ã€æ— å¡«å……ã€‚
+ * ä¾æ®ã€Œå…³æ‰ç‰¹æ•ˆä»å¯ç”¨ã€çš„å¯è¯»æ€§åŸåˆ™ï¼Œæ”¹ç”¨ç¨³å®šçš„å•è‰² `fontColor`ï¼š
+ * å– colors é¦–è‰²ä¸ºä¸»è‰²ï¼Œæ•°å­—å§‹ç»ˆå®å¿ƒå¯è¯»ï¼›æ¸å˜æ°›å›´ç”±å¡ç‰‡èƒŒæ™¯å…‰æ™•æ‰¿è½½ã€‚
  */
 @ComponentV2
 export struct GradientText {
@@ -13,25 +14,19 @@ export struct GradientText {
   @Param colors: ResourceColor[] = ['#F59E0B', '#3B82F6'];
   @Param flip: boolean = true;
 
-  /**
-   * `LinearGradientStyle` expects color stops `[ResourceColor, number][]` (color + position
-   * weight in 0..1), not a bare `ResourceColor[]`. Build evenly spaced stops from the colors.
-   */
-  private gradientStops(): Array<[ResourceColor, number]> {
-    const stops: Array<[ResourceColor, number]> = [];
-    const n: number = this.colors.length;
-    for (let i = 0; i < n; i++) {
-      const weight: number = n > 1 ? i / (n - 1) : 0;
-      stops.push([this.colors[i], weight]);
-    }
-    return stops;
+  // ç¿»ç‰Œ transition å¤ç”¨åŒä¸€å®ä¾‹ï¼Œé¿å… build é‡è·‘æ—¶åå¤ new å¡åœ¨ blur ä¸­é—´æ€ã€‚
+  private flipTransition: NumericTextTransition = new NumericTextTransition({ enableBlur: true });
+
+  /** ä¸»è‰² = colors é¦–è‰²ï¼›å•è‰²å®å¿ƒå¡«å……ï¼Œè§„é¿ shaderStyle çœŸæœºæè¾¹ bugã€‚ */
+  private inkColor(): ResourceColor {
+    return this.colors.length > 0 ? this.colors[0] : '#111417';
   }
 
   build() {
     Text(this.text)
       .fontSize(this.fontSize)
       .fontWeight(this.fontWeight)
-      .contentTransition(this.flip ? new NumericTextTransition({ enableBlur: true }) : undefined)
-      .shaderStyle(new LinearGradientStyle({ colors: this.gradientStops(), direction: GradientDirection.Bottom }))
+      .fontColor(this.inkColor())
+      .contentTransition(this.flip ? this.flipTransition : undefined)
   }
 }ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

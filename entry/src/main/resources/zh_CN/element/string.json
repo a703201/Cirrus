@@ -313,6 +313,14 @@
       "value": "暂无预警"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "当前数据源不提供天气预警，请在设置中切换到和风天气查看官方预警。"
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "源不支持"
+    },
+    {
       "name": "updated_at",
       "value": "更新于"
     },

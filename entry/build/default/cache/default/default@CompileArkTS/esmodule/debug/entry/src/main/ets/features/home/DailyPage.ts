@@ -33,7 +33,7 @@ export class DailyPage extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331659, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331667, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_CAPTION + 1);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.sectionTitle(this.dark));

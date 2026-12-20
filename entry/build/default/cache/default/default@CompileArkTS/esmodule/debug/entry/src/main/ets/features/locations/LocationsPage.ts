@@ -24,7 +24,7 @@ export class LocationsPage extends ViewV2 {
         return themeModel.resolveDark();
     }
     private displayName(loc: LocationInfo): ResourceStr {
-        return loc.name.length > 0 ? locationTitle(loc) : { "id": 50331655, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
+        return loc.name.length > 0 ? locationTitle(loc) : { "id": 50331661, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" };
     }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
@@ -41,7 +41,7 @@ export class LocationsPage extends ViewV2 {
             Row.height(48);
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            TextInput.create({ placeholder: { "id": 50331668, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, text: this.query });
+            TextInput.create({ placeholder: { "id": 50331678, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, text: this.query });
             TextInput.onChange((v: string) => {
                 this.query = v;
             });
@@ -53,7 +53,7 @@ export class LocationsPage extends ViewV2 {
             TextInput.borderRadius(Tokens.RADIUS_MD);
         }, TextInput);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Button.createWithLabel({ "id": 50331653, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.createWithLabel({ "id": 50331657, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Button.height(40);
             Button.borderRadius(Tokens.RADIUS_MD);
             Button.backgroundColor(Tokens.accent(this.dark()));
@@ -64,7 +64,7 @@ export class LocationsPage extends ViewV2 {
         Button.pop();
         Row.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Button.createWithLabel({ "id": 50331652, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.createWithLabel({ "id": 50331655, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Button.width('100%');
             Button.height(44);
             Button.borderRadius(Tokens.RADIUS_MD);
@@ -99,7 +99,7 @@ export class LocationsPage extends ViewV2 {
             if (appStore.searching) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331674, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331685, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_CAPTION);
                         Text.fontColor(Tokens.subInk(this.dark()));
                     }, Text);
@@ -117,7 +117,7 @@ export class LocationsPage extends ViewV2 {
             if (appStore.searchResults.length > 0) {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331653, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331657, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_CAPTION);
                         Text.fontColor(Tokens.sectionTitle(this.dark()));
                         Text.letterSpacing(0.4);
@@ -266,7 +266,7 @@ export class LocationsPage extends ViewV2 {
                             if (ri.item.id === appStore.defaultId) {
                                 this.ifElseBranchUpdateFunction(0, () => {
                                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                                        Text.create({ "id": 50331660, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                                        Text.create({ "id": 50331668, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                                         Text.fontSize(Tokens.FONT_CAPTION);
                                         Text.fontColor(Tokens.accent(this.dark()));
                                     }, Text);
@@ -281,7 +281,7 @@ export class LocationsPage extends ViewV2 {
                         If.pop();
                         Column.pop();
                         this.observeComponentCreation2((elmtId, isInitialRender) => {
-                            Button.createWithLabel({ "id": 50331654, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                            Button.createWithLabel({ "id": 50331658, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                             Button.fontSize(Tokens.FONT_CAPTION);
                             Button.height(30);
                             Button.borderRadius(Tokens.RADIUS_SM);
@@ -293,7 +293,7 @@ export class LocationsPage extends ViewV2 {
                         }, Button);
                         Button.pop();
                         this.observeComponentCreation2((elmtId, isInitialRender) => {
-                            Button.createWithLabel({ "id": 50331651, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                            Button.createWithLabel({ "id": 50331653, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                             Button.fontSize(Tokens.FONT_CAPTION);
                             Button.height(30);
                             Button.borderRadius(Tokens.RADIUS_SM);

@@ -37,3 +37,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
     materialLevel: MaterialTier.AUTO,
     qweatherApiKey: ''
 };
+/**
+ * 数据源是否提供天气预警。
+ * Open-Meteo 公开 API 无预警字段也无预警端点；和风天气有 /warning/now。
+ * UI 据此区分「无预警」与「数据源不支持预警」，避免显示误导性的 0。
+ */
+export function sourceSupportsAlerts(sourceId: string): boolean {
+    return sourceId === 'qweather';
+}

@@ -8,18 +8,22 @@ export class HourlyPage extends ViewV2 {
         super(parent, elmtId, extraInfo);
         this.initParam("weather", (params && "weather" in params) ? params.weather : undefined);
         this.initParam("unit", (params && "unit" in params) ? params.unit : TemperatureUnit.CELSIUS);
+        this.initParam("lang", (params && "lang" in params) ? params.lang : 'en');
         this.initParam("dark", (params && "dark" in params) ? params.dark : false);
         this.finalizeConstruction();
     }
     public resetStateVarsOnReuse(params: Object): void {
         this.resetParam("weather", (params && "weather" in params) ? params.weather : undefined);
         this.resetParam("unit", (params && "unit" in params) ? params.unit : TemperatureUnit.CELSIUS);
+        this.resetParam("lang", (params && "lang" in params) ? params.lang : 'en');
         this.resetParam("dark", (params && "dark" in params) ? params.dark : false);
     }
     @Param
     readonly weather: WeatherData | undefined;
     @Param
     readonly unit: TemperatureUnit;
+    @Param
+    readonly lang: string;
     @Param
     readonly dark: boolean;
     initialRender() {
@@ -29,7 +33,7 @@ export class HourlyPage extends ViewV2 {
             Column.alignItems(HorizontalAlign.Start);
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create({ "id": 50331662, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Text.create({ "id": 50331670, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
             Text.fontSize(Tokens.FONT_CAPTION + 1);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.sectionTitle(this.dark));
@@ -54,10 +58,10 @@ export class HourlyPage extends ViewV2 {
                     Column.backgroundColor(Tokens.cardBg(this.dark));
                     Column.borderRadius(Tokens.RADIUS_MD);
                     Column.accessibilityGroup(true);
-                    Column.accessibilityText(`${DateTimeUtil.formatHour(ri.item.time)} ${UnitUtil.convertTemp(ri.item.temperature, this.unit)}度 降水概率${ri.item.precipProb}%`);
+                    Column.accessibilityText(`${DateTimeUtil.formatHour(ri.item.time, this.weather?.location.timezone ?? '', this.lang)} ${UnitUtil.convertTemp(ri.item.temperature, this.unit)}度 降水概率${ri.item.precipProb}%`);
                 }, Column);
                 this.observeComponentCreation2((elmtId, isInitialRender) => {
-                    Text.create(DateTimeUtil.formatHour(ri.item.time));
+                    Text.create(DateTimeUtil.formatHour(ri.item.time, this.weather?.location.timezone ?? '', this.lang));
                     Text.fontSize(Tokens.FONT_CAPTION);
                     Text.fontColor(Tokens.subInk(this.dark));
                 }, Text);
@@ -92,6 +96,9 @@ export class HourlyPage extends ViewV2 {
         }
         if ("unit" in params) {
             this.updateParam("unit", params.unit);
+        }
+        if ("lang" in params) {
+            this.updateParam("lang", params.lang);
         }
         if ("dark" in params) {
             this.updateParam("dark", params.dark);

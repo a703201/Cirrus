@@ -47,7 +47,7 @@ export class MinutelyPage extends ViewV2 {
                         Column.alignItems(HorizontalAlign.Start);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
-                        Text.create({ "id": 50331779, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.create({ "id": 50331672, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                         Text.fontSize(Tokens.FONT_CAPTION + 1);
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor(Tokens.sectionTitle(this.dark));
@@ -79,7 +79,7 @@ export class MinutelyPage extends ViewV2 {
                         else if (this.maxPrecip() <= 0) {
                             this.ifElseBranchUpdateFunction(1, () => {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
-                                    Text.create({ "id": 50331780, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                                    Text.create({ "id": 50331683, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
                                     Text.fontSize(Tokens.FONT_CAPTION + 1);
                                     Text.fontColor(Tokens.subInk(this.dark));
                                 }, Text);

@@ -13,599 +13,607 @@
 			"id":	"0x03000002"
 		}, {
 			"type":	"string",
-			"name":	"action_delete",
+			"name":	"action_cancel",
 			"id":	"0x03000003"
 		}, {
 			"type":	"string",
-			"name":	"action_locate",
+			"name":	"action_clear",
 			"id":	"0x03000004"
 		}, {
 			"type":	"string",
-			"name":	"action_search",
+			"name":	"action_delete",
 			"id":	"0x03000005"
 		}, {
 			"type":	"string",
-			"name":	"action_set_default",
+			"name":	"action_edit",
 			"id":	"0x03000006"
 		}, {
 			"type":	"string",
-			"name":	"current_location",
+			"name":	"action_locate",
 			"id":	"0x03000007"
 		}, {
 			"type":	"string",
-			"name":	"entry_desc",
+			"name":	"action_save",
 			"id":	"0x03000008"
 		}, {
 			"type":	"string",
-			"name":	"form_desc",
+			"name":	"action_search",
 			"id":	"0x03000009"
 		}, {
 			"type":	"string",
-			"name":	"label_cloud",
+			"name":	"action_set_default",
 			"id":	"0x0300000A"
 		}, {
 			"type":	"string",
-			"name":	"label_daily",
+			"name":	"alerts_unsupported",
 			"id":	"0x0300000B"
 		}, {
 			"type":	"string",
-			"name":	"label_default",
+			"name":	"alerts_unsupported_hint",
 			"id":	"0x0300000C"
 		}, {
 			"type":	"string",
-			"name":	"label_details",
+			"name":	"current_location",
 			"id":	"0x0300000D"
 		}, {
 			"type":	"string",
-			"name":	"label_hourly",
+			"name":	"entry_desc",
 			"id":	"0x0300000E"
 		}, {
 			"type":	"string",
-			"name":	"label_humidity",
+			"name":	"form_desc",
 			"id":	"0x0300000F"
 		}, {
 			"type":	"string",
-			"name":	"label_pressure",
+			"name":	"label_air_quality",
 			"id":	"0x03000010"
 		}, {
 			"type":	"string",
-			"name":	"label_uv",
+			"name":	"label_aqi",
 			"id":	"0x03000011"
 		}, {
 			"type":	"string",
-			"name":	"label_visibility",
+			"name":	"label_cloud",
 			"id":	"0x03000012"
 		}, {
 			"type":	"string",
-			"name":	"label_wind",
+			"name":	"label_daily",
 			"id":	"0x03000013"
 		}, {
 			"type":	"string",
-			"name":	"location_search",
+			"name":	"label_default",
 			"id":	"0x03000014"
 		}, {
 			"type":	"string",
-			"name":	"material_auto",
+			"name":	"label_details",
 			"id":	"0x03000015"
 		}, {
 			"type":	"string",
-			"name":	"material_exquisite",
+			"name":	"label_hourly",
 			"id":	"0x03000016"
 		}, {
 			"type":	"string",
-			"name":	"material_gentle",
+			"name":	"label_humidity",
 			"id":	"0x03000017"
 		}, {
 			"type":	"string",
-			"name":	"material_smooth",
+			"name":	"label_minutely",
 			"id":	"0x03000018"
 		}, {
 			"type":	"string",
-			"name":	"module_desc",
+			"name":	"label_pressure",
 			"id":	"0x03000019"
 		}, {
 			"type":	"string",
-			"name":	"msg_loading",
+			"name":	"label_uv",
 			"id":	"0x0300001A"
 		}, {
 			"type":	"string",
-			"name":	"msg_offline",
+			"name":	"label_visibility",
 			"id":	"0x0300001B"
 		}, {
 			"type":	"string",
-			"name":	"no_alerts",
+			"name":	"label_wind",
 			"id":	"0x0300001C"
 		}, {
 			"type":	"string",
-			"name":	"no_data",
+			"name":	"language_restart_hint",
 			"id":	"0x0300001D"
 		}, {
 			"type":	"string",
-			"name":	"perm_bg",
+			"name":	"location_search",
 			"id":	"0x0300001E"
 		}, {
 			"type":	"string",
-			"name":	"perm_internet",
+			"name":	"material_auto",
 			"id":	"0x0300001F"
 		}, {
 			"type":	"string",
-			"name":	"perm_location",
+			"name":	"material_exquisite",
 			"id":	"0x03000020"
 		}, {
 			"type":	"string",
-			"name":	"settings_language",
+			"name":	"material_gentle",
 			"id":	"0x03000021"
 		}, {
 			"type":	"string",
-			"name":	"settings_language_system",
+			"name":	"material_smooth",
 			"id":	"0x03000022"
 		}, {
 			"type":	"string",
-			"name":	"settings_material",
+			"name":	"minutely_no_rain",
 			"id":	"0x03000023"
 		}, {
 			"type":	"string",
-			"name":	"settings_privacy",
+			"name":	"module_desc",
 			"id":	"0x03000024"
 		}, {
 			"type":	"string",
-			"name":	"settings_source",
+			"name":	"msg_loading",
 			"id":	"0x03000025"
 		}, {
 			"type":	"string",
-			"name":	"settings_theme",
+			"name":	"msg_offline",
 			"id":	"0x03000026"
 		}, {
 			"type":	"string",
-			"name":	"settings_theme_auto",
+			"name":	"no_alerts",
 			"id":	"0x03000027"
 		}, {
 			"type":	"string",
-			"name":	"settings_theme_dark",
+			"name":	"no_data",
 			"id":	"0x03000028"
 		}, {
 			"type":	"string",
-			"name":	"settings_theme_light",
+			"name":	"perm_bg",
 			"id":	"0x03000029"
 		}, {
 			"type":	"string",
-			"name":	"settings_unit",
+			"name":	"perm_internet",
 			"id":	"0x0300002A"
 		}, {
 			"type":	"string",
-			"name":	"tab_alerts",
+			"name":	"perm_location",
 			"id":	"0x0300002B"
 		}, {
 			"type":	"string",
-			"name":	"tab_home",
+			"name":	"privacy_data_flow_title",
 			"id":	"0x0300002C"
 		}, {
 			"type":	"string",
-			"name":	"tab_locations",
+			"name":	"privacy_flow_local_body",
 			"id":	"0x0300002D"
 		}, {
 			"type":	"string",
-			"name":	"tab_settings",
+			"name":	"privacy_flow_local_title",
 			"id":	"0x0300002E"
 		}, {
 			"type":	"string",
-			"name":	"unit_celsius",
+			"name":	"privacy_flow_no_track_body",
 			"id":	"0x0300002F"
 		}, {
 			"type":	"string",
-			"name":	"unit_fahrenheit",
+			"name":	"privacy_flow_no_track_title",
 			"id":	"0x03000030"
 		}, {
 			"type":	"string",
-			"name":	"updated_at",
-			"id":	"0x03000031"
-		}, {
-			"type":	"color",
-			"name":	"start_window_background",
-			"id":	"0x03000032"
-		}, {
-			"type":	"profile",
-			"name":	"form_config",
-			"id":	"0x03000033"
-		}, {
-			"type":	"profile",
-			"name":	"main_pages",
-			"id":	"0x03000034"
-		}, {
-			"type":	"media",
-			"name":	"wx_clear_day",
-			"id":	"0x03000035"
-		}, {
-			"type":	"media",
-			"name":	"wx_clear_night",
-			"id":	"0x03000036"
-		}, {
-			"type":	"media",
-			"name":	"wx_drizzle_dense_day",
-			"id":	"0x03000037"
-		}, {
-			"type":	"media",
-			"name":	"wx_drizzle_light_day",
-			"id":	"0x03000038"
-		}, {
-			"type":	"media",
-			"name":	"wx_drizzle_moderate_day",
-			"id":	"0x03000039"
-		}, {
-			"type":	"media",
-			"name":	"wx_fog_day",
-			"id":	"0x0300003A"
-		}, {
-			"type":	"media",
-			"name":	"wx_fog_rime_day",
-			"id":	"0x0300003B"
-		}, {
-			"type":	"media",
-			"name":	"wx_freezing_drizzle_dense_day",
-			"id":	"0x0300003C"
-		}, {
-			"type":	"media",
-			"name":	"wx_freezing_drizzle_light_day",
-			"id":	"0x0300003D"
-		}, {
-			"type":	"media",
-			"name":	"wx_freezing_rain_heavy_day",
-			"id":	"0x0300003E"
-		}, {
-			"type":	"media",
-			"name":	"wx_freezing_rain_light_day",
-			"id":	"0x0300003F"
-		}, {
-			"type":	"media",
-			"name":	"wx_mainly_clear_day",
-			"id":	"0x03000040"
-		}, {
-			"type":	"media",
-			"name":	"wx_mainly_clear_night",
-			"id":	"0x03000041"
-		}, {
-			"type":	"media",
-			"name":	"wx_overcast_day",
-			"id":	"0x03000042"
-		}, {
-			"type":	"media",
-			"name":	"wx_partly_cloudy_day",
-			"id":	"0x03000043"
-		}, {
-			"type":	"media",
-			"name":	"wx_partly_cloudy_night",
-			"id":	"0x03000044"
-		}, {
-			"type":	"media",
-			"name":	"wx_rain_heavy_day",
-			"id":	"0x03000045"
-		}, {
-			"type":	"media",
-			"name":	"wx_rain_light_day",
-			"id":	"0x03000046"
-		}, {
-			"type":	"media",
-			"name":	"wx_rain_moderate_day",
-			"id":	"0x03000047"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_light_day",
-			"id":	"0x03000048"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_light_night",
-			"id":	"0x03000049"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_moderate_day",
-			"id":	"0x0300004A"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_moderate_night",
-			"id":	"0x0300004B"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_violent_day",
-			"id":	"0x0300004C"
-		}, {
-			"type":	"media",
-			"name":	"wx_showers_violent_night",
-			"id":	"0x0300004D"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_grains_day",
-			"id":	"0x0300004E"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_heavy_day",
-			"id":	"0x0300004F"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_light_day",
-			"id":	"0x03000050"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_moderate_day",
-			"id":	"0x03000051"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_showers_heavy_day",
-			"id":	"0x03000052"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_showers_heavy_night",
-			"id":	"0x03000053"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_showers_light_day",
-			"id":	"0x03000054"
-		}, {
-			"type":	"media",
-			"name":	"wx_snow_showers_light_night",
-			"id":	"0x03000055"
-		}, {
-			"type":	"media",
-			"name":	"wx_thunderstorm_day",
-			"id":	"0x03000056"
-		}, {
-			"type":	"media",
-			"name":	"wx_thunderstorm_hail_heavy_day",
-			"id":	"0x03000057"
-		}, {
-			"type":	"media",
-			"name":	"wx_thunderstorm_hail_light_day",
-			"id":	"0x03000058"
-		}, {
-			"type":	"string",
-			"name":	"label_air_quality",
-			"id":	"0x03000059"
-		}, {
-			"type":	"string",
-			"name":	"label_aqi",
-			"id":	"0x0300005A"
-		}, {
-			"type":	"string",
-			"name":	"privacy_data_flow_title",
-			"id":	"0x0300005B"
-		}, {
-			"type":	"string",
-			"name":	"privacy_flow_local_body",
-			"id":	"0x0300005C"
-		}, {
-			"type":	"string",
-			"name":	"privacy_flow_local_title",
-			"id":	"0x0300005D"
-		}, {
-			"type":	"string",
-			"name":	"privacy_flow_no_track_body",
-			"id":	"0x0300005E"
-		}, {
-			"type":	"string",
-			"name":	"privacy_flow_no_track_title",
-			"id":	"0x0300005F"
-		}, {
-			"type":	"string",
 			"name":	"privacy_flow_out_body",
-			"id":	"0x03000060"
+			"id":	"0x03000031"
 		}, {
 			"type":	"string",
 			"name":	"privacy_flow_out_title",
-			"id":	"0x03000061"
+			"id":	"0x03000032"
 		}, {
 			"type":	"string",
 			"name":	"privacy_flow_push_body",
-			"id":	"0x03000062"
+			"id":	"0x03000033"
 		}, {
 			"type":	"string",
 			"name":	"privacy_flow_push_title",
-			"id":	"0x03000063"
+			"id":	"0x03000034"
 		}, {
 			"type":	"string",
 			"name":	"privacy_flow_sync_body",
-			"id":	"0x03000064"
+			"id":	"0x03000035"
 		}, {
 			"type":	"string",
 			"name":	"privacy_flow_sync_title",
-			"id":	"0x03000065"
+			"id":	"0x03000036"
 		}, {
 			"type":	"string",
 			"name":	"privacy_meta_note",
-			"id":	"0x03000066"
+			"id":	"0x03000037"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_internet_body",
-			"id":	"0x03000067"
+			"id":	"0x03000038"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_internet_title",
-			"id":	"0x03000068"
+			"id":	"0x03000039"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_location_body",
-			"id":	"0x03000069"
+			"id":	"0x0300003A"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_location_title",
-			"id":	"0x0300006A"
+			"id":	"0x0300003B"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_notification_body",
-			"id":	"0x0300006B"
+			"id":	"0x0300003C"
 		}, {
 			"type":	"string",
 			"name":	"privacy_perm_notification_title",
-			"id":	"0x0300006C"
+			"id":	"0x0300003D"
 		}, {
 			"type":	"string",
 			"name":	"privacy_permissions_title",
-			"id":	"0x0300006D"
+			"id":	"0x0300003E"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_collect_body",
-			"id":	"0x0300006E"
+			"id":	"0x0300003F"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_collect_title",
-			"id":	"0x0300006F"
+			"id":	"0x03000040"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_contact_body",
-			"id":	"0x03000070"
+			"id":	"0x03000041"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_contact_title",
-			"id":	"0x03000071"
+			"id":	"0x03000042"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_cross_border_body",
-			"id":	"0x03000072"
+			"id":	"0x03000043"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_cross_border_title",
-			"id":	"0x03000073"
+			"id":	"0x03000044"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_minors_body",
-			"id":	"0x03000074"
+			"id":	"0x03000045"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_minors_title",
-			"id":	"0x03000075"
+			"id":	"0x03000046"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_rights_body",
-			"id":	"0x03000076"
+			"id":	"0x03000047"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_rights_title",
-			"id":	"0x03000077"
+			"id":	"0x03000048"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_storage_body",
-			"id":	"0x03000078"
+			"id":	"0x03000049"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_storage_title",
-			"id":	"0x03000079"
+			"id":	"0x0300004A"
 		}, {
 			"type":	"string",
 			"name":	"privacy_policy_title",
-			"id":	"0x0300007A"
+			"id":	"0x0300004B"
 		}, {
 			"type":	"string",
 			"name":	"privacy_third_openmeteo_body",
-			"id":	"0x0300007B"
+			"id":	"0x0300004C"
 		}, {
 			"type":	"string",
 			"name":	"privacy_third_openmeteo_title",
-			"id":	"0x0300007C"
+			"id":	"0x0300004D"
 		}, {
 			"type":	"string",
 			"name":	"privacy_third_party_title",
-			"id":	"0x0300007D"
+			"id":	"0x0300004E"
 		}, {
 			"type":	"string",
 			"name":	"privacy_third_qweather_body",
-			"id":	"0x0300007E"
+			"id":	"0x0300004F"
 		}, {
 			"type":	"string",
 			"name":	"privacy_third_qweather_title",
-			"id":	"0x0300007F"
+			"id":	"0x03000050"
 		}, {
 			"type":	"string",
 			"name":	"privacy_title",
-			"id":	"0x03000080"
-		}, {
-			"type":	"string",
-			"name":	"action_clear",
-			"id":	"0x03000081"
-		}, {
-			"type":	"string",
-			"name":	"action_save",
-			"id":	"0x03000082"
-		}, {
-			"type":	"string",
-			"name":	"label_minutely",
-			"id":	"0x03000083"
-		}, {
-			"type":	"string",
-			"name":	"minutely_no_rain",
-			"id":	"0x03000084"
+			"id":	"0x03000051"
 		}, {
 			"type":	"string",
 			"name":	"qweather_key_cleared",
-			"id":	"0x03000085"
-		}, {
-			"type":	"string",
-			"name":	"qweather_key_hint",
-			"id":	"0x03000086"
-		}, {
-			"type":	"string",
-			"name":	"qweather_key_invalid",
-			"id":	"0x03000087"
-		}, {
-			"type":	"string",
-			"name":	"qweather_key_saved",
-			"id":	"0x03000088"
-		}, {
-			"type":	"string",
-			"name":	"settings_qweather_key",
-			"id":	"0x03000089"
-		}, {
-			"type":	"string",
-			"name":	"action_cancel",
-			"id":	"0x0300008A"
-		}, {
-			"type":	"string",
-			"name":	"action_edit",
-			"id":	"0x0300008B"
-		}, {
-			"type":	"string",
-			"name":	"language_restart_hint",
-			"id":	"0x0300008C"
+			"id":	"0x03000052"
 		}, {
 			"type":	"string",
 			"name":	"qweather_key_configured",
-			"id":	"0x0300008D"
+			"id":	"0x03000053"
 		}, {
 			"type":	"string",
 			"name":	"qweather_key_dialog_desc",
-			"id":	"0x0300008E"
+			"id":	"0x03000054"
 		}, {
 			"type":	"string",
 			"name":	"qweather_key_dialog_title",
-			"id":	"0x0300008F"
+			"id":	"0x03000055"
 		}, {
 			"type":	"string",
 			"name":	"qweather_key_empty",
-			"id":	"0x03000090"
+			"id":	"0x03000056"
+		}, {
+			"type":	"string",
+			"name":	"qweather_key_hint",
+			"id":	"0x03000057"
+		}, {
+			"type":	"string",
+			"name":	"qweather_key_invalid",
+			"id":	"0x03000058"
+		}, {
+			"type":	"string",
+			"name":	"qweather_key_saved",
+			"id":	"0x03000059"
 		}, {
 			"type":	"string",
 			"name":	"qweather_source_unconfigured",
-			"id":	"0x03000091"
+			"id":	"0x0300005A"
+		}, {
+			"type":	"string",
+			"name":	"settings_language",
+			"id":	"0x0300005B"
+		}, {
+			"type":	"string",
+			"name":	"settings_language_system",
+			"id":	"0x0300005C"
+		}, {
+			"type":	"string",
+			"name":	"settings_material",
+			"id":	"0x0300005D"
+		}, {
+			"type":	"string",
+			"name":	"settings_privacy",
+			"id":	"0x0300005E"
+		}, {
+			"type":	"string",
+			"name":	"settings_qweather_key",
+			"id":	"0x0300005F"
+		}, {
+			"type":	"string",
+			"name":	"settings_source",
+			"id":	"0x03000060"
+		}, {
+			"type":	"string",
+			"name":	"settings_theme",
+			"id":	"0x03000061"
+		}, {
+			"type":	"string",
+			"name":	"settings_theme_auto",
+			"id":	"0x03000062"
+		}, {
+			"type":	"string",
+			"name":	"settings_theme_dark",
+			"id":	"0x03000063"
+		}, {
+			"type":	"string",
+			"name":	"settings_theme_light",
+			"id":	"0x03000064"
+		}, {
+			"type":	"string",
+			"name":	"settings_unit",
+			"id":	"0x03000065"
+		}, {
+			"type":	"string",
+			"name":	"tab_alerts",
+			"id":	"0x03000066"
+		}, {
+			"type":	"string",
+			"name":	"tab_home",
+			"id":	"0x03000067"
+		}, {
+			"type":	"string",
+			"name":	"tab_locations",
+			"id":	"0x03000068"
+		}, {
+			"type":	"string",
+			"name":	"tab_settings",
+			"id":	"0x03000069"
+		}, {
+			"type":	"string",
+			"name":	"unit_celsius",
+			"id":	"0x0300006A"
+		}, {
+			"type":	"string",
+			"name":	"unit_fahrenheit",
+			"id":	"0x0300006B"
+		}, {
+			"type":	"string",
+			"name":	"updated_at",
+			"id":	"0x0300006C"
+		}, {
+			"type":	"color",
+			"name":	"start_window_background",
+			"id":	"0x0300006D"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_location",
-			"id":	"0x03000092"
+			"id":	"0x0300006E"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_location_filled",
-			"id":	"0x03000093"
+			"id":	"0x0300006F"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_settings",
-			"id":	"0x03000094"
+			"id":	"0x03000070"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_settings_filled",
-			"id":	"0x03000095"
+			"id":	"0x03000071"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_weather",
-			"id":	"0x03000096"
+			"id":	"0x03000072"
 		}, {
 			"type":	"media",
 			"name":	"ic_nav_weather_outline",
+			"id":	"0x03000073"
+		}, {
+			"type":	"profile",
+			"name":	"form_config",
+			"id":	"0x03000074"
+		}, {
+			"type":	"profile",
+			"name":	"main_pages",
+			"id":	"0x03000075"
+		}, {
+			"type":	"media",
+			"name":	"wx_clear_day",
+			"id":	"0x03000076"
+		}, {
+			"type":	"media",
+			"name":	"wx_clear_night",
+			"id":	"0x03000077"
+		}, {
+			"type":	"media",
+			"name":	"wx_drizzle_dense_day",
+			"id":	"0x03000078"
+		}, {
+			"type":	"media",
+			"name":	"wx_drizzle_light_day",
+			"id":	"0x03000079"
+		}, {
+			"type":	"media",
+			"name":	"wx_drizzle_moderate_day",
+			"id":	"0x0300007A"
+		}, {
+			"type":	"media",
+			"name":	"wx_fog_day",
+			"id":	"0x0300007B"
+		}, {
+			"type":	"media",
+			"name":	"wx_fog_rime_day",
+			"id":	"0x0300007C"
+		}, {
+			"type":	"media",
+			"name":	"wx_freezing_drizzle_dense_day",
+			"id":	"0x0300007D"
+		}, {
+			"type":	"media",
+			"name":	"wx_freezing_drizzle_light_day",
+			"id":	"0x0300007E"
+		}, {
+			"type":	"media",
+			"name":	"wx_freezing_rain_heavy_day",
+			"id":	"0x0300007F"
+		}, {
+			"type":	"media",
+			"name":	"wx_freezing_rain_light_day",
+			"id":	"0x03000080"
+		}, {
+			"type":	"media",
+			"name":	"wx_mainly_clear_day",
+			"id":	"0x03000081"
+		}, {
+			"type":	"media",
+			"name":	"wx_mainly_clear_night",
+			"id":	"0x03000082"
+		}, {
+			"type":	"media",
+			"name":	"wx_overcast_day",
+			"id":	"0x03000083"
+		}, {
+			"type":	"media",
+			"name":	"wx_partly_cloudy_day",
+			"id":	"0x03000084"
+		}, {
+			"type":	"media",
+			"name":	"wx_partly_cloudy_night",
+			"id":	"0x03000085"
+		}, {
+			"type":	"media",
+			"name":	"wx_rain_heavy_day",
+			"id":	"0x03000086"
+		}, {
+			"type":	"media",
+			"name":	"wx_rain_light_day",
+			"id":	"0x03000087"
+		}, {
+			"type":	"media",
+			"name":	"wx_rain_moderate_day",
+			"id":	"0x03000088"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_light_day",
+			"id":	"0x03000089"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_light_night",
+			"id":	"0x0300008A"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_moderate_day",
+			"id":	"0x0300008B"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_moderate_night",
+			"id":	"0x0300008C"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_violent_day",
+			"id":	"0x0300008D"
+		}, {
+			"type":	"media",
+			"name":	"wx_showers_violent_night",
+			"id":	"0x0300008E"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_grains_day",
+			"id":	"0x0300008F"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_heavy_day",
+			"id":	"0x03000090"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_light_day",
+			"id":	"0x03000091"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_moderate_day",
+			"id":	"0x03000092"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_showers_heavy_day",
+			"id":	"0x03000093"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_showers_heavy_night",
+			"id":	"0x03000094"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_showers_light_day",
+			"id":	"0x03000095"
+		}, {
+			"type":	"media",
+			"name":	"wx_snow_showers_light_night",
+			"id":	"0x03000096"
+		}, {
+			"type":	"media",
+			"name":	"wx_thunderstorm_day",
 			"id":	"0x03000097"
+		}, {
+			"type":	"media",
+			"name":	"wx_thunderstorm_hail_heavy_day",
+			"id":	"0x03000098"
+		}, {
+			"type":	"media",
+			"name":	"wx_thunderstorm_hail_light_day",
+			"id":	"0x03000099"
 		}]
 }

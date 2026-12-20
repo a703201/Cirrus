@@ -14,18 +14,35 @@ export interface LocationInfo {
     admin2?: string;
     /** 国家/地区（可选）。 */
     country?: string;
+    /** 人口（用于搜索排序，可选）。 */
+    population?: number;
+    /** 地点类型编码（如 PPLA2/PPLC，用于搜索排序，可选）。 */
+    featureCode?: string;
 }
-/** 位置副标题（行政区划），用于搜索结果消歧，如「北京市 · 朝阳区 · 中国」。 */
+/**
+ * 位置主标题：城市 + 区县，如「北京市房山区」。
+ * 关键修正：当城市名与地名互为包含关系（上海 / 上海市）时**不得再拼接**，
+ * 否则会出现「上海市上海」这类重复标题。
+ */
+export function locationTitle(loc: LocationInfo): string {
+    const city: string = (loc.admin2 ?? '').length > 0 ? (loc.admin2 ?? '') : (loc.admin1 ?? '');
+    const name: string = loc.name;
+    if (city.length === 0 || city === name) {
+        return name;
+    }
+    if (city.startsWith(name) || name.startsWith(city)) {
+        return name.length >= city.length ? name : city;
+    }
+    return `${city}${name}`;
+}
+/** 位置副标题：省 / 国家（与主标题中的城市去重）。 */
 export function locationSubtitle(loc: LocationInfo): string {
     const parts: string[] = [];
     const a1: string = loc.admin1 ?? '';
     const a2: string = loc.admin2 ?? '';
     const c: string = loc.country ?? '';
-    if (a1.length > 0) {
+    if (a1.length > 0 && a1 !== a2) {
         parts.push(a1);
-    }
-    if (a2.length > 0 && a2 !== a1) {
-        parts.push(a2);
     }
     if (c.length > 0) {
         parts.push(c);
@@ -41,10 +58,10 @@ export interface CurrentWeather {
     pressure: number;
     cloud: number;
     visibility: number;
-    uvIndex: number;
+    uvIndex?: number;
     weatherCode: number;
     isDay: boolean;
-    precipProb: number;
+    precipProb?: number;
 }
 export interface HourlyPoint {
     time: number;
@@ -74,6 +91,7 @@ export interface AirQuality {
     aqi: number;
     pm25: number;
     pm10: number;
+    standard?: string;
 }
 export interface WeatherAlert {
     level: string;
@@ -83,6 +101,11 @@ export interface WeatherAlert {
     expires: number;
 }
 export interface WeatherData {
+    schemaVersion?: number;
+    language?: string;
+    observedAt?: number;
+    cacheState?: 'network' | 'fresh' | 'stale';
+    alertsStatus?: 'ready' | 'failed' | 'unsupported';
     location: LocationInfo;
     current: CurrentWeather;
     hourly: HourlyPoint[];

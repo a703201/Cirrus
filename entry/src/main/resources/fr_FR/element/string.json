@@ -313,6 +313,14 @@
       "value": "Aucune alerte active"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "Cette source ne fournit pas d'alertes météo. Passez à QWeather dans les paramètres pour voir les alertes officielles."
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "Non pris en charge"
+    },
+    {
       "name": "updated_at",
       "value": "Mis à jour à"
     },

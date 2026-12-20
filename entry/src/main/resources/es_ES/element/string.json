@@ -313,6 +313,14 @@
       "value": "Sin alertas activas"
     },
     {
+      "name": "alerts_unsupported",
+      "value": "Esta fuente no ofrece alertas meteorológicas. Cambia a QWeather en Ajustes para ver las alertas oficiales."
+    },
+    {
+      "name": "alerts_unsupported_hint",
+      "value": "No compatible"
+    },
+    {
       "name": "updated_at",
       "value": "Actualizado a"
     },

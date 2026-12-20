@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T01:39:03.368Z",
+  "scope": "entry and watch module permission declarations, network dependency, and location runtime requests",
+  "status": "pass",
+  "modules": [
+    {
+      "module": "entry",
+      "manifest": "entry/src/main/module.json5",
+      "usesSharedData": true,
+      "declared": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.LOCATION",
+        "ohos.permission.APPROXIMATELY_LOCATION"
+      ],
+      "requestedAtRuntime": [
+        "ohos.permission.APPROXIMATELY_LOCATION",
+        "ohos.permission.LOCATION"
+      ],
+      "checks": [
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "normal",
+          "result": "pass",
+          "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        },
+        {
+          "permission": "ohos.permission.LOCATION",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        },
+        {
+          "permission": "ohos.permission.APPROXIMATELY_LOCATION",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        }
+      ],
+      "review": []
+    },
+    {
+      "module": "watch",
+      "manifest": "watch/src/main/module.json5",
+      "usesSharedData": true,
+      "declared": [
+        "ohos.permission.INTERNET"
+      ],
+      "requestedAtRuntime": [],
+      "checks": [
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "normal",
+          "result": "pass",
+          "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        }
+      ],
+      "review": []
+    }
+  ],
+  "issues": []
+}
