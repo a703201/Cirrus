@@ -1,0 +1,72 @@
+{
+  "string": [
+    {
+      "name": "tab_locations",
+      "value": "Orte"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Design"
+    },
+    {
+      "name": "location_search",
+      "value": "Stadt suchen"
+    },
+    {
+      "name": "msg_loading",
+      "value": "Laden..."
+    },
+    {
+      "name": "action_search",
+      "value": "Suchen"
+    },
+    {
+      "name": "action_retry",
+      "value": "Erneut versuchen"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "Wetter konnte nicht aktualisiert werden"
+    },
+    {
+      "name": "weather_stale",
+      "value": "Aktualisierung fehlgeschlagen. Zuletzt gespeichertes Wetter wird angezeigt."
+    },
+    {
+      "name": "search_empty",
+      "value": "Keine Stadt gefunden. Anderen Namen versuchen."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "Gespeicherte Städte"
+    },
+    {
+      "name": "watch_empty",
+      "value": "Zuerst eine Stadt suchen und hinzufügen"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "Gerätedaten konnten nicht gelesen werden. Erneut versuchen."
+    },
+    {
+      "name": "search_failed",
+      "value": "Suche fehlgeschlagen. Netzwerk prüfen und erneut versuchen."
+    },
+    {
+      "name": "action_back",
+      "value": "Zurück"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Abbrechen"
+    },
+    {
+      "name": "action_delete",
+      "value": "Löschen"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Löschen bestätigen"
+    }
+  ]
+}

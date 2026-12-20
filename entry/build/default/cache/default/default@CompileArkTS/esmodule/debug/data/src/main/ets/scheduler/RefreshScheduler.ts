@@ -1,24 +1,51 @@
 import workScheduler from "@ohos:resourceschedule.workScheduler";
-import { Log } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
-/**
- * Periodic background refresh via WorkScheduler (架构文档 §6).
- * TODO: register a network-typed work task refreshed ≤ 4×/day.
- */
+/** One network-constrained, best-effort job. Only this app's weather job is managed. */
 export class RefreshScheduler {
-    schedule(): void {
-        const workInfo: workScheduler.WorkInfo = {
-            workId: 1,
-            networkType: workScheduler.NetworkType.NETWORK_TYPE_WIFI,
-            isPersisted: true,
-            bundleName: 'com.Lumio.Cirrus',
-            abilityName: 'EntryAbility'
-        };
-        try {
-            workScheduler.startWork(workInfo);
-            Log.i('background refresh scheduled');
+    static readonly WORK_ID: number = 1;
+    private static readonly INTERVAL: number = 3600000;
+    private pending: Promise<void> = Promise.resolve();
+    reconcile(enabled: boolean): Promise<void> {
+        const next: Promise<void> = this.pending.then(() => this.apply(enabled));
+        this.pending = next.catch(() => { });
+        return next;
+    }
+    private async apply(enabled: boolean): Promise<void> {
+        if (!canIUse('SystemCapability.ResourceSchedule.WorkScheduler')) {
+            if (enabled) {
+                throw new Error('scheduler_unavailable');
+            }
+            return;
         }
-        catch (error) {
-            Log.e(`schedule failed: ${error}`);
+        await this.updateJob(enabled);
+    }
+    private async updateJob(enabled: boolean): Promise<void> {
+        try {
+            const jobs: workScheduler.WorkInfo[] = await workScheduler.obtainAllWorks();
+            const existing: workScheduler.WorkInfo | undefined = jobs.find((job: workScheduler.WorkInfo): boolean => job.workId === RefreshScheduler.WORK_ID);
+            if (existing) {
+                if (enabled && existing.abilityName === 'WeatherRefreshAbility' && existing.isRepeat &&
+                    existing.repeatCycleTime === RefreshScheduler.INTERVAL) {
+                    return;
+                }
+                workScheduler.stopWork(existing, true);
+            }
+            if (!enabled) {
+                return;
+            }
+            const job: workScheduler.WorkInfo = {
+                workId: RefreshScheduler.WORK_ID,
+                networkType: workScheduler.NetworkType.NETWORK_TYPE_ANY,
+                isPersisted: true,
+                isRepeat: true,
+                repeatCycleTime: RefreshScheduler.INTERVAL,
+                bundleName: 'com.Lumio.Cirrus',
+                abilityName: 'WeatherRefreshAbility'
+            };
+            workScheduler.startWork(job);
+        }
+        catch (_) {
+            throw new Error('scheduler_update_failed');
         }
     }
 }
+export const refreshScheduler: RefreshScheduler = new RefreshScheduler();

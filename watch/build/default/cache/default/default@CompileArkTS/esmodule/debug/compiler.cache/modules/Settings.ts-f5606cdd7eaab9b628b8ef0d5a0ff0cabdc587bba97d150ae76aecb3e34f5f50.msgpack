@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath¬shouldEmitJs¯hostModulesInfo¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0Ù.E:\Codes\Project\Transplant\weather-app\commonÃ‘ÔrD’²hostDependencyName®hostModuleName²../models/Settings¦commonÚ&/**
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙNE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\Settings.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleName²../models/Settings¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚQ/**
  * App-level settings model (persisted via SettingsStore / Preferences).
  * Kept source-agnostic; UI reads these to drive units / theme / source / language / material tier.
  */
@@ -30,8 +30,17 @@ export interface AppSettings {
   language: string;
   /** æ²‰æµ¸å…‰æ„Ÿæè´¨æ¡£ä½ã€‚ */
   materialLevel: MaterialTier;
-  /** å’Œé£å¤©æ°” API Keyï¼šç”±ç”¨æˆ·è‡ªå¡«ï¼Œä»…æœ¬æœºæŒä¹…åŒ–ï¼ˆä¸ªäººå¼€å‘è€…åœºæ™¯ï¼‰ã€‚ */
+  /** æ—§ç‰ˆå’Œé£ API Keyï¼Œå‡çº§è®¾ç½®æ—¶ä¿ç•™ï¼Œä»…æœ¬æœºæŒä¹…åŒ–ã€‚ */
   qweatherApiKey: string;
+  /** è´¦å·ä¸“å±å’Œé£ API Hostï¼Œç©ºå€¼æ—¶ç»§ç»­ä¿ç•™æ—§ç‰ˆè¿æ¥æ–¹å¼ã€‚ */
+  qweatherApiHost: string;
+  /** ç”¨æˆ·æä¾›çš„çŸ­æœŸè®¿é—®ä»¤ç‰Œï¼Œä»…æœ¬æœºæŒä¹…åŒ–ï¼Œä¸åŒæ­¥ã€‚ */
+  qweatherAccessToken: string;
+  /** Local start of a six-hour delivery window. -1 disables the daily digest. */
+  summaryHour: number;
+  alertNotifications: boolean;
+  reduceMotion: boolean;
+  deviceSyncEnabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -40,7 +49,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: ThemeMode.AUTO,
   language: 'system',
   materialLevel: MaterialTier.AUTO,
-  qweatherApiKey: ''
+  qweatherApiKey: '',
+  qweatherApiHost: '',
+  qweatherAccessToken: '',
+  summaryHour: -1,
+  alertNotifications: false,
+  reduceMotion: false,
+  deviceSyncEnabled: false
 };
 
 /**
@@ -50,4 +65,5 @@ export const DEFAULT_SETTINGS: AppSettings = {
  */
 export function sourceSupportsAlerts(sourceId: string): boolean {
   return sourceId === 'qweather';
-}ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache
+}
+ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

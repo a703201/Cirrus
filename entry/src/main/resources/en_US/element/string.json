@@ -57,6 +57,50 @@
       "value": "Paste your QWeather API Key"
     },
     {
+      "name": "qweather_v1_setup",
+      "value": "QWeather setup"
+    },
+    {
+      "name": "qweather_host_hint",
+      "value": "your-host.qweatherapi.com"
+    },
+    {
+      "name": "qweather_token_hint",
+      "value": "Paste a short-lived JWT"
+    },
+    {
+      "name": "qweather_v1_desc",
+      "value": "Enter the API Host and short-lived JWT from your QWeather console. This source is enabled after verification."
+    },
+    {
+      "name": "qweather_not_configured",
+      "value": "Not configured"
+    },
+    {
+      "name": "qweather_host_invalid",
+      "value": "Enter a valid QWeather API Host without a protocol or path"
+    },
+    {
+      "name": "qweather_token_empty",
+      "value": "Enter an access token"
+    },
+    {
+      "name": "qweather_v1_cleared",
+      "value": "Credentials cleared. Using the key-free source."
+    },
+    {
+      "name": "action_show",
+      "value": "Show"
+    },
+    {
+      "name": "action_hide",
+      "value": "Hide"
+    },
+    {
+      "name": "qweather_v1_saved",
+      "value": "Credentials saved. QWeather enabled."
+    },
+    {
       "name": "action_save",
       "value": "Save"
     },
@@ -70,7 +114,7 @@
     },
     {
       "name": "qweather_key_invalid",
-      "value": "Verification failed. Check your network and Key."
+      "value": "Verification failed. Check the host, token, network and subscription."
     },
     {
       "name": "qweather_key_cleared",
@@ -142,7 +186,7 @@
     },
     {
       "name": "privacy_flow_out_body",
-      "value": "Only approximate coordinates (precise only if you grant it) are sent over HTTPS to your selected weather source for queries. No device ID, account, or advertising ID is attached."
+      "value": "Search sends the search term. Forecasts send coordinates and language to the selected service over HTTPS."
     },
     {
       "name": "privacy_flow_local_title",
@@ -158,15 +202,15 @@
     },
     {
       "name": "privacy_flow_sync_body",
-      "value": "When enabled, locations and settings sync across your HarmonyOS devices via Distributed KVStore; turn it off anytime in Settings."
+      "value": "Shares saved cities and deletions, theme, temperature unit and reduced motion with connected devices. Current location and credentials stay local."
     },
     {
       "name": "privacy_flow_push_title",
-      "value": "Alert push (optional)"
+      "value": "Local notifications"
     },
     {
       "name": "privacy_flow_push_body",
-      "value": "If you allow notifications, weather alerts may be delivered via Push Kit and the data provider; disable anytime in system settings."
+      "value": "Permission is requested when you enable reminders. The system schedules updates for the default city."
     },
     {
       "name": "privacy_flow_no_track_title",
@@ -214,7 +258,7 @@
     },
     {
       "name": "privacy_third_openmeteo_body",
-      "value": "Key-free global source; receives only your query coordinates and requires no account."
+      "value": "Key-free forecasts and city search."
     },
     {
       "name": "privacy_third_qweather_title",
@@ -222,7 +266,7 @@
     },
     {
       "name": "privacy_third_qweather_body",
-      "value": "Requires your own API Key, kept only in this app's private storage on this device — never synced to your other devices and never uploaded. Off by default; switch back anytime."
+      "value": "Uses your API Host and short-lived JWT or legacy key. Credentials are kept in local secure storage and sent to QWeather for authentication."
     },
     {
       "name": "privacy_policy_collect_title",
@@ -238,7 +282,7 @@
     },
     {
       "name": "privacy_policy_storage_body",
-      "value": "Data stays on your device. Delete locations or clear the cache anytime in Locations; uninstalling removes everything."
+      "value": "Clearing cache keeps cities and settings. Deleting local data removes cities, settings, weather cache, credentials and widget links, and stops reminders on this device only."
     },
     {
       "name": "privacy_policy_rights_title",
@@ -374,11 +418,11 @@
     },
     {
       "name": "label_minutely",
-      "value": "Next 2 hours"
+      "value": "Short-term precipitation"
     },
     {
       "name": "minutely_no_rain",
-      "value": "No precipitation in the next 2 hours"
+      "value": "No precipitation forecast in the available period"
     },
     {
       "name": "msg_loading",
@@ -431,6 +475,206 @@
     {
       "name": "material_smooth",
       "value": "Light"
+    },
+    {
+      "name": "qweather_host_label",
+      "value": "API Host"
+    },
+    {
+      "name": "qweather_token_label",
+      "value": "JWT access token"
+    },
+    {
+      "name": "qweather_token_invalid",
+      "value": "The token is malformed or not yet valid. Generate a new token."
+    },
+    {
+      "name": "qweather_token_expired",
+      "value": "The token has expired. Generate a new token and verify again."
+    },
+    {
+      "name": "qweather_security_hint",
+      "value": "Credentials are protected by local Asset Store and excluded from device sync. Renew expired tokens manually. Signing private keys are never stored."
+    },
+    {
+      "name": "qweather_verifying",
+      "value": "Verifying and saving…"
+    },
+    {
+      "name": "settings_save_failed",
+      "value": "Could not save. Changes were not applied. Check device storage and retry."
+    },
+    {
+      "name": "action_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "weather_empty_title",
+      "value": "Start with a city"
+    },
+    {
+      "name": "weather_empty_hint",
+      "value": "Search for a city or use your location to see the weather here."
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "Weather could not be updated"
+    },
+    {
+      "name": "weather_stale",
+      "value": "Update failed. Showing the last saved weather."
+    },
+    {
+      "name": "search_empty",
+      "value": "No cities found. Try another name."
+    },
+    {
+      "name": "location_failed",
+      "value": "Could not complete this action. Check location permission, network or device storage and retry."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "Saved cities"
+    },
+    {
+      "name": "label_source",
+      "value": "Data source"
+    },
+    {
+      "name": "label_observed",
+      "value": "Observed"
+    },
+    {
+      "name": "label_precip_scale",
+      "value": "Precipitation"
+    },
+    {
+      "name": "action_move_up",
+      "value": "Move up"
+    },
+    {
+      "name": "action_move_down",
+      "value": "Move down"
+    },
+    {
+      "name": "action_rename",
+      "value": "Rename"
+    },
+    {
+      "name": "watch_empty",
+      "value": "Search and add a city first"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "Device data could not be read. Retry to restore your saved cities."
+    },
+    {
+      "name": "search_failed",
+      "value": "Search failed. Check the network and retry."
+    },
+    {
+      "name": "settings_reduce_motion",
+      "value": "Reduce motion"
+    },
+    {
+      "name": "settings_local_alerts",
+      "value": "Local weather alerts"
+    },
+    {
+      "name": "settings_local_alerts_hint",
+      "value": "Alerts are checked when weather refreshes. Background timing is controlled by the system. Delivery is not guaranteed for emergencies."
+    },
+    {
+      "name": "forecast_coverage",
+      "value": "Forecast coverage"
+    },
+    {
+      "name": "action_details",
+      "value": "Show details"
+    },
+    {
+      "name": "label_interval",
+      "value": "Accumulation per interval"
+    },
+    {
+      "name": "action_back",
+      "value": "Back"
+    },
+    {
+      "name": "label_probability",
+      "value": "Precipitation probability"
+    },
+    {
+      "name": "label_daytime",
+      "value": "Day"
+    },
+    {
+      "name": "label_nighttime",
+      "value": "Night"
+    },
+    {
+      "name": "label_sunrise",
+      "value": "Sunrise"
+    },
+    {
+      "name": "label_sunset",
+      "value": "Sunset"
+    },
+    {
+      "name": "label_temperature",
+      "value": "Temperature"
+    },
+    {
+      "name": "action_collapse",
+      "value": "Hide details"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Confirm deletion"
+    },
+    {
+      "name": "settings_summary",
+      "value": "Daily weather digest"
+    },
+    {
+      "name": "settings_summary_hint",
+      "value": "Once in the selected window, in the default city’s time. Delivery may be delayed or skipped."
+    },
+    {
+      "name": "settings_off",
+      "value": "Off"
+    },
+    {
+      "name": "settings_background_failed",
+      "value": "Background scheduling failed. Try again."
+    },
+    {
+      "name": "settings_asset_failed",
+      "value": "Secure storage unavailable. Credentials were not loaded."
+    },
+    {
+      "name": "cache_label",
+      "value": "Weather cache content"
+    },
+    {
+      "name": "cache_clear",
+      "value": "Clear weather cache"
+    },
+    {
+      "name": "clear_local",
+      "value": "Delete local data"
+    },
+    {
+      "name": "clear_failed",
+      "value": "Cleanup incomplete. Try again."
+    },
+    {
+      "name": "perm_sync",
+      "value": "Sync cities and appearance with connected devices"
+    },
+    {
+      "name": "sync_waiting",
+      "value": "Device unavailable. Local data retained."
     }
   ]
 }

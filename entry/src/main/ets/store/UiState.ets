@@ -11,3 +11,16 @@ export class UiState {
 
 export const uiState: UiState =
   PersistenceV2.connect(UiState, () => new UiState()) ?? new UiState();
+
+/** Per-launch routing is deliberately excluded from persisted tab state. */
+@ObservedV2
+export class LaunchRoute {
+  @Trace request: number = 0;
+  destination: string = '';
+
+  open(destination: string): void {
+    this.destination = destination;
+    this.request++;
+  }
+}
+export const launchRoute: LaunchRoute = new LaunchRoute();

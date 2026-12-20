@@ -57,6 +57,50 @@
       "value": "Pega tu clave API de QWeather"
     },
     {
+      "name": "qweather_v1_setup",
+      "value": "Configurar QWeather"
+    },
+    {
+      "name": "qweather_host_hint",
+      "value": "your-host.qweatherapi.com"
+    },
+    {
+      "name": "qweather_token_hint",
+      "value": "Pega un JWT temporal"
+    },
+    {
+      "name": "qweather_v1_desc",
+      "value": "Introduce el API Host y el JWT temporal de la consola de QWeather. La fuente se activa tras la verificación."
+    },
+    {
+      "name": "qweather_not_configured",
+      "value": "Not configured"
+    },
+    {
+      "name": "qweather_host_invalid",
+      "value": "Introduce un API Host de QWeather válido, sin protocolo ni ruta"
+    },
+    {
+      "name": "qweather_token_empty",
+      "value": "Introduce un token de acceso"
+    },
+    {
+      "name": "qweather_v1_cleared",
+      "value": "Credenciales eliminadas. Se usa la fuente sin clave."
+    },
+    {
+      "name": "action_show",
+      "value": "Mostrar"
+    },
+    {
+      "name": "action_hide",
+      "value": "Ocultar"
+    },
+    {
+      "name": "qweather_v1_saved",
+      "value": "Credenciales guardadas. QWeather activado."
+    },
+    {
       "name": "action_save",
       "value": "Guardar"
     },
@@ -70,7 +114,7 @@
     },
     {
       "name": "qweather_key_invalid",
-      "value": "La verificación falló. Revisa tu red y la clave."
+      "value": "Error de verificación. Revisa el host, token, red y suscripción."
     },
     {
       "name": "qweather_key_cleared",
@@ -142,7 +186,7 @@
     },
     {
       "name": "privacy_flow_out_body",
-      "value": "Solo se envían por HTTPS las coordenadas aproximadas (precisas solo si lo autorizas) a la fuente meteorológica seleccionada. No se adjunta ningún identificador de dispositivo, cuenta ni ID de publicidad."
+      "value": "Se envían los términos de búsqueda. Las consultas envían coordenadas e idioma por HTTPS al servicio elegido."
     },
     {
       "name": "privacy_flow_local_title",
@@ -158,15 +202,15 @@
     },
     {
       "name": "privacy_flow_sync_body",
-      "value": "Al activarla, ubicaciones y ajustes se sincronizan entre tus dispositivos HarmonyOS mediante Distributed KVStore; puedes desactivarla en cualquier momento en Ajustes."
+      "value": "Sincroniza ciudades y eliminaciones, tema, unidad y movimiento reducido. Ubicación actual y credenciales permanecen en el dispositivo."
     },
     {
       "name": "privacy_flow_push_title",
-      "value": "Push de alertas (opcional)"
+      "value": "Notificaciones locales"
     },
     {
       "name": "privacy_flow_push_body",
-      "value": "Si permites las notificaciones, las alertas meteorológicas pueden entregarse mediante Push Kit y el proveedor de datos; desactívalas cuando quieras en los ajustes del sistema."
+      "value": "Se pide permiso al activar avisos. El sistema programa la actualización de la ciudad predeterminada."
     },
     {
       "name": "privacy_flow_no_track_title",
@@ -214,7 +258,7 @@
     },
     {
       "name": "privacy_third_openmeteo_body",
-      "value": "Fuente global sin clave; recibe solo las coordenadas de la consulta y no requiere cuenta."
+      "value": "Previsiones y búsqueda sin clave."
     },
     {
       "name": "privacy_third_qweather_title",
@@ -222,7 +266,7 @@
     },
     {
       "name": "privacy_third_qweather_body",
-      "value": "Requiere tu propia clave API, guardada solo en el almacenamiento privado de la app en este dispositivo: nunca se sincroniza ni se envía. Desactivada por defecto; vuelve a la predeterminada cuando quieras."
+      "value": "Usa tu host API y JWT temporal o clave anterior. Se guardan de forma segura en el dispositivo y se envían a QWeather para autenticar."
     },
     {
       "name": "privacy_policy_collect_title",
@@ -238,7 +282,7 @@
     },
     {
       "name": "privacy_policy_storage_body",
-      "value": "Los datos se quedan en tu dispositivo. Elimina ubicaciones o borra la caché cuando quieras en Ubicaciones; desinstalar la app lo borra todo."
+      "value": "Vaciar la caché conserva ciudades y ajustes. Borrar datos locales elimina ciudades, ajustes, caché, credenciales y vínculos de widgets y detiene los avisos solo en este dispositivo."
     },
     {
       "name": "privacy_policy_rights_title",
@@ -374,11 +418,11 @@
     },
     {
       "name": "label_minutely",
-      "value": "Próximas 2 horas"
+      "value": "Precipitación a corto plazo"
     },
     {
       "name": "minutely_no_rain",
-      "value": "Sin precipitación en las próximas 2 horas"
+      "value": "No se prevén precipitaciones en el período disponible"
     },
     {
       "name": "msg_loading",
@@ -431,6 +475,206 @@
     {
       "name": "material_smooth",
       "value": "Ligero"
+    },
+    {
+      "name": "qweather_host_label",
+      "value": "API Host"
+    },
+    {
+      "name": "qweather_token_label",
+      "value": "Token de acceso JWT"
+    },
+    {
+      "name": "qweather_token_invalid",
+      "value": "El token tiene un formato incorrecto o aún no es válido. Genera uno nuevo."
+    },
+    {
+      "name": "qweather_token_expired",
+      "value": "El token ha caducado. Genera uno nuevo y vuelve a verificar."
+    },
+    {
+      "name": "qweather_security_hint",
+      "value": "Las credenciales se protegen con Asset Store local y no se sincronizan. Renueva los tokens caducados. No se almacenan claves privadas de firma."
+    },
+    {
+      "name": "qweather_verifying",
+      "value": "Verificando y guardando…"
+    },
+    {
+      "name": "settings_save_failed",
+      "value": "No se pudo guardar. Los cambios no se aplicaron. Revisa el almacenamiento y reintenta."
+    },
+    {
+      "name": "action_retry",
+      "value": "Reintentar"
+    },
+    {
+      "name": "weather_empty_title",
+      "value": "Empieza con una ciudad"
+    },
+    {
+      "name": "weather_empty_hint",
+      "value": "Busca una ciudad o usa tu ubicación para ver el tiempo."
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "No se pudo actualizar el tiempo"
+    },
+    {
+      "name": "weather_stale",
+      "value": "Error al actualizar. Se muestra el último tiempo guardado."
+    },
+    {
+      "name": "search_empty",
+      "value": "No se encontraron ciudades. Prueba otro nombre."
+    },
+    {
+      "name": "location_failed",
+      "value": "No se pudo completar. Revisa el permiso de ubicación, la red o el almacenamiento."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "Ciudades guardadas"
+    },
+    {
+      "name": "label_source",
+      "value": "Fuente de datos"
+    },
+    {
+      "name": "label_observed",
+      "value": "Observación"
+    },
+    {
+      "name": "label_precip_scale",
+      "value": "Precipitación"
+    },
+    {
+      "name": "action_move_up",
+      "value": "Subir"
+    },
+    {
+      "name": "action_move_down",
+      "value": "Bajar"
+    },
+    {
+      "name": "action_rename",
+      "value": "Renombrar"
+    },
+    {
+      "name": "watch_empty",
+      "value": "Busca y añade una ciudad"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "No se pueden leer los datos. Reintenta para recuperar tus ciudades."
+    },
+    {
+      "name": "search_failed",
+      "value": "Error de búsqueda. Revisa la red y reintenta."
+    },
+    {
+      "name": "settings_reduce_motion",
+      "value": "Reducir movimiento"
+    },
+    {
+      "name": "settings_local_alerts",
+      "value": "Alertas meteorológicas locales"
+    },
+    {
+      "name": "settings_local_alerts_hint",
+      "value": "Las alertas se comprueban al actualizar. El sistema controla la ejecución en segundo plano. No se garantiza la entrega en emergencias."
+    },
+    {
+      "name": "forecast_coverage",
+      "value": "Cobertura del pronóstico"
+    },
+    {
+      "name": "action_details",
+      "value": "Ver detalles"
+    },
+    {
+      "name": "label_interval",
+      "value": "Acumulación por intervalo"
+    },
+    {
+      "name": "action_back",
+      "value": "Volver"
+    },
+    {
+      "name": "label_probability",
+      "value": "Probabilidad de precipitación"
+    },
+    {
+      "name": "label_daytime",
+      "value": "Día"
+    },
+    {
+      "name": "label_nighttime",
+      "value": "Noche"
+    },
+    {
+      "name": "label_sunrise",
+      "value": "Amanecer"
+    },
+    {
+      "name": "label_sunset",
+      "value": "Atardecer"
+    },
+    {
+      "name": "label_temperature",
+      "value": "Temperatura"
+    },
+    {
+      "name": "action_collapse",
+      "value": "Ocultar detalles"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Confirmar eliminación"
+    },
+    {
+      "name": "settings_summary",
+      "value": "Resumen diario"
+    },
+    {
+      "name": "settings_summary_hint",
+      "value": "Una vez en la franja elegida, hora local de la ciudad predeterminada. El envío puede retrasarse u omitirse."
+    },
+    {
+      "name": "settings_off",
+      "value": "Desactivado"
+    },
+    {
+      "name": "settings_background_failed",
+      "value": "Error al programar. Reinténtalo."
+    },
+    {
+      "name": "settings_asset_failed",
+      "value": "Almacenamiento seguro no disponible. No se cargaron las credenciales."
+    },
+    {
+      "name": "cache_label",
+      "value": "Caché del tiempo"
+    },
+    {
+      "name": "cache_clear",
+      "value": "Borrar caché del tiempo"
+    },
+    {
+      "name": "clear_local",
+      "value": "Borrar datos locales"
+    },
+    {
+      "name": "clear_failed",
+      "value": "Borrado incompleto. Reinténtalo."
+    },
+    {
+      "name": "perm_sync",
+      "value": "Sincronizar ciudades y aspecto con dispositivos conectados"
+    },
+    {
+      "name": "sync_waiting",
+      "value": "Dispositivo no disponible. Se conservan los datos locales."
     }
   ]
 }

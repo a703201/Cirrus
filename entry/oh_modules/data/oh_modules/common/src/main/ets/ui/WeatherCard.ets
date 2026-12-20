@@ -3,7 +3,8 @@ import { Tokens } from './DesignTokens';
 import { MaterialUtil } from './MaterialUtil';
 import { GradientText } from './GradientText';
 import { wmoIconKey } from '../models/WmoCode';
-import { GestureStage, HeroInteractionState, GestureMapper } from './HeroInteraction';
+import { curves } from '@kit.ArkUI';
+import { GestureStage, HeroInteractionState } from './HeroInteraction';
 
 /**
  * Hero 天气卡（apple-design × 卷云·气象拟真 × 沉浸光感交互层）。
@@ -26,6 +27,7 @@ export struct WeatherCard {
   @Param low: number = -999;
   @Param apparent: number = -999;
   @Param dark: boolean = false;
+  @Param reduceMotion: boolean = false;
 
   @Local interaction: HeroInteractionState = new HeroInteractionState();
   @Local cardWidth: number = 1;
@@ -33,12 +35,6 @@ export struct WeatherCard {
 
   private stage: GestureStage = GestureStage.IDLE;
   private startY: number = 0;
-  private returnTimer: number = -1;
-  // 16ms 帧节流：Move 高频事件先缓存，按帧节奏合并成一次状态更新。
-  private pendingDistance: number = 0;
-  private pendingX: number = 0;
-  private pendingY: number = 0;
-  private frameTimer: number = -1;
 
   private convert(v: number): number {
     return this.unit === TemperatureUnit.FAHRENHEIT ? Math.round(v * 9 / 5 + 32) : Math.round(v);
@@ -73,65 +69,22 @@ export struct WeatherCard {
     return this.dark ? `#${hex}FFFFFF` : `#${hex}2E7CF6`;
   }
 
-  private clearReturnTimer(): void {
-    if (this.returnTimer >= 0) {
-      clearTimeout(this.returnTimer);
-      this.returnTimer = -1;
-    }
-  }
-
-  private clearFrameTimer(): void {
-    if (this.frameTimer >= 0) {
-      clearTimeout(this.frameTimer);
-      this.frameTimer = -1;
-    }
-  }
-
-  /** 缓存本帧触点，16ms 内多次 Move 合并成一次 apply，降低 build 重跑频率。 */
-  private scheduleGestureUpdate(distance: number, x: number, y: number): void {
-    this.pendingDistance = distance;
-    this.pendingX = x;
-    this.pendingY = y;
-    if (this.frameTimer >= 0) {
-      return;
-    }
-    this.frameTimer = setTimeout(() => {
-      this.frameTimer = -1;
-      const ratio: number = GestureMapper.mapDeform(this.pendingDistance);
-      const lightX: number = GestureMapper.normalize(this.pendingX, this.cardWidth);
-      const lightY: number = GestureMapper.normalize(this.pendingY, this.cardHeight);
-      this.interaction.apply(
-        1 + ratio * 0.018,
-        1 - ratio * 0.012,
-        this.pendingDistance * 0.22,
-        lightX,
-        lightY,
-        ratio
-      );
-    }, 16);
-  }
-
-  /** 手指抬起 → 形变与光点按不同节奏收拢（统一 animateTo 320ms Friction）。 */
+  /** Native springs can be redirected by a new press while settling. */
   private resetInteraction(): void {
-    const uiContext: UIContext | undefined = this.getUIContext();
-    if (uiContext) {
-      uiContext.animateTo({ duration: 320, curve: Curve.Friction }, () => {
-        this.interaction.reset();
-      });
-    } else {
-      this.interaction.reset();
-    }
+    this.stage = GestureStage.IDLE;
+    this.interaction.reset();
   }
 
-  /** 四态状态机：回弹中忽略新按压，避免快速连点打断上一轮回弹。 */
+  /** Keep vertical movement available to the surrounding weather scroll view. */
   private handleTouch(event: TouchEvent): void {
     switch (event.type) {
       case TouchType.Down: {
-        if (this.stage === GestureStage.RETURNING || event.touches.length === 0) {
+        if (event.touches.length === 0) {
           break;
         }
         this.stage = GestureStage.PRESSED;
         this.startY = event.touches[0].windowY;
+        if (!this.reduceMotion) { this.interaction.apply(0.995, 0.995, 0, 0.5, 0.38, 0); }
         break;
       }
       case TouchType.Move: {
@@ -139,9 +92,8 @@ export struct WeatherCard {
           || event.touches.length === 0) {
           break;
         }
-        this.stage = GestureStage.DRAGGING;
         const distance: number = event.touches[0].windowY - this.startY;
-        this.scheduleGestureUpdate(distance, event.touches[0].x, event.touches[0].y);
+        if (Math.abs(distance) > 10) { this.resetInteraction(); }
         break;
       }
       case TouchType.Up:
@@ -149,14 +101,7 @@ export struct WeatherCard {
         if (this.stage !== GestureStage.PRESSED && this.stage !== GestureStage.DRAGGING) {
           break;
         }
-        this.stage = GestureStage.RETURNING;
-        this.clearFrameTimer();
         this.resetInteraction();
-        this.clearReturnTimer();
-        this.returnTimer = setTimeout(() => {
-          this.stage = GestureStage.IDLE;
-          this.returnTimer = -1;
-        }, 320);
         break;
       }
       default:
@@ -165,8 +110,8 @@ export struct WeatherCard {
   }
 
   aboutToDisappear(): void {
-    this.clearReturnTimer();
-    this.clearFrameTimer();
+    this.interaction.reset();
+    this.stage = GestureStage.IDLE;
   }
 
   build() {
@@ -212,7 +157,7 @@ export struct WeatherCard {
 
         if (this.updatedAt.length > 0) {
           Text(this.updatedAt)
-            .fontSize(11)
+            .fontSize(Tokens.FONT_CAPTION)
             .fontColor(Tokens.subInk(this.dark))
             .margin({ top: 8 })
         }
@@ -227,11 +172,12 @@ export struct WeatherCard {
       radius: '85%',
       colors: [[this.glowCenterColor(), 0.0], ['#00000000', 1.0]]
     })
-    .backgroundBlurStyle(MaterialUtil.cardBlurStyle(this.materialTier))
     .borderRadius(Tokens.RADIUS_XL)
     .border({ width: 1, color: this.edgeColor() })
     .scale({ x: this.interaction.scaleX, y: this.interaction.scaleY })
     .translate({ y: this.interaction.translateY })
+    .animation({ duration: this.reduceMotion ? 0 : 180, curve: this.reduceMotion
+      ? Curve.Linear : curves.springMotion(0.25, 1) })
     .onTouch((event: TouchEvent) => {
       this.handleTouch(event);
     })
@@ -240,6 +186,5 @@ export struct WeatherCard {
       this.cardHeight = Number(newValue.height);
     })
     .accessibilityGroup(true)
-    .accessibilityText(`${this.tempText()} ${this.condition}`)
   }
 }

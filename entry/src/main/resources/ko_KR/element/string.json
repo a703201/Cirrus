@@ -57,6 +57,50 @@
       "value": "QWeather API 키를 붙여넣기"
     },
     {
+      "name": "qweather_v1_setup",
+      "value": "QWeather 설정"
+    },
+    {
+      "name": "qweather_host_hint",
+      "value": "your-host.qweatherapi.com"
+    },
+    {
+      "name": "qweather_token_hint",
+      "value": "단기 JWT 붙여넣기"
+    },
+    {
+      "name": "qweather_v1_desc",
+      "value": "QWeather 콘솔의 API Host와 단기 JWT를 입력하세요. 확인 후 이 데이터 소스가 활성화됩니다."
+    },
+    {
+      "name": "qweather_not_configured",
+      "value": "Not configured"
+    },
+    {
+      "name": "qweather_host_invalid",
+      "value": "프로토콜이나 경로 없이 유효한 QWeather API Host를 입력하세요"
+    },
+    {
+      "name": "qweather_token_empty",
+      "value": "액세스 토큰을 입력하세요"
+    },
+    {
+      "name": "qweather_v1_cleared",
+      "value": "삭제했습니다. 키가 필요 없는 소스를 사용합니다."
+    },
+    {
+      "name": "action_show",
+      "value": "표시"
+    },
+    {
+      "name": "action_hide",
+      "value": "숨기기"
+    },
+    {
+      "name": "qweather_v1_saved",
+      "value": "저장했습니다. QWeather가 활성화되었습니다."
+    },
+    {
       "name": "action_save",
       "value": "저장"
     },
@@ -70,7 +114,7 @@
     },
     {
       "name": "qweather_key_invalid",
-      "value": "검증에 실패했습니다. 네트워크와 키를 확인하세요"
+      "value": "확인하지 못했습니다. Host, 토큰, 네트워크와 구독을 확인하세요."
     },
     {
       "name": "qweather_key_cleared",
@@ -142,7 +186,7 @@
     },
     {
       "name": "privacy_flow_out_body",
-      "value": "선택한 날씨 소스에 날씨를 조회하기 위해 대략적인 좌표(정밀 위치를 허용한 경우에만 정확한 좌표)만 HTTPS로 전송합니다. 기기 식별자, 계정, 광고 ID는 첨부하지 않습니다."
+      "value": "검색 시 검색어를 전송합니다. 예보 조회 시 선택한 서비스에 HTTPS로 좌표와 언어를 보냅니다."
     },
     {
       "name": "privacy_flow_local_title",
@@ -158,15 +202,15 @@
     },
     {
       "name": "privacy_flow_sync_body",
-      "value": "켜면 위치와 설정이 분산 KV를 통해 HarmonyOS 기기 간에 동기화됩니다. 설정에서 언제든지 끌 수 있습니다."
+      "value": "추가한 도시와 삭제, 테마, 온도 단위, 동작 줄이기를 동기화합니다. 현재 위치와 인증 정보는 제외됩니다."
     },
     {
       "name": "privacy_flow_push_title",
-      "value": "경보 푸시(선택)"
+      "value": "로컬 알림"
     },
     {
       "name": "privacy_flow_push_body",
-      "value": "알림을 허용하면 기상 경보가 Push Kit과 데이터 제공자를 통해 전달될 수 있습니다. 시스템 설정에서 언제든지 끌 수 있습니다."
+      "value": "알림을 켜면 권한을 요청합니다. 시스템이 기본 도시의 업데이트를 예약합니다."
     },
     {
       "name": "privacy_flow_no_track_title",
@@ -214,7 +258,7 @@
     },
     {
       "name": "privacy_third_openmeteo_body",
-      "value": "키가 필요 없는 글로벌 소스로, 조회 좌표만 받으며 계정이 필요 없습니다."
+      "value": "키 없이 예보 및 도시 검색 제공."
     },
     {
       "name": "privacy_third_qweather_title",
@@ -222,7 +266,7 @@
     },
     {
       "name": "privacy_third_qweather_body",
-      "value": "직접 준비한 API 키가 필요하며, 기기 내 앱 전용 저장소에만 보관되어 다른 기기로 동기화되거나 전송되지 않습니다. 기본은 꺼짐이며 언제든지 되돌릴 수 있습니다."
+      "value": "개인 API 호스트 및 단기 JWT 또는 기존 키를 사용합니다. 기기에 안전하게 보관하고 QWeather 인증에만 사용합니다."
     },
     {
       "name": "privacy_policy_collect_title",
@@ -238,7 +282,7 @@
     },
     {
       "name": "privacy_policy_storage_body",
-      "value": "데이터는 기기에만 남습니다. “위치” 페이지에서 위치 삭제와 캐시 삭제가 언제든 가능하며, 앱을 삭제하면 모두 지워집니다."
+      "value": "캐시를 지워도 도시와 설정은 유지됩니다. 기기 데이터 삭제 시 도시, 설정, 캐시, 인증 정보, 위젯 연결을 지우고 이 기기의 알림을 중지합니다."
     },
     {
       "name": "privacy_policy_rights_title",
@@ -374,11 +418,11 @@
     },
     {
       "name": "label_minutely",
-      "value": "2시간 강수"
+      "value": "단기 강수량"
     },
     {
       "name": "minutely_no_rain",
-      "value": "향후 2시간 강수 없음"
+      "value": "제공된 기간에 강수 예보가 없습니다"
     },
     {
       "name": "msg_loading",
@@ -431,6 +475,206 @@
     {
       "name": "material_smooth",
       "value": "가벼움"
+    },
+    {
+      "name": "qweather_host_label",
+      "value": "API Host"
+    },
+    {
+      "name": "qweather_token_label",
+      "value": "JWT 액세스 토큰"
+    },
+    {
+      "name": "qweather_token_invalid",
+      "value": "토큰 형식이 잘못되었거나 아직 유효하지 않습니다. 새로 생성하세요."
+    },
+    {
+      "name": "qweather_token_expired",
+      "value": "토큰이 만료되었습니다. 새로 생성한 후 다시 확인하세요."
+    },
+    {
+      "name": "qweather_security_hint",
+      "value": "자격 증명은 로컬 Asset Store로 보호되며 기기 간 동기화되지 않습니다. 만료된 토큰은 직접 갱신하세요. 서명 개인 키는 저장하지 않습니다."
+    },
+    {
+      "name": "qweather_verifying",
+      "value": "확인 및 저장 중…"
+    },
+    {
+      "name": "settings_save_failed",
+      "value": "저장하지 못해 변경 사항이 적용되지 않았습니다. 저장 공간을 확인하고 다시 시도하세요."
+    },
+    {
+      "name": "action_retry",
+      "value": "다시 시도"
+    },
+    {
+      "name": "weather_empty_title",
+      "value": "도시를 추가해 보세요"
+    },
+    {
+      "name": "weather_empty_hint",
+      "value": "도시를 검색하거나 현재 위치의 날씨를 확인하세요."
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "날씨를 업데이트할 수 없습니다"
+    },
+    {
+      "name": "weather_stale",
+      "value": "업데이트하지 못해 마지막으로 저장한 날씨를 표시합니다."
+    },
+    {
+      "name": "search_empty",
+      "value": "도시를 찾을 수 없습니다. 다른 이름을 입력하세요."
+    },
+    {
+      "name": "location_failed",
+      "value": "작업을 완료하지 못했습니다. 위치 권한, 네트워크 또는 저장 공간을 확인하세요."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "저장한 도시"
+    },
+    {
+      "name": "label_source",
+      "value": "데이터 소스"
+    },
+    {
+      "name": "label_observed",
+      "value": "관측 시각"
+    },
+    {
+      "name": "label_precip_scale",
+      "value": "강수량"
+    },
+    {
+      "name": "action_move_up",
+      "value": "위로"
+    },
+    {
+      "name": "action_move_down",
+      "value": "아래로"
+    },
+    {
+      "name": "action_rename",
+      "value": "이름 변경"
+    },
+    {
+      "name": "watch_empty",
+      "value": "먼저 도시를 검색하여 추가하세요"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "기기 데이터를 읽을 수 없습니다. 다시 시도하세요."
+    },
+    {
+      "name": "search_failed",
+      "value": "검색하지 못했습니다. 네트워크를 확인하고 다시 시도하세요."
+    },
+    {
+      "name": "settings_reduce_motion",
+      "value": "동작 줄이기"
+    },
+    {
+      "name": "settings_local_alerts",
+      "value": "로컬 기상 특보"
+    },
+    {
+      "name": "settings_local_alerts_hint",
+      "value": "날씨를 업데이트할 때 특보를 확인합니다. 백그라운드 실행은 시스템이 제어하며 긴급 상황의 전달은 보장되지 않습니다."
+    },
+    {
+      "name": "forecast_coverage",
+      "value": "예보 제공 범위"
+    },
+    {
+      "name": "action_details",
+      "value": "상세 보기"
+    },
+    {
+      "name": "label_interval",
+      "value": "구간별 누적 강수량"
+    },
+    {
+      "name": "action_back",
+      "value": "뒤로"
+    },
+    {
+      "name": "label_probability",
+      "value": "강수 확률"
+    },
+    {
+      "name": "label_daytime",
+      "value": "낮"
+    },
+    {
+      "name": "label_nighttime",
+      "value": "밤"
+    },
+    {
+      "name": "label_sunrise",
+      "value": "일출"
+    },
+    {
+      "name": "label_sunset",
+      "value": "일몰"
+    },
+    {
+      "name": "label_temperature",
+      "value": "기온"
+    },
+    {
+      "name": "action_collapse",
+      "value": "상세 접기"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "삭제 확인"
+    },
+    {
+      "name": "settings_summary",
+      "value": "일일 날씨 요약"
+    },
+    {
+      "name": "settings_summary_hint",
+      "value": "기본 도시 현지 시간으로 선택한 시간대에 한 번 시도합니다. 지연되거나 건너뛸 수 있습니다."
+    },
+    {
+      "name": "settings_off",
+      "value": "끔"
+    },
+    {
+      "name": "settings_background_failed",
+      "value": "백그라운드 예약 실패. 다시 시도하세요."
+    },
+    {
+      "name": "settings_asset_failed",
+      "value": "보안 저장소를 사용할 수 없어 인증 정보를 불러오지 못했습니다."
+    },
+    {
+      "name": "cache_label",
+      "value": "날씨 캐시"
+    },
+    {
+      "name": "cache_clear",
+      "value": "날씨 캐시 지우기"
+    },
+    {
+      "name": "clear_local",
+      "value": "기기 데이터 삭제"
+    },
+    {
+      "name": "clear_failed",
+      "value": "일부 데이터가 남아 있습니다. 다시 시도하세요."
+    },
+    {
+      "name": "perm_sync",
+      "value": "연결된 기기와 도시 및 화면 설정 동기화"
+    },
+    {
+      "name": "sync_waiting",
+      "value": "기기 연결 불가. 로컬 데이터가 유지됩니다."
     }
   ]
 }

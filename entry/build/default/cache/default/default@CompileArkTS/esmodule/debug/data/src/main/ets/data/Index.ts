@@ -11,3 +11,4 @@ export * from "@bundle:com.Lumio.Cirrus/entry@data/ets/local/RdbStore";
 export * from "@bundle:com.Lumio.Cirrus/entry@data/ets/local/DistributedStore";
 export * from "@bundle:com.Lumio.Cirrus/entry@data/ets/location/LocationProvider";
 export * from "@bundle:com.Lumio.Cirrus/entry@data/ets/scheduler/RefreshScheduler";
+export * from "@bundle:com.Lumio.Cirrus/entry@data/ets/local/SyncRecord";

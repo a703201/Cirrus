@@ -5,7 +5,7 @@
         "MODULE_NAME": "923fe53966c6cd9343e11af776cd4b05be315ea4b200b02e4d5dfb0f929b73bf",
         "API_TYPE": "stageMode",
         "INCLUDE_IN_BUILD": true,
-        "IS_COMMAND_LINE_ENTRY_MODULE": false,
+        "IS_COMMAND_LINE_ENTRY_MODULE": true,
         "BUILD_OPTION": [
           {
             "path": "debuggable",
@@ -20,9 +20,6 @@
         ],
         "PACKAGE_JSON": [],
         "MODULE_TYPE": "entry",
-        "INCREMENTAL_TASKS": {
-          "COMPILE_ARKTS": true
-        },
         "IS_INCREMENTAL_MODULE": true
       },
       {
@@ -70,26 +67,11 @@
       {
         "MODULE_NAME": "baed831623943be39ebf0ef44ae1e9c8fc3eeab51b5f89c113ca410d76a34c1d",
         "API_TYPE": "stageMode",
-        "INCLUDE_IN_BUILD": true,
+        "INCLUDE_IN_BUILD": false,
         "IS_COMMAND_LINE_ENTRY_MODULE": false,
-        "BUILD_OPTION": [
-          {
-            "path": "debuggable",
-            "traceValue": true,
-            "value": true
-          },
-          {
-            "path": "copyFrom",
-            "traceValue": false,
-            "value": ""
-          }
-        ],
+        "BUILD_OPTION": [],
         "PACKAGE_JSON": [],
-        "MODULE_TYPE": "entry",
-        "INCREMENTAL_TASKS": {
-          "COMPILE_ARKTS": true
-        },
-        "IS_INCREMENTAL_MODULE": true
+        "IS_INCREMENTAL_MODULE": false
       }
     ],
     "NATIVE_COMPILER": "Default",
@@ -99,7 +81,7 @@
   },
   "HVIGOR": {
     "IS_INCREMENTAL": true,
-    "IS_DAEMON": false,
+    "IS_DAEMON": true,
     "IS_PARALLEL": true,
     "IS_HVIGORFILE_TYPE_CHECK": false,
     "IS_EXECUTION_OHPM_BY_HVIGOR": false,
@@ -108,57 +90,48 @@
     "OPTIMIZATION_STRATEGY": "memory",
     "TASK_TIME": {
       "923fe53966c6cd9343e11af776cd4b05be315ea4b200b02e4d5dfb0f929b73bf": {
-        "CreateModuleInfo": 1399200,
-        "PreCheckSyscap": 805800,
-        "GeneratePkgContextInfo": 15901000,
-        "ProcessIntegratedHsp": 1283400,
-        "SyscapTransform": 15371700,
-        "ProcessStartupConfig": 1937500,
-        "ConfigureCmake": 315400,
-        "BuildNativeWithCmake": 754800,
-        "BuildJS": 21120200,
-        "BuildNativeWithNinja": 6424700,
-        "CompileArkTS": 20593584800,
-        "ProcessCompiledResources": 3131000,
-        "PackageHap": 2053901600,
-        "PackingCheck": 14242400,
-        "CollectDebugSymbol": 4578000,
-        "SignHap": 8358599800,
-        "assembleHap": 223100
+        "init": 1467800,
+        "PreBuild": 334575500,
+        "CreateModuleInfo": 1757100,
+        "PreCheckSyscap": 809300,
+        "GeneratePkgContextInfo": 15036100,
+        "ProcessIntegratedHsp": 3272800,
+        "SyscapTransform": 18270300,
+        "ProcessStartupConfig": 3590900,
+        "ConfigureCmake": 4298800,
+        "BuildNativeWithCmake": 1237400,
+        "BuildJS": 4843200,
+        "BuildNativeWithNinja": 1348100,
+        "ProcessCompiledResources": 1475700,
+        "PackingCheck": 15475000,
+        "CollectDebugSymbol": 8999300,
+        "assembleHap": 4094800
       },
       "92a5dc04bd6f9fb8f29f8066fed8a5c1e81bc59ad48a11283b63736867e4f2a8": {
-        "ConfigureCmake": 283400,
-        "BuildNativeWithCmake": 569300,
-        "BuildNativeWithNinja": 2013700
-      },
-      "baed831623943be39ebf0ef44ae1e9c8fc3eeab51b5f89c113ca410d76a34c1d": {
-        "CreateModuleInfo": 759800,
-        "PreCheckSyscap": 243500,
-        "GeneratePkgContextInfo": 4697300,
-        "ProcessIntegratedHsp": 2187100,
-        "SyscapTransform": 3130700,
-        "ProcessStartupConfig": 2362500,
-        "ConfigureCmake": 182900,
-        "BuildNativeWithCmake": 236500,
-        "BuildJS": 14389300,
-        "BuildNativeWithNinja": 3027600,
-        "CompileArkTS": 20917123400,
-        "ProcessCompiledResources": 533900,
-        "PackageHap": 1451090600,
-        "PackingCheck": 10924000,
-        "CollectDebugSymbol": 1765600,
-        "SignHap": 8265540600,
-        "assembleHap": 3123900
+        "init": 775700,
+        "PreBuild": 57249600,
+        "ConfigureCmake": 521800,
+        "BuildNativeWithCmake": 1670900,
+        "BuildNativeWithNinja": 3551500
       },
       "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7": {
-        "ConfigureCmake": 258700,
-        "BuildNativeWithCmake": 196500,
-        "BuildNativeWithNinja": 1165700
+        "init": 1421100,
+        "PreBuild": 18695600,
+        "ConfigureCmake": 12429000,
+        "BuildNativeWithCmake": 1107900,
+        "BuildNativeWithNinja": 3026500
+      },
+      "baed831623943be39ebf0ef44ae1e9c8fc3eeab51b5f89c113ca410d76a34c1d": {
+        "init": 623200
+      },
+      "APP": {
+        "init": 799800
       }
     },
     "CUSTOM_TASK_TIME": {},
     "CUSTOM_PLUGIN_TIME": {},
     "APIS": [
+      "nodesEvaluated",
       "getProperty"
     ],
     "CONFIG_EXPERIMENT": {
@@ -166,8 +139,8 @@
       "ENABLE_CPP_FUNCTION_LEVEL_INCREMENTAL": false
     },
     "CONFIG_PROPERTIES": {},
-    "BUILD_ID": "202612200939078640",
-    "PID": 3924,
-    "TOTAL_TIME": 37415131400
+    "BUILD_ID": "202612202001048680",
+    "PID": 20048,
+    "TOTAL_TIME": 1858774200
   }
 }

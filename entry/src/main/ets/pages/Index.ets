@@ -6,7 +6,7 @@ import {
 } from '@kit.UIDesignKit';
 import { MaterialTier, Tokens, setLanguageAppliedListener } from 'common';
 import { appStore } from '../store/AppStore';
-import { uiState } from '../store/UiState';
+import { uiState, UiState, LaunchRoute, launchRoute } from '../store/UiState';
 import { themeModel } from '../store/ThemeModel';
 import { SystemBar } from '../system/SystemBar';
 import { HomePage } from '../features/home/HomePage';
@@ -14,6 +14,7 @@ import { LocationsPage } from '../features/locations/LocationsPage';
 import { AlertsPage } from '../features/alerts/AlertsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { PrivacyView } from '../features/settings/PrivacyView';
+import { QWeatherConfigPage } from '../features/settings/QWeatherConfigPage';
 import { TvHome } from '../features/tv/TvHome';
 
 /**
@@ -26,34 +27,54 @@ import { TvHome } from '../features/tv/TvHome';
 @Entry
 @ComponentV2
 struct Index {
+  build() {
+    if (deviceInfo.deviceType === 'tv') {
+      TvHome()
+    } else {
+      WeatherNavigation()
+    }
+  }
+}
+
+// Instantiate HDS controls only after device routing, never on TV.
+@ComponentV2
+struct WeatherNavigation {
   @Local isWide: boolean = false;
   @Local isNarrow: boolean = false;
-  @Local isTv: boolean = false;
   @Local langEpoch: number = 0;
-  private wideListener: mediaquery.MediaQueryListener = mediaquery.matchMediaSync('(width >= 840vp)');
-  private narrowListener: mediaquery.MediaQueryListener = mediaquery.matchMediaSync('(width < 600vp)');
+  @Local route: LaunchRoute = launchRoute;
+  @Local navigationState: UiState = uiState;
+  private wideListener: mediaquery.MediaQueryListener | undefined = undefined;
   private tabController: HdsTabsController = new HdsTabsController();
   private scroller: Scroller = new Scroller();
   private pageStack: NavPathStack = new NavPathStack();
 
   aboutToAppear(): void {
-    this.isTv = deviceInfo.deviceType === 'tv';
+    this.wideListener = this.getUIContext().getMediaQuery().matchMediaSync('(width >= 840vp)');
     this.wideListener.on('change', (mq: mediaquery.MediaQueryResult) => {
       this.isWide = mq.matches;
     });
-    this.narrowListener.on('change', (mq: mediaquery.MediaQueryResult) => {
-      this.isNarrow = mq.matches;
-    });
     this.isWide = this.wideListener.matches;
-    this.isNarrow = this.narrowListener.matches;
     setLanguageAppliedListener(() => {
       this.onLanguageApplied();
     });
   }
 
+  onDidBuild(): void {
+    this.openLaunchRoute();
+  }
+
+  @Monitor('route.request')
+  openLaunchRoute(): void {
+    if (!this.route.destination) { return; }
+    const target: string = this.route.destination;
+    this.route.destination = '';
+    this.pageStack.clear();
+    if (target === 'Locations' && !this.isWide) { this.pageStack.pushPath({ name: 'Locations' }); }
+  }
+
   aboutToDisappear(): void {
-    this.wideListener.off('change');
-    this.narrowListener.off('change');
+    this.wideListener?.off('change');
     setLanguageAppliedListener(undefined);
   }
 
@@ -61,6 +82,11 @@ struct Index {
     this.pageStack.clear();
     this.tabController.changeIndex(uiState.tabIndex);
     this.langEpoch++;
+  }
+
+  @Monitor('navigationState.tabIndex')
+  onRequestedTabChanged(): void {
+    this.tabController.changeIndex(this.navigationState.tabIndex);
   }
 
   private hdsLevel(): hdsMaterial.MaterialLevel {
@@ -91,7 +117,7 @@ struct Index {
         .height(24)
         .fillColor(this.tabInk(index === uiState.tabIndex))
       Text(label)
-        .fontSize(10)
+        .fontSize(12)
         .fontColor(this.tabInk(index === uiState.tabIndex))
         .fontWeight(index === uiState.tabIndex ? FontWeight.Medium : FontWeight.Normal)
     }
@@ -136,7 +162,28 @@ struct Index {
   masterDetail() {
     Row() {
       LocationsPage({ compact: true }).width('34%').padding(8)
-      HomePage({ scroller: this.scroller, pageStack: this.pageStack }).layoutWeight(1)
+      Column() {
+        Row({ space: 8 }) {
+          Button($r('app.string.tab_home'))
+            .layoutWeight(1)
+            .onClick(() => {
+              uiState.tabIndex = 0;
+            })
+          Button($r('app.string.tab_settings'))
+            .layoutWeight(1)
+            .onClick(() => {
+              uiState.tabIndex = 1;
+            })
+        }
+        .padding({ left: 16, right: 16, top: 12, bottom: 8 })
+        if (uiState.tabIndex === 0) {
+          HomePage({ scroller: this.scroller, pageStack: this.pageStack }).layoutWeight(1)
+        } else {
+          SettingsPage({ pageStack: this.pageStack }).layoutWeight(1)
+        }
+      }
+      .layoutWeight(1)
+      .height('100%')
     }
     .width('100%')
     .height('100%')
@@ -167,7 +214,6 @@ struct Index {
         content: { title: { mainTitle: $r('app.string.tab_locations') } }
       })
       .backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()))
-      .margin({ top: 38 })
       .onShown(() => {
         SystemBar.setTone(themeModel.resolveDark());
       })
@@ -191,7 +237,6 @@ struct Index {
         content: { title: { mainTitle: $r('app.string.tab_alerts') } }
       })
       .backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()))
-      .margin({ top: 38 })
       .onShown(() => {
         SystemBar.setTone(themeModel.resolveDark());
       })
@@ -200,7 +245,7 @@ struct Index {
       })
     } else if (name === 'Privacy') {
       HdsNavDestination() {
-        PrivacyView()
+        PrivacyView({ pageStack: this.pageStack })
       }
       .titleBar({
         style: {
@@ -215,7 +260,29 @@ struct Index {
         content: { title: { mainTitle: $r('app.string.settings_privacy') } }
       })
       .backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()))
-      .margin({ top: 38 })
+      .onShown(() => {
+        SystemBar.setTone(themeModel.resolveDark());
+      })
+      .onHidden(() => {
+        SystemBar.setTone(themeModel.resolveDark());
+      })
+    } else if (name === 'QWeatherConfig') {
+      HdsNavDestination() {
+        QWeatherConfigPage({ pageStack: this.pageStack })
+      }
+      .titleBar({
+        style: {
+          originalStyle: {
+            backgroundStyle: { backgroundColor: Tokens.surfaceBg(themeModel.resolveDark()) },
+            contentStyle: {
+              titleStyle: { mainTitleColor: Tokens.ink(themeModel.resolveDark()) },
+              backIconStyle: { iconColor: Tokens.ink(themeModel.resolveDark()) }
+            }
+          }
+        },
+        content: { title: { mainTitle: $r('app.string.qweather_v1_setup') } }
+      })
+      .backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()))
       .onShown(() => {
         SystemBar.setTone(themeModel.resolveDark());
       })
@@ -226,10 +293,7 @@ struct Index {
   }
 
   build() {
-    if (this.isTv) {
-      TvHome()
-    } else {
-      HdsNavigation(this.pageStack) {
+    HdsNavigation(this.pageStack) {
         if (this.isWide) {
           this.masterDetail()
         } else {
@@ -242,6 +306,5 @@ struct Index {
       .width('100%')
       .height('100%')
       .id(`lang-${this.langEpoch}`)
-    }
   }
 }

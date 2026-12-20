@@ -27,23 +27,10 @@ export class DetailsPage extends ViewV2 {
     @Param
     readonly dark: boolean;
     private aqiLabel(): string {
-        const aqi: number = this.airQuality?.aqi ?? 0;
-        if (aqi <= 50) {
-            return '优';
-        }
-        if (aqi <= 100) {
-            return '良';
-        }
-        if (aqi <= 150) {
-            return '轻度';
-        }
-        if (aqi <= 200) {
-            return '中度';
-        }
-        if (aqi <= 300) {
-            return '重度';
-        }
-        return '严重';
+        return this.airQuality?.category ?? '—';
+    }
+    private measurement(amount: number | undefined, suffix: string): string {
+        return amount === undefined || !Number.isFinite(amount) ? '—' : `${Math.round(amount * 10) / 10}${suffix}`;
     }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
@@ -66,42 +53,51 @@ export class DetailsPage extends ViewV2 {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Column.create({ space: 10 });
                         Column.width('100%');
-                        Column.padding(14);
+                        Column.padding(16);
                         Column.backgroundColor(Tokens.cardBg(this.dark));
                         Column.borderRadius(Tokens.RADIUS_LG);
                     }, Column);
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create({ space: 10 });
                     }, Row);
-                    this.metric.bind(this)({ "id": 50331671, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.humidity}%`);
-                    this.metric.bind(this)({ "id": 50331676, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.windSpeed} km/h`);
+                    this.metric.bind(this)({ "id": 50331671, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.measurement(this.current.humidity, '%'));
+                    this.metric.bind(this)({ "id": 50331676, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.current.windSpeed === undefined ? '—'
+                        : `${Math.round(this.current.windSpeed * 10) / 10} km/h`);
                     Row.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create({ space: 10 });
                     }, Row);
-                    this.metric.bind(this)({ "id": 50331673, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.pressure} hPa`);
-                    this.metric.bind(this)({ "id": 50331674, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.uvIndex}`);
+                    this.metric.bind(this)({ "id": 50331673, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.measurement(this.current.pressure, ' hPa'));
+                    this.metric.bind(this)({ "id": 50331674, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.current.uvIndex === undefined
+                        ? '—' : `${this.current.uvIndex}`);
                     Row.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Row.create({ space: 10 });
                     }, Row);
-                    this.metric.bind(this)({ "id": 50331675, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.visibility} km`);
-                    this.metric.bind(this)({ "id": 50331666, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.current.cloud}%`);
+                    this.metric.bind(this)({ "id": 50331675, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.measurement(this.current.visibility, ' km'));
+                    this.metric.bind(this)({ "id": 50331666, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.measurement(this.current.cloud, '%'));
                     Row.pop();
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         If.create();
                         if (this.airQuality) {
                             this.ifElseBranchUpdateFunction(0, () => {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(this.airQuality.standard ?? '—');
+                                    Text.fontSize(Tokens.FONT_CAPTION);
+                                    Text.fontColor(Tokens.subInk(this.dark));
+                                    Text.width('100%');
+                                }, Text);
+                                Text.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     Row.create({ space: 10 });
                                 }, Row);
                                 this.metric.bind(this)({ "id": 50331665, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, `${this.airQuality.aqi}`);
-                                this.metric.bind(this)('PM2.5', `${this.airQuality.pm25}`);
+                                this.metric.bind(this)('PM2.5', this.airQuality.pm25 === undefined ? '—' : `${this.airQuality.pm25} μg/m³`);
                                 Row.pop();
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     Row.create({ space: 10 });
                                 }, Row);
-                                this.metric.bind(this)('PM10', `${this.airQuality.pm10}`);
+                                this.metric.bind(this)('PM10', this.airQuality.pm10 === undefined ? '—' : `${this.airQuality.pm10} μg/m³`);
                                 this.metric.bind(this)({ "id": 50331664, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" }, this.aqiLabel());
                                 Row.pop();
                             });
@@ -128,7 +124,6 @@ export class DetailsPage extends ViewV2 {
             Column.create({ space: 4 });
             Column.padding(12);
             Column.layoutWeight(1);
-            Column.backgroundColor(Tokens.cardBg(this.dark));
             Column.borderRadius(Tokens.RADIUS_SM);
             Column.alignItems(HorizontalAlign.Start);
             Column.accessibilityGroup(true);
@@ -144,7 +139,6 @@ export class DetailsPage extends ViewV2 {
             Text.fontSize(Tokens.FONT_HEADLINE + 1);
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor(Tokens.ink(this.dark));
-            Text.maxLines(1);
         }, Text);
         Text.pop();
         Column.pop();

@@ -1,105 +1,203 @@
 import distributedKVStore from "@ohos:data.distributedKVStore";
+import preferences from "@ohos:data.preferences";
+import distributedDeviceManager from "@ohos:distributedDeviceManager";
+import util from "@ohos:util";
 import type common from "@ohos:app.ability.common";
 import { Log } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import type { AppSettings, LocationInfo } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
-const STORE_ID: string = 'cirrus_sync';
-const KEY_LOCATIONS: string = 'locations';
-const KEY_SETTINGS: string = 'settings';
-const BUNDLE_NAME: string = 'com.Lumio.Cirrus';
-/**
- * 跨设备同步（P1-9, docs/06 §5）——基于 distributedKVStore（@kit.ArkData）。
- *
- * - 同步「位置列表」与「设置」两类轻量数据；组网不可用时**静默降级**（不影响本地流程）。
- * - **和风 API Key 不参与同步**（见 putSettings），仅存本机 Preferences。
- * - 应用接续（continuation）评估见 docs/12 §3 / docs/06 §5：需 continuationEnabled 与
- *   IAbilityContinuation，列为后续可选增强。
- */
+import { mergeRecords, shareCity, shareAppearance, validRecord } from "@bundle:com.Lumio.Cirrus/entry@data/ets/local/SyncRecord";
+import type { SyncRecord } from "@bundle:com.Lumio.Cirrus/entry@data/ets/local/SyncRecord";
+const STORE_ID: string = 'cirrus_shared_v2';
+const BUNDLE: string = 'com.Lumio.Cirrus';
+const PREFIX: string = 'v1/';
 export class DistributedStore {
     private kv: distributedKVStore.SingleKVStore | undefined = undefined;
-    private ready: boolean = false;
-    async init(context: common.Context): Promise<void> {
+    private manager: distributedKVStore.KVManager | undefined = undefined;
+    private device: string = '';
+    private pending: Promise<void> = Promise.resolve();
+    private changed: () => void = () => { };
+    private active: boolean = false;
+    async init(context: common.Context, changed: () => void): Promise<void> {
         try {
-            const config: distributedKVStore.KVManagerConfig = {
-                context: context,
-                bundleName: BUNDLE_NAME
-            };
-            const manager: distributedKVStore.KVManager = distributedKVStore.createKVManager(config);
+            if (!canIUse('SystemCapability.DistributedDataManager.KVStore.Core') ||
+                !canIUse('SystemCapability.DistributedHardware.DeviceManager')) {
+                throw new Error('sync_unavailable');
+            }
+            this.changed = changed;
+            if (this.active) {
+                return;
+            }
+            const pref = await preferences.getPreferences(context, { name: 'cirrus_replica' });
+            this.device = await pref.get('installation', '') as string;
+            if (!this.device) {
+                this.device = util.generateRandomUUID(true);
+                await pref.put('installation', this.device);
+                await pref.flush();
+            }
+            this.manager = distributedKVStore.createKVManager({ context: context, bundleName: BUNDLE });
             const options: distributedKVStore.Options = {
-                createIfMissing: true,
-                encrypt: false,
-                backup: false,
+                createIfMissing: true, encrypt: true, backup: false, autoSync: false,
                 kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
                 securityLevel: distributedKVStore.SecurityLevel.S1
             };
-            this.kv = await manager.getKVStore<distributedKVStore.SingleKVStore>(STORE_ID, options);
-            this.ready = true;
-            Log.i('DistributedStore ready');
+            const store = await this.manager.getKVStore<distributedKVStore.SingleKVStore>(STORE_ID, options);
+            this.kv = store;
+            await store.enableSync(true);
+            store.on('dataChange', distributedKVStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, () => {
+                if (this.active) {
+                    this.changed();
+                }
+            });
+            this.active = true;
         }
-        catch (e) {
-            this.ready = false;
-            Log.w(`DistributedStore unavailable (degraded): ${e}`);
+        catch (_) {
+            throw new Error('sync_init_failed');
         }
     }
-    isReady(): boolean {
-        return this.ready;
-    }
-    async putLocations(locations: LocationInfo[]): Promise<void> {
-        if (!this.kv) {
-            return;
-        }
+    async stop(): Promise<void> {
         try {
-            await this.kv.put(KEY_LOCATIONS, JSON.stringify(locations));
+            this.active = false;
+            await this.pending;
+            if (!this.kv) {
+                return;
+            }
+            try {
+                this.kv.off('dataChange');
+                await this.kv.enableSync(false);
+            }
+            finally {
+                await this.manager?.closeKVStore(BUNDLE, STORE_ID);
+                this.kv = undefined;
+            }
         }
-        catch (e) {
-            Log.w(`distributed putLocations failed: ${e}`);
-        }
-    }
-    async getLocations(): Promise<LocationInfo[]> {
-        if (!this.kv) {
-            return [];
-        }
-        try {
-            const raw: string = await this.kv.get(KEY_LOCATIONS) as string;
-            return raw ? JSON.parse(raw) as LocationInfo[] : [];
-        }
-        catch (e) {
-            Log.w(`distributed getLocations failed: ${e}`);
-            return [];
-        }
-    }
-    async putSettings(settings: AppSettings): Promise<void> {
-        if (!this.kv) {
-            return;
-        }
-        try {
-            // 隐私红线（docs/09 §3）：和风 API Key **仅存本机**，绝不进分布式 KV。
-            // 同步载荷显式重建并把 qweatherApiKey 置空，避免整对象序列化把 Key 带走。
-            const synced: AppSettings = {
-                sourceId: settings.sourceId,
-                temperatureUnit: settings.temperatureUnit,
-                theme: settings.theme,
-                language: settings.language,
-                materialLevel: settings.materialLevel,
-                qweatherApiKey: ''
-            };
-            await this.kv.put(KEY_SETTINGS, JSON.stringify(synced));
-        }
-        catch (e) {
-            Log.w(`distributed putSettings failed: ${e}`);
+        catch (_) {
+            throw new Error('sync_stop_failed');
         }
     }
-    async getSettings(): Promise<AppSettings | undefined> {
-        if (!this.kv) {
-            return undefined;
-        }
+    async clearLocal(context: common.Context): Promise<void> {
         try {
-            const raw: string = await this.kv.get(KEY_SETTINGS) as string;
-            return raw ? JSON.parse(raw) as AppSettings : undefined;
+            await this.stop();
+            if (!canIUse('SystemCapability.DistributedDataManager.KVStore.Core')) {
+                return;
+            }
+            const pref = await preferences.getPreferences(context, { name: 'cirrus_replica' });
+            const manager = distributedKVStore.createKVManager({ context: context, bundleName: BUNDLE });
+            const names: string[] = await manager.getAllKVStoreId(BUNDLE);
+            for (const name of [STORE_ID, 'cirrus_sync']) {
+                if (names.includes(name)) {
+                    await manager.deleteKVStore(BUNDLE, name);
+                }
+            }
+            await pref.clear();
+            await pref.flush();
         }
-        catch (e) {
-            Log.w(`distributed getSettings failed: ${e}`);
-            return undefined;
+        catch (_) {
+            throw new Error('sync_cleanup_failed');
         }
+    }
+    async exchange(): Promise<boolean> {
+        try {
+            const kv = this.kv;
+            if (!kv || !this.active) {
+                throw new Error('sync_disabled');
+            }
+            const devices = distributedDeviceManager.createDeviceManager(BUNDLE);
+            try {
+                const ids: string[] = [];
+                for (const device of await devices.getAvailableDeviceList()) {
+                    if (device.networkId) {
+                        ids.push(device.networkId);
+                    }
+                }
+                if (ids.length === 0 || !this.active || kv !== this.kv) {
+                    return false;
+                }
+                kv.sync(ids, distributedKVStore.SyncMode.PUSH_PULL);
+                return true;
+            }
+            finally {
+                distributedDeviceManager.releaseDeviceManager(devices);
+            }
+        }
+        catch (_) {
+            throw new Error('sync_disabled_or_unavailable');
+        }
+    }
+    async records(): Promise<SyncRecord[]> {
+        try {
+            if (!this.kv || !this.active) {
+                return [];
+            }
+            const rows: SyncRecord[] = [];
+            for (const item of await this.kv.getEntries(PREFIX)) {
+                const raw = item.value.value;
+                if (typeof raw !== 'string' || raw.length > 8192) {
+                    continue;
+                }
+                try {
+                    const record: SyncRecord = JSON.parse(raw) as SyncRecord;
+                    if (validRecord(record) && item.key === PREFIX + record.deviceId + '/' + record.entity) {
+                        rows.push(record);
+                    }
+                }
+                catch (_) {
+                    Log.w('Invalid shared weather record ignored');
+                }
+            }
+            return Array.from(mergeRecords(rows).values());
+        }
+        catch (_) {
+            throw new Error('sync_read_failed');
+        }
+    }
+    private write(rows: SyncRecord[], seed: boolean): Promise<void> {
+        const next = this.pending.then(async (): Promise<void> => {
+            const old = mergeRecords(await this.records());
+            for (const row of rows) {
+                if (!this.active || !this.kv) {
+                    throw new Error('sync_disabled');
+                }
+                const previous = old.get(row.entity);
+                if (previous && seed) {
+                    continue;
+                }
+                row.revision = (previous?.revision ?? 0) + 1;
+                if (!validRecord(row)) {
+                    throw new Error('invalid_sync_record');
+                }
+                await this.kv.put(PREFIX + this.device + '/' + row.entity, JSON.stringify(row));
+            }
+        });
+        this.pending = next.catch(() => { });
+        return next;
+    }
+    private record(entity: string): SyncRecord {
+        return { schemaVersion: 1, deviceId: this.device, entity: entity, revision: 1, updatedAt: Date.now(), deletedAt: 0 };
+    }
+    putLocations(locations: LocationInfo[], seed: boolean = false): Promise<void> {
+        const rows: SyncRecord[] = [];
+        for (const loc of locations) {
+            if (loc.id === 'current') {
+                continue;
+            }
+            const row = this.record('city:' + loc.id);
+            row.location = shareCity(loc);
+            rows.push(row);
+        }
+        return this.write(rows, seed);
+    }
+    removeLocation(id: string): Promise<void> {
+        if (id === 'current') {
+            return Promise.resolve();
+        }
+        const row = this.record('city:' + id);
+        row.deletedAt = row.updatedAt;
+        return this.write([row], false);
+    }
+    putSettings(settings: AppSettings, seed: boolean = false): Promise<void> {
+        const row = this.record('appearance');
+        row.appearance = shareAppearance(settings);
+        return this.write([row], seed);
     }
 }
 export const distributedStore: DistributedStore = new DistributedStore();

@@ -1,0 +1,72 @@
+{
+  "string": [
+    {
+      "name": "tab_locations",
+      "value": "Ubicaciones"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Tema"
+    },
+    {
+      "name": "location_search",
+      "value": "Buscar ciudad"
+    },
+    {
+      "name": "msg_loading",
+      "value": "Cargando..."
+    },
+    {
+      "name": "action_search",
+      "value": "Buscar"
+    },
+    {
+      "name": "action_retry",
+      "value": "Reintentar"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "No se pudo actualizar el tiempo"
+    },
+    {
+      "name": "weather_stale",
+      "value": "Error al actualizar. Se muestra el último tiempo guardado."
+    },
+    {
+      "name": "search_empty",
+      "value": "No se encontraron ciudades. Prueba otro nombre."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "Ciudades guardadas"
+    },
+    {
+      "name": "watch_empty",
+      "value": "Busca y añade una ciudad"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "No se pueden leer los datos. Reintenta para recuperar tus ciudades."
+    },
+    {
+      "name": "search_failed",
+      "value": "Error de búsqueda. Revisa la red y reintenta."
+    },
+    {
+      "name": "action_back",
+      "value": "Volver"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Cancelar"
+    },
+    {
+      "name": "action_delete",
+      "value": "Eliminar"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Confirmar eliminación"
+    }
+  ]
+}

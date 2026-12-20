@@ -12,3 +12,4 @@ export * from '../local/RdbStore';
 export * from '../local/DistributedStore';
 export * from '../location/LocationProvider';
 export * from '../scheduler/RefreshScheduler';
+export * from '../local/SyncRecord';

@@ -59,7 +59,11 @@ export class OpenMeteoSource implements WeatherSource {
             const url: string = `${AIR_URL}?latitude=${loc.latitude}&longitude=${loc.longitude}&current=us_aqi,pm2_5,pm10`;
             const raw: string = await this.request(url);
             const r: OmAirResponse = JSON.parse(raw) as OmAirResponse;
-            return { aqi: r.current.us_aqi, pm25: r.current.pm2_5, pm10: r.current.pm10 };
+            if (!r.current || !Number.isFinite(r.current.us_aqi) || r.current.us_aqi < 0) {
+                return undefined;
+            }
+            return { aqi: r.current.us_aqi, pm25: Number.isFinite(r.current.pm2_5) ? r.current.pm2_5 : undefined,
+                pm10: Number.isFinite(r.current.pm10) ? r.current.pm10 : undefined, standard: 'us-epa' };
         }
         catch (e) {
             Log.w(`air quality fetch failed: ${e}`);

@@ -1,71 +1,129 @@
 import { notificationManager } from '@kit.NotificationKit';
-import { common } from '@kit.AbilityKit';
-import { WeatherAlert, WeatherData, Log } from 'common';
+import { preferences } from '@kit.ArkData';
+import { common, wantAgent } from '@kit.AbilityKit';
+import { WeatherAlert, WeatherData, Log, TemperatureUnit, UnitUtil, DateTimeUtil, wmoDescription } from 'common';
 
 /**
  * 本地通知（P2-2, docs/12 §4）——每日摘要 + 气象预警，基于 @kit.NotificationKit。
  * 同一内容去重，避免高频重复打扰；失败静默降级。
  */
 export class NotificationUtil {
-  private static lastAlertKey: string = '';
-  private static lastSummaryDay: string = '';
+  private static generation: number = 0;
+  private static preference: preferences.Preferences | undefined = undefined;
+  private static deliveries: Promise<void> = Promise.resolve();
 
-  /** 首次进入时申请通知授权（用户可拒绝，后续静默）。 */
+  static async init(context: common.Context): Promise<void> {
+    try {
+      NotificationUtil.preference = await preferences.getPreferences(context, { name: 'cirrus_notifications' });
+    } catch (_) { Log.w('Notification delivery history unavailable'); }
+  }
+
+  /** Called only when the user enables alerts in Settings. */
   static async ensureEnabled(context: common.UIAbilityContext): Promise<void> {
     try {
-      const enabled: boolean = await notificationManager.isNotificationEnabled();
-      if (!enabled) {
+      if (!await notificationManager.isNotificationEnabled()) {
         await notificationManager.requestEnableNotification(context);
       }
-    } catch (e) {
-      Log.w(`notification enable request failed: ${e}`);
-    }
+      if (!await notificationManager.isNotificationEnabled()) {
+        throw new Error('notification_permission_denied');
+      }
+    } catch (_) { throw new Error('notification_permission_denied'); }
   }
 
-  /** 每日摘要：当天仅推送一次。 */
-  static async publishDailySummary(data: WeatherData): Promise<void> {
-    const day: string = new Date().toDateString();
-    if (day === NotificationUtil.lastSummaryDay) {
-      return;
-    }
-    NotificationUtil.lastSummaryDay = day;
-    const name: string = data.location.name.length > 0 ? data.location.name : 'Cirrus';
-    const temp: number = Math.round(data.current.temperature);
-    const title: string = `${name} 天气`;
-    const text: string = `当前 ${temp}°，湿度 ${data.current.humidity}%，风速 ${Math.round(data.current.windSpeed)} km/h`;
-    await NotificationUtil.publish(1, title, text);
+  private static queue(task: () => Promise<void>): Promise<void> {
+    const pending: Promise<void> = NotificationUtil.deliveries.then(task);
+    NotificationUtil.deliveries = pending.catch(() => {});
+    return pending;
   }
 
-  /** 预警通知：预警集合变化时才推送。 */
-  static async publishAlerts(data: WeatherData): Promise<void> {
-    const alerts: WeatherAlert[] = data.alerts ?? [];
-    if (alerts.length === 0) {
-      return;
-    }
-    const key: string = alerts.map((a: WeatherAlert) => a.title).join('|');
-    if (key === NotificationUtil.lastAlertKey) {
-      return;
-    }
-    NotificationUtil.lastAlertKey = key;
-    const first: WeatherAlert = alerts[0];
-    await NotificationUtil.publish(2, first.title, first.description);
+  static invalidate(alerts: boolean, summary: boolean): Promise<void> {
+    NotificationUtil.generation++;
+    return NotificationUtil.queue(async (): Promise<void> => {
+      if (alerts) { await notificationManager.cancel(2).catch(() => {}); }
+      if (summary) { await notificationManager.cancel(1).catch(() => {}); }
+    });
   }
 
-  private static async publish(id: number, title: string, text: string): Promise<void> {
+  static publishAlerts(data: WeatherData): Promise<void> {
+    if (data.cacheState === 'stale' || data.alertsStatus !== 'ready') { return Promise.resolve(); }
+    const generation: number = NotificationUtil.generation;
+    return NotificationUtil.queue(async (): Promise<void> => {
+      if (generation !== NotificationUtil.generation) { return; }
+      const active: WeatherAlert[] = (data.alerts ?? []).filter((alert: WeatherAlert): boolean =>
+        alert.title.length > 0 && (!alert.expires || alert.expires > Date.now()));
+      if (active.length === 0) {
+        await notificationManager.cancel(2).catch(() => {});
+        return;
+      }
+      // A single, replaceable bulletin retains all active headlines, regardless of response order.
+      const identities: string[] = active.map((alert: WeatherAlert): string => JSON.stringify(alert)).sort();
+      const identity: string = JSON.stringify(['alerts', data.source, data.location.id, identities]);
+      const title: string = [data.location.name, active[0].title].filter((v: string): boolean => !!v).join(' · ');
+      const text: string = active.length === 1 ? active[0].description :
+        active.map((alert: WeatherAlert): string => alert.title).join(' · ');
+      await NotificationUtil.deliver(2, identity, data.location.id, title, text, generation);
+    }).catch(() => { Log.w('Weather bulletin delivery failed'); });
+  }
+
+  static publishSummary(data: WeatherData, lang: string, unit: TemperatureUnit): Promise<void> {
+    if (data.cacheState !== 'network') { return Promise.resolve(); }
+    const generation: number = NotificationUtil.generation;
+    const time: number = data.observedAt ?? data.fetchedAt;
+    if (!Number.isFinite(time) || time > Date.now() + 300000 || Date.now() - time > 3 * 3600000) {
+      return Promise.resolve();
+    }
+    const date: string = DateTimeUtil.dateKey(Date.now(), data.location.timezone);
+    const identity: string = JSON.stringify(['summary', data.location.id, date]);
+    const title: string = data.location.name + ' · ' + UnitUtil.convertTemp(data.current.temperature, unit) +
+      UnitUtil.tempSymbol(unit);
+    const text: string = wmoDescription(data.current.weatherCode, lang) + ' · ' +
+      DateTimeUtil.localStamp(time, data.location.timezone, lang);
+    return NotificationUtil.queue(() => NotificationUtil.deliver(1, identity, data.location.id, title, text, generation))
+      .catch(() => { Log.w('Weather digest delivery failed'); });
+  }
+
+  private static async deliver(id: number, identity: string, city: string, title: string, text: string,
+    generation: number): Promise<void> {
     try {
-      await notificationManager.publish({
-        id: id,
-        content: {
-          notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
-          normal: {
-            title: title,
-            text: text,
-            additionalText: ''
-          }
-        }
+      const pref: preferences.Preferences | undefined = NotificationUtil.preference;
+      if (!pref || generation !== NotificationUtil.generation || !await notificationManager.isNotificationEnabled()) { return; }
+      const raw: string = await pref.get('delivered', '[]') as string;
+      let delivered: string[] = [];
+      try { delivered = JSON.parse(raw) as string[]; } catch (_) { delivered = []; }
+      if (!Array.isArray(delivered)) { delivered = []; }
+      if (delivered.includes(identity)) { return; }
+      const target = await wantAgent.getWantAgent({
+        wants: [{ bundleName: 'com.Lumio.Cirrus', abilityName: 'EntryAbility', parameters: { locationId: city } }],
+        operationType: wantAgent.OperationType.START_ABILITY,
+        requestCode: id,
+        wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
       });
-    } catch (e) {
-      Log.w(`notification publish failed: ${e}`);
-    }
+      if (generation !== NotificationUtil.generation) { return; }
+      await notificationManager.publish({
+          wantAgent: target,
+          id: id,
+          content: {
+            notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
+            normal: {
+              title: title,
+              text: text,
+              additionalText: ''
+            }
+          }
+      });
+      delivered.push(identity);
+      await pref.put('delivered', JSON.stringify(delivered.slice(-100)));
+      await pref.flush();
+    } catch (_) { throw new Error('notification_publish_failed'); }
+  }
+
+  static async clearHistory(): Promise<void> {
+    try {
+      await NotificationUtil.invalidate(true, true);
+      const pref: preferences.Preferences | undefined = NotificationUtil.preference;
+      if (!pref) { throw new Error('notification_store_unavailable'); }
+      await pref.clear();
+      await pref.flush();
+    } catch (_) { throw new Error('notification_clear_failed'); }
   }
 }

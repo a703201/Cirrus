@@ -1,7 +1,84 @@
 {
   "string": [
-    { "name": "module_desc", "value": "Cirrus wearable" },
-    { "name": "entry_desc", "value": "Watch ability" },
-    { "name": "perm_internet", "value": "Retrieve weather forecasts and air quality" }
+    {
+      "name": "module_desc",
+      "value": "Cirrus wearable"
+    },
+    {
+      "name": "entry_desc",
+      "value": "Watch ability"
+    },
+    {
+      "name": "perm_internet",
+      "value": "Retrieve weather forecasts and air quality"
+    },
+    {
+      "name": "tab_locations",
+      "value": "Locations"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Theme"
+    },
+    {
+      "name": "location_search",
+      "value": "Search city"
+    },
+    {
+      "name": "msg_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "action_search",
+      "value": "Search"
+    },
+    {
+      "name": "action_retry",
+      "value": "重试"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "暂时无法更新天气"
+    },
+    {
+      "name": "weather_stale",
+      "value": "更新未成功，正在显示上次保存的天气"
+    },
+    {
+      "name": "search_empty",
+      "value": "未找到城市，请尝试其他名称"
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "已保存的城市"
+    },
+    {
+      "name": "watch_empty",
+      "value": "请先搜索并添加城市"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "无法读取本机数据，请重试。已有城市不会被清空。"
+    },
+    {
+      "name": "search_failed",
+      "value": "搜索失败，请检查网络后重试"
+    },
+    {
+      "name": "action_back",
+      "value": "返回"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "确认删除"
+    }
   ]
 }

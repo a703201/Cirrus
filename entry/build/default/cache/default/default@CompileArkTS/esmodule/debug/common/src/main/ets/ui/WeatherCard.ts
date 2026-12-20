@@ -3,10 +3,10 @@ if (!("finalizeConstruction" in ViewPU.prototype)) {
 }
 import { TemperatureUnit, MaterialTier } from "@bundle:com.Lumio.Cirrus/entry@common/ets/models/Settings";
 import { Tokens } from "@bundle:com.Lumio.Cirrus/entry@common/ets/ui/DesignTokens";
-import { MaterialUtil } from "@bundle:com.Lumio.Cirrus/entry@common/ets/ui/MaterialUtil";
 import { GradientText } from "@bundle:com.Lumio.Cirrus/entry@common/ets/ui/GradientText";
 import { wmoIconKey } from "@bundle:com.Lumio.Cirrus/entry@common/ets/models/WmoCode";
-import { GestureStage, HeroInteractionState, GestureMapper } from "@bundle:com.Lumio.Cirrus/entry@common/ets/ui/HeroInteraction";
+import curves from "@native:ohos.curves";
+import { GestureStage, HeroInteractionState } from "@bundle:com.Lumio.Cirrus/entry@common/ets/ui/HeroInteraction";
 export class WeatherCard extends ViewV2 {
     constructor(parent, params, __localStorage, elmtId = -1, paramsLambda, extraInfo) {
         super(parent, elmtId, extraInfo);
@@ -22,16 +22,12 @@ export class WeatherCard extends ViewV2 {
         this.initParam("low", (params && "low" in params) ? params.low : -999);
         this.initParam("apparent", (params && "apparent" in params) ? params.apparent : -999);
         this.initParam("dark", (params && "dark" in params) ? params.dark : false);
+        this.initParam("reduceMotion", (params && "reduceMotion" in params) ? params.reduceMotion : false);
         this.interaction = new HeroInteractionState();
         this.cardWidth = 1;
         this.cardHeight = 1;
         this.stage = GestureStage.IDLE;
         this.startY = 0;
-        this.returnTimer = -1;
-        this.pendingDistance = 0;
-        this.pendingX = 0;
-        this.pendingY = 0;
-        this.frameTimer = -1;
         this.finalizeConstruction();
     }
     public resetStateVarsOnReuse(params: Object): void {
@@ -47,6 +43,7 @@ export class WeatherCard extends ViewV2 {
         this.resetParam("low", (params && "low" in params) ? params.low : -999);
         this.resetParam("apparent", (params && "apparent" in params) ? params.apparent : -999);
         this.resetParam("dark", (params && "dark" in params) ? params.dark : false);
+        this.resetParam("reduceMotion", (params && "reduceMotion" in params) ? params.reduceMotion : false);
         this.interaction = new HeroInteractionState();
         this.cardWidth = 1;
         this.cardHeight = 1;
@@ -75,6 +72,8 @@ export class WeatherCard extends ViewV2 {
     readonly apparent: number;
     @Param
     readonly dark: boolean;
+    @Param
+    readonly reduceMotion: boolean;
     @Local
     interaction: HeroInteractionState;
     @Local
@@ -83,12 +82,6 @@ export class WeatherCard extends ViewV2 {
     cardHeight: number;
     private stage: GestureStage;
     private startY: number;
-    private returnTimer: number;
-    // 16ms 帧节流：Move 高频事件先缓存，按帧节奏合并成一次状态更新。
-    private pendingDistance: number;
-    private pendingX: number;
-    private pendingY: number;
-    private frameTimer: number;
     private convert(v: number): number {
         return this.unit === TemperatureUnit.FAHRENHEIT ? Math.round(v * 9 / 5 + 32) : Math.round(v);
     }
@@ -118,55 +111,23 @@ export class WeatherCard extends ViewV2 {
         const hex: string = alpha.toString(16).padStart(2, '0');
         return this.dark ? `#${hex}FFFFFF` : `#${hex}2E7CF6`;
     }
-    private clearReturnTimer(): void {
-        if (this.returnTimer >= 0) {
-            clearTimeout(this.returnTimer);
-            this.returnTimer = -1;
-        }
-    }
-    private clearFrameTimer(): void {
-        if (this.frameTimer >= 0) {
-            clearTimeout(this.frameTimer);
-            this.frameTimer = -1;
-        }
-    }
-    /** 缓存本帧触点，16ms 内多次 Move 合并成一次 apply，降低 build 重跑频率。 */
-    private scheduleGestureUpdate(distance: number, x: number, y: number): void {
-        this.pendingDistance = distance;
-        this.pendingX = x;
-        this.pendingY = y;
-        if (this.frameTimer >= 0) {
-            return;
-        }
-        this.frameTimer = setTimeout(() => {
-            this.frameTimer = -1;
-            const ratio: number = GestureMapper.mapDeform(this.pendingDistance);
-            const lightX: number = GestureMapper.normalize(this.pendingX, this.cardWidth);
-            const lightY: number = GestureMapper.normalize(this.pendingY, this.cardHeight);
-            this.interaction.apply(1 + ratio * 0.018, 1 - ratio * 0.012, this.pendingDistance * 0.22, lightX, lightY, ratio);
-        }, 16);
-    }
-    /** 手指抬起 → 形变与光点按不同节奏收拢（统一 animateTo 320ms Friction）。 */
+    /** Native springs can be redirected by a new press while settling. */
     private resetInteraction(): void {
-        const uiContext: UIContext | undefined = this.getUIContext();
-        if (uiContext) {
-            uiContext.animateTo({ duration: 320, curve: Curve.Friction }, () => {
-                this.interaction.reset();
-            });
-        }
-        else {
-            this.interaction.reset();
-        }
+        this.stage = GestureStage.IDLE;
+        this.interaction.reset();
     }
-    /** 四态状态机：回弹中忽略新按压，避免快速连点打断上一轮回弹。 */
+    /** Keep vertical movement available to the surrounding weather scroll view. */
     private handleTouch(event: TouchEvent): void {
         switch (event.type) {
             case TouchType.Down: {
-                if (this.stage === GestureStage.RETURNING || event.touches.length === 0) {
+                if (event.touches.length === 0) {
                     break;
                 }
                 this.stage = GestureStage.PRESSED;
                 this.startY = event.touches[0].windowY;
+                if (!this.reduceMotion) {
+                    this.interaction.apply(0.995, 0.995, 0, 0.5, 0.38, 0);
+                }
                 break;
             }
             case TouchType.Move: {
@@ -174,9 +135,10 @@ export class WeatherCard extends ViewV2 {
                     || event.touches.length === 0) {
                     break;
                 }
-                this.stage = GestureStage.DRAGGING;
                 const distance: number = event.touches[0].windowY - this.startY;
-                this.scheduleGestureUpdate(distance, event.touches[0].x, event.touches[0].y);
+                if (Math.abs(distance) > 10) {
+                    this.resetInteraction();
+                }
                 break;
             }
             case TouchType.Up:
@@ -184,14 +146,7 @@ export class WeatherCard extends ViewV2 {
                 if (this.stage !== GestureStage.PRESSED && this.stage !== GestureStage.DRAGGING) {
                     break;
                 }
-                this.stage = GestureStage.RETURNING;
-                this.clearFrameTimer();
                 this.resetInteraction();
-                this.clearReturnTimer();
-                this.returnTimer = setTimeout(() => {
-                    this.stage = GestureStage.IDLE;
-                    this.returnTimer = -1;
-                }, 320);
                 break;
             }
             default:
@@ -199,12 +154,14 @@ export class WeatherCard extends ViewV2 {
         }
     }
     aboutToDisappear(): void {
-        this.clearReturnTimer();
-        this.clearFrameTimer();
+        this.interaction.reset();
+        this.stage = GestureStage.IDLE;
     }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Stack.create();
+            globalThis.Context.animation({ duration: this.reduceMotion ? 0 : 180, curve: this.reduceMotion
+                    ? Curve.Linear : curves.springMotion(0.25, 1) });
             Stack.width('100%');
             Stack.backgroundColor(Tokens.cardBg(this.dark));
             Stack.radialGradient({
@@ -212,11 +169,11 @@ export class WeatherCard extends ViewV2 {
                 radius: '85%',
                 colors: [[this.glowCenterColor(), 0.0], ['#00000000', 1.0]]
             });
-            Stack.backgroundBlurStyle(MaterialUtil.cardBlurStyle(this.materialTier));
             Stack.borderRadius(Tokens.RADIUS_XL);
             Stack.border({ width: 1, color: this.edgeColor() });
             Stack.scale({ x: this.interaction.scaleX, y: this.interaction.scaleY });
             Stack.translate({ y: this.interaction.translateY });
+            globalThis.Context.animation(null);
             Stack.onTouch((event: TouchEvent) => {
                 this.handleTouch(event);
             });
@@ -225,7 +182,6 @@ export class WeatherCard extends ViewV2 {
                 this.cardHeight = Number(newValue.height);
             });
             Stack.accessibilityGroup(true);
-            Stack.accessibilityText(`${this.tempText()} ${this.condition}`);
         }, Stack);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create({ space: 2 });
@@ -260,7 +216,7 @@ export class WeatherCard extends ViewV2 {
                         fontSize: Tokens.FONT_DISPLAY,
                         fontWeight: FontWeight.Lighter,
                         colors: this.tempGradient()
-                    }, undefined, elmtId, () => { }, { page: "common/src/main/ets/ui/WeatherCard.ets", line: 187, col: 11 });
+                    }, undefined, elmtId, () => { }, { page: "common/src/main/ets/ui/WeatherCard.ets", line: 132, col: 11 });
                     ViewV2.create(componentCall);
                     let paramsLambda = () => {
                         return {
@@ -343,7 +299,7 @@ export class WeatherCard extends ViewV2 {
                 this.ifElseBranchUpdateFunction(0, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.updatedAt);
-                        Text.fontSize(11);
+                        Text.fontSize(Tokens.FONT_CAPTION);
                         Text.fontColor(Tokens.subInk(this.dark));
                         Text.margin({ top: 8 });
                     }, Text);
@@ -398,6 +354,9 @@ export class WeatherCard extends ViewV2 {
         }
         if ("dark" in params) {
             this.updateParam("dark", params.dark);
+        }
+        if ("reduceMotion" in params) {
+            this.updateParam("reduceMotion", params.reduceMotion);
         }
     }
     rerender() {

@@ -1,0 +1,247 @@
+{
+  "status": "pass",
+  "output": "docs\\audits\\2026-12-20\\permission-audit.json",
+  "modules": [
+    {
+      "module": "entry",
+      "manifest": "entry/src/main/module.json5",
+      "usesSharedData": true,
+      "declared": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.LOCATION",
+        "ohos.permission.APPROXIMATELY_LOCATION",
+        "ohos.permission.DISTRIBUTED_DATASYNC"
+      ],
+      "requestedAtRuntime": [
+        "ohos.permission.APPROXIMATELY_LOCATION",
+        "ohos.permission.LOCATION",
+        "ohos.permission.DISTRIBUTED_DATASYNC"
+      ],
+      "checks": [
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "normal",
+          "result": "pass",
+          "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        },
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "usedScene",
+          "result": "pass",
+          "abilities": [
+            "EntryAbility",
+            "WeatherFormAbility",
+            "WeatherRefreshAbility"
+          ]
+        },
+        {
+          "permission": "ohos.permission.LOCATION",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        },
+        {
+          "permission": "ohos.permission.APPROXIMATELY_LOCATION",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        },
+        {
+          "permission": "ohos.permission.DISTRIBUTED_DATASYNC",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        }
+      ],
+      "review": []
+    },
+    {
+      "module": "watch",
+      "manifest": "watch/src/main/module.json5",
+      "usesSharedData": true,
+      "declared": [
+        "ohos.permission.INTERNET"
+      ],
+      "requestedAtRuntime": [],
+      "checks": [
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "normal",
+          "result": "pass",
+          "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        },
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "usedScene",
+          "result": "pass",
+          "abilities": [
+            "WatchAbility"
+          ]
+        }
+      ],
+      "review": []
+    }
+  ],
+  "issues": []
+}
+> hvigor [32mUP-TO-DATE :entry:default@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :common:default@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :data:default@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateMetadata...  [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgContextInfo... after 23 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GeneratePkgSdkInfo...  [39m
+> hvigor [32mFinished :entry:default@ProcessIntegratedHsp... after 4 ms [39m
+> hvigor [32mUP-TO-DATE :common:default@CreateHarBuildProfile...  [39m
+> hvigor [32mFinished :common:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :common:default@MergeProfile...  [39m
+> hvigor [32mFinished :watch:default@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@GenerateMetadata...  [39m
+> hvigor [32mFinished :watch:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mFinished :watch:default@GeneratePkgContextInfo... after 9 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@GeneratePkgSdkInfo...  [39m
+> hvigor [32mFinished :watch:default@ProcessIntegratedHsp... after 3 ms [39m
+> hvigor [32mFinished :entry:default@SyscapTransform... after 24 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:default@ProcessStartupConfig... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :data:default@CreateHarBuildProfile...  [39m
+> hvigor [32mFinished :common:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :data:default@MergeProfile...  [39m
+> hvigor [32mFinished :watch:default@SyscapTransform... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@ProcessShareConfig...  [39m
+> hvigor [32mFinished :watch:default@ProcessStartupConfig... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateLoaderJson...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CreateBuildProfile...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@CreateBuildProfile...  [39m
+> hvigor [32mFinished :common:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mFinished :data:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@GenerateLoaderJson...  [39m
+> hvigor [32mUP-TO-DATE :common:default@ProcessLibs...  [39m
+> hvigor [32mFinished :data:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MakePackInfo...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessProfile...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@MakePackInfo...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@ProcessProfile...  [39m
+> hvigor [32mUP-TO-DATE :common:default@DoNativeStrip...  [39m
+> hvigor [32mFinished :entry:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mFinished :watch:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessResource...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@ProcessResource...  [39m
+> hvigor [32mFinished :data:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mFinished :watch:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@CompileResource...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@CompileResource...  [39m
+> hvigor [32mUP-TO-DATE :data:default@ProcessLibs...  [39m
+> hvigor [32mFinished :entry:default@BuildJS... after 17 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@CompileArkTS...  [39m
+> hvigor [32mFinished :watch:default@BuildJS... after 25 ms [39m
+> hvigor [32mUP-TO-DATE :data:default@DoNativeStrip...  [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mFinished :watch:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CacheNativeLibs...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@CacheNativeLibs...  [39m
+> hvigor [32mUP-TO-DATE :watch:default@GeneratePkgModuleJson...  [39m
+> hvigor [32mFinished :watch:default@ProcessCompiledResources... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@PackageHap...  [39m
+> hvigor [32mFinished :watch:default@PackingCheck... after 16 ms [39m
+> hvigor [32mUP-TO-DATE :watch:default@SignHap...  [39m
+> hvigor [32mFinished :watch:default@CollectDebugSymbol... after 4 ms [39m
+> hvigor [32mFinished :watch:assembleHap... after 1 ms [39m
+> hvigor WARN: WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/data/src/main/ets/location/LocationProvider.ets:15:54
+ The system capacity of this api 'geoLocationManager' is not supported on all devices
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/system/SystemBar.ets:30:19
+ This API is unavailable to 2in1.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:48:50
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:95:16
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:95:28
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:95:42
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:97:16
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:97:28
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:97:42
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:99:16
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:99:28
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:99:42
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:101:16
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:101:28
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:101:42
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:142:6
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:143:6
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:144:6
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:145:6
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:146:6
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:150:23
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:150:35
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:150:48
+ This API is unavailable to tv.
+
+WARN: ArkTS:WARN File: E:/Codes/Project/Transplant/weather-app/entry/src/main/ets/pages/Index.ets:154:6
+ This API is unavailable to tv.
+
+
+> hvigor [32mFinished :entry:default@CompileArkTS... after 15 s 484 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GeneratePkgModuleJson...  [39m
+> hvigor [32mFinished :entry:default@ProcessCompiledResources... after 2 ms [39m
+> hvigor [32mFinished :entry:default@PackageHap... after 2 s 380 ms [39m
+> hvigor [32mFinished :entry:default@PackingCheck... after 14 ms [39m
+> hvigor [32mFinished :entry:default@SignHap... after 9 s 780 ms [39m
+> hvigor [32mFinished :entry:default@CollectDebugSymbol... after 2 ms [39m
+> hvigor [32mFinished :entry:assembleHap... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 39 s 907 ms [39m
+
+82 tasks in total: 37 executed, 45 up-to-date

@@ -1,14 +1,17 @@
 import FormExtensionAbility from "@ohos:app.form.FormExtensionAbility";
 import formBindingData from "@ohos:app.form.formBindingData";
 import formProvider from "@ohos:app.form.formProvider";
+import formInfo from "@ohos:app.form.formInfo";
 import type Want from "@ohos:app.ability.Want";
 import type common from "@ohos:app.ability.common";
+import ConfigurationConstant from "@ohos:app.ability.ConfigurationConstant";
 import i18n from "@ohos:i18n";
 import type { BusinessError } from "@ohos:base";
 import { Log, wmoDescription, wmoIconKey, UnitUtil, DateTimeUtil } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
-import { rdbStore, settingsStore, WeatherRepository } from "@bundle:com.Lumio.Cirrus/entry@data/ets/data/Index";
-const FORM_ID_KEY: string = 'formId';
-const CACHE_TTL_MS: number = 30 * 60 * 1000;
+import type { DailyPoint } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
+import { rdbStore, settingsStore, WeatherRepository, QWeatherConfig } from "@bundle:com.Lumio.Cirrus/entry@data/ets/data/Index";
+import { FormRegistry } from "@bundle:com.Lumio.Cirrus/entry/ets/features/widget/FormRegistry";
+const FORM_ID_KEY: string = formInfo.FormParam.IDENTITY_KEY;
 /** 卡片数据契约：Ability 下发 → UI 经 @LocalStorageProp 接收（字段名一一对应）。 */
 interface FormCardData {
     locationName: string;
@@ -18,6 +21,10 @@ interface FormCardData {
     tempMin: string;
     updatedAt: string;
     iconKey: string;
+    locationId: string;
+    source: string;
+    stale: boolean;
+    dark: boolean;
 }
 /**
  * 桌面/锁屏服务卡片 Ability（P1-7, PRD F08, docs/03 §5）。
@@ -30,8 +37,13 @@ interface FormCardData {
  */
 export default class WeatherFormAbility extends FormExtensionAbility {
     private inited: boolean = false;
+    private initializing: Promise<void> | undefined = undefined;
+    private registry: FormRegistry = new FormRegistry();
+    private revisions: Map<string, number> = new Map<string, number>();
+    private removed: Set<string> = new Set<string>();
     onAddForm(want: Want): formBindingData.FormBindingData {
         const formId: string = (want.parameters?.[FORM_ID_KEY] as string) ?? '';
+        this.removed.delete(formId);
         Log.i(`WeatherFormAbility.onAddForm ${formId}`);
         this.refreshForm(formId);
         return formBindingData.createFormBindingData(this.placeholder());
@@ -41,17 +53,31 @@ export default class WeatherFormAbility extends FormExtensionAbility {
         this.refreshForm(formId);
     }
     onRemoveForm(formId: string): void {
-        Log.i(`WeatherFormAbility.onRemoveForm ${formId}`);
+        this.removed.add(formId);
+        this.revisions.set(formId, (this.revisions.get(formId) ?? 0) + 1);
+        this.ensureInit().then(() => this.registry.remove(formId))
+            .catch(() => { Log.w('Form binding cleanup failed'); });
     }
     /** 异步拉取真实数据并推送到指定卡片（不阻塞生命周期回调）。 */
     private refreshForm(formId: string): void {
-        this.buildCardData()
+        if (formId.length === 0 || this.removed.has(formId)) {
+            return;
+        }
+        const revision: number = (this.revisions.get(formId) ?? 0) + 1;
+        this.revisions.set(formId, revision);
+        this.buildCardData(formId, revision)
             .then((data: FormCardData) => {
+            if (this.removed.has(formId) || this.revisions.get(formId) !== revision) {
+                return;
+            }
             formProvider.updateForm(formId, formBindingData.createFormBindingData(data))
                 .then(() => Log.i(`form updated ${formId}`))
                 .catch((e: BusinessError) => Log.e(`form update failed: ${e}`));
         })
             .catch((e: BusinessError) => Log.e(`buildCardData failed: ${e}`));
+    }
+    private systemDark(): boolean {
+        return this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
     }
     private placeholder(locationName: string = ''): FormCardData {
         return {
@@ -61,14 +87,21 @@ export default class WeatherFormAbility extends FormExtensionAbility {
             tempMax: '',
             tempMin: '',
             updatedAt: '',
-            iconKey: ''
+            iconKey: '',
+            locationId: '', source: '', stale: false, dark: this.systemDark()
         };
     }
     /** 独立读取真实天气（默认位置最新缓存 + 尽力而为的网络刷新）。 */
-    private async buildCardData(): Promise<FormCardData> {
+    private async buildCardData(formId: string, revision: number): Promise<FormCardData> {
         await this.ensureInit();
         const settings = await settingsStore.load();
-        let locId: string = await rdbStore.getDefaultLocationId();
+        QWeatherConfig.setApiKey(settings.qweatherApiKey);
+        QWeatherConfig.setModernCredentials(settings.qweatherApiHost, settings.qweatherAccessToken);
+        let locId: string = await this.registry.locationId(formId);
+        const bindingExists: boolean = locId.length > 0;
+        if (!bindingExists) {
+            locId = await rdbStore.getDefaultLocationId();
+        }
         if (!locId) {
             const locs = await rdbStore.listLocations();
             if (locs.length === 0) {
@@ -77,30 +110,33 @@ export default class WeatherFormAbility extends FormExtensionAbility {
             locId = locs[0].id;
         }
         const loc = await rdbStore.getLocation(locId);
-        const lang: string = this.resolveLang(settings.language);
-        let weather = await rdbStore.loadWeather(locId, settings.sourceId);
-        // 尽力而为的实时刷新：仅缓存缺失或过旧时走网络，失败回退缓存。
-        if (loc && (!weather || Date.now() - weather.fetchedAt > CACHE_TTL_MS)) {
-            try {
-                const repo: WeatherRepository = new WeatherRepository();
-                weather = await repo.getWeather(loc, lang, settings.sourceId);
-            }
-            catch (e) {
-                Log.w(`form live refresh skipped (cached used): ${e}`);
+        if (!loc) {
+            return this.placeholder();
+        }
+        if (!bindingExists && !this.removed.has(formId) && this.revisions.get(formId) === revision) {
+            await this.registry.bind(formId, loc.id);
+            if (this.removed.has(formId)) {
+                await this.registry.remove(formId);
             }
         }
+        const lang: string = this.resolveLang(settings.language);
+        const repo: WeatherRepository = new WeatherRepository();
+        const weather = await repo.getWeather(loc, lang, settings.sourceId).catch(() => undefined);
+        if (!await rdbStore.hasLocation(loc.id) || await this.registry.locationId(formId) !== loc.id) {
+            return this.placeholder();
+        }
         if (!weather || !weather.current) {
-            return this.placeholder(loc?.name ?? '');
+            const failed: FormCardData = this.placeholder(loc.name);
+            failed.locationId = loc.id;
+            return failed;
         }
         const cur = weather.current;
         const temp: number = UnitUtil.convertTemp(cur.temperature, settings.temperatureUnit);
         const unitSym: string = UnitUtil.tempSymbol(settings.temperatureUnit);
-        const hi: number | undefined = weather.daily.length
-            ? UnitUtil.convertTemp(weather.daily[0].tempMax, settings.temperatureUnit)
-            : undefined;
-        const lo: number | undefined = weather.daily.length
-            ? UnitUtil.convertTemp(weather.daily[0].tempMin, settings.temperatureUnit)
-            : undefined;
+        const date: string = DateTimeUtil.dateKey(Date.now(), weather.location.timezone);
+        const today: DailyPoint | undefined = weather.daily.find((day: DailyPoint): boolean => day.date === date);
+        const hi: number | undefined = today ? UnitUtil.convertTemp(today.tempMax, settings.temperatureUnit) : undefined;
+        const lo: number | undefined = today ? UnitUtil.convertTemp(today.tempMin, settings.temperatureUnit) : undefined;
         const iconKey: string = wmoIconKey(cur.weatherCode, cur.isDay);
         return {
             locationName: loc?.name ?? '',
@@ -108,22 +144,34 @@ export default class WeatherFormAbility extends FormExtensionAbility {
             condition: wmoDescription(cur.weatherCode, lang),
             tempMax: hi !== undefined ? `↑${hi}°` : '',
             tempMin: lo !== undefined ? `↓${lo}°` : '',
-            updatedAt: `更新 ${DateTimeUtil.formatHour(weather.fetchedAt, weather.location.timezone, lang)}`,
-            iconKey: iconKey
+            updatedAt: DateTimeUtil.formatHour(weather.observedAt ?? weather.fetchedAt, weather.location.timezone, lang),
+            iconKey: iconKey,
+            locationId: loc.id,
+            stale: weather.cacheState === 'stale',
+            source: weather.source,
+            dark: settings.theme === 'dark' || (settings.theme === 'auto' && this.systemDark())
         };
     }
     private async ensureInit(): Promise<void> {
         if (this.inited) {
             return;
         }
+        if (this.initializing) {
+            return this.initializing;
+        }
+        this.initializing = this.initialize();
         try {
-            await rdbStore.init(this.context as common.Context);
-            await settingsStore.init(this.context as common.Context);
-            this.inited = true;
+            await this.initializing;
         }
-        catch (e) {
-            Log.e(`WeatherFormAbility init failed: ${e}`);
+        finally {
+            this.initializing = undefined;
         }
+    }
+    private async initialize(): Promise<void> {
+        await rdbStore.init(this.context as common.Context);
+        await settingsStore.init(this.context as common.Context);
+        await this.registry.init(this.context as common.Context);
+        this.inited = true;
     }
     /** 'system' → 系统区域（完整 locale，如 zh-CN）；显式 locale 原样返回。 */
     private resolveLang(language: string): string {

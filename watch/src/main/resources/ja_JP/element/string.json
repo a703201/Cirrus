@@ -1,0 +1,72 @@
+{
+  "string": [
+    {
+      "name": "tab_locations",
+      "value": "地点"
+    },
+    {
+      "name": "settings_theme",
+      "value": "テーマ"
+    },
+    {
+      "name": "location_search",
+      "value": "都市を検索"
+    },
+    {
+      "name": "msg_loading",
+      "value": "読み込み中..."
+    },
+    {
+      "name": "action_search",
+      "value": "検索"
+    },
+    {
+      "name": "action_retry",
+      "value": "再試行"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "天気を更新できませんでした"
+    },
+    {
+      "name": "weather_stale",
+      "value": "更新できなかったため、保存済みの天気を表示しています。"
+    },
+    {
+      "name": "search_empty",
+      "value": "都市が見つかりません。別の名前を試してください。"
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "保存済みの都市"
+    },
+    {
+      "name": "watch_empty",
+      "value": "都市を検索して追加してください"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "端末のデータを読み込めません。再試行してください。"
+    },
+    {
+      "name": "search_failed",
+      "value": "検索できませんでした。通信を確認して再試行してください。"
+    },
+    {
+      "name": "action_back",
+      "value": "戻る"
+    },
+    {
+      "name": "action_cancel",
+      "value": "キャンセル"
+    },
+    {
+      "name": "action_delete",
+      "value": "削除"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "削除を確定"
+    }
+  ]
+}

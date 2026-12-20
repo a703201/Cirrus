@@ -1,0 +1,72 @@
+{
+  "string": [
+    {
+      "name": "tab_locations",
+      "value": "Locations"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Theme"
+    },
+    {
+      "name": "location_search",
+      "value": "Search city"
+    },
+    {
+      "name": "msg_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "action_search",
+      "value": "Search"
+    },
+    {
+      "name": "action_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "Weather could not be updated"
+    },
+    {
+      "name": "weather_stale",
+      "value": "Update failed. Showing the last saved weather."
+    },
+    {
+      "name": "search_empty",
+      "value": "No cities found. Try another name."
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "Saved cities"
+    },
+    {
+      "name": "watch_empty",
+      "value": "Search and add a city first"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "Device data could not be read. Retry to restore your saved cities."
+    },
+    {
+      "name": "search_failed",
+      "value": "Search failed. Check the network and retry."
+    },
+    {
+      "name": "action_back",
+      "value": "Back"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Confirm deletion"
+    }
+  ]
+}

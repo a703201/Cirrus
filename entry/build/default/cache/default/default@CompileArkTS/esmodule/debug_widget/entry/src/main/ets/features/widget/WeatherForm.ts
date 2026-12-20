@@ -9,7 +9,20 @@ interface WeatherForm_Params {
     tempMin?: string;
     updatedAt?: string;
     iconKey?: string;
+    locationId?: string;
+    stale?: boolean;
+    source?: string;
+    dark?: boolean;
 }
+/**
+ * 桌面/锁屏服务卡片 UI（P1-7, PRD F08）。
+ *
+ * 采用 V1 @Component + @LocalStorageProp：Form 通过 LocalStorage 下发 formBindingData，
+ * 卡片用 @LocalStorageProp 读取各字段。注意——@LocalStorageProp 在 @ComponentV2 下被禁用
+ * （见 build 红线），故本卡片独立使用 V1 组件，不与 App 的 V2 组件混用。
+ * 点击卡片经 postCardAction 拉起主 Ability（碰卡软件同款交互）。
+ */
+const formStorage: LocalStorage = new LocalStorage();
 class WeatherForm extends ViewPU {
     constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
         super(parent, __localStorage, elmtId, extraInfo);
@@ -31,6 +44,10 @@ class WeatherForm extends ViewPU {
         this.__tempMin.purgeDependencyOnElmtId(rmElmtId);
         this.__updatedAt.purgeDependencyOnElmtId(rmElmtId);
         this.__iconKey.purgeDependencyOnElmtId(rmElmtId);
+        this.__locationId.purgeDependencyOnElmtId(rmElmtId);
+        this.__stale.purgeDependencyOnElmtId(rmElmtId);
+        this.__source.purgeDependencyOnElmtId(rmElmtId);
+        this.__dark.purgeDependencyOnElmtId(rmElmtId);
     }
     aboutToBeDeleted() {
         this.__locationName.aboutToBeDeleted();
@@ -40,6 +57,10 @@ class WeatherForm extends ViewPU {
         this.__tempMin.aboutToBeDeleted();
         this.__updatedAt.aboutToBeDeleted();
         this.__iconKey.aboutToBeDeleted();
+        this.__locationId.aboutToBeDeleted();
+        this.__stale.aboutToBeDeleted();
+        this.__source.aboutToBeDeleted();
+        this.__dark.aboutToBeDeleted();
         SubscriberManager.Get().delete(this.id__());
         this.aboutToBeDeletedInternal();
     }
@@ -92,6 +113,34 @@ class WeatherForm extends ViewPU {
     set iconKey(newValue: string) {
         this.__iconKey.set(newValue);
     }
+    private __locationId: ObservedPropertyAbstractPU<string> = this.createLocalStorageProp<string>('locationId', '', "locationId");
+    get locationId() {
+        return this.__locationId.get();
+    }
+    set locationId(newValue: string) {
+        this.__locationId.set(newValue);
+    }
+    private __stale: ObservedPropertyAbstractPU<boolean> = this.createLocalStorageProp<boolean>('stale', false, "stale");
+    get stale() {
+        return this.__stale.get();
+    }
+    set stale(newValue: boolean) {
+        this.__stale.set(newValue);
+    }
+    private __source: ObservedPropertyAbstractPU<string> = this.createLocalStorageProp<string>('source', '', "source");
+    get source() {
+        return this.__source.get();
+    }
+    set source(newValue: string) {
+        this.__source.set(newValue);
+    }
+    private __dark: ObservedPropertyAbstractPU<boolean> = this.createLocalStorageProp<boolean>('dark', false, "dark");
+    get dark() {
+        return this.__dark.get();
+    }
+    set dark(newValue: boolean) {
+        this.__dark.set(newValue);
+    }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create({ space: 6 });
@@ -99,13 +148,13 @@ class WeatherForm extends ViewPU {
             Column.height('100%');
             Column.padding(14);
             Column.justifyContent(FlexAlign.Center);
-            Column.backgroundColor('#F4F8FD');
+            Column.backgroundColor(this.dark ? '#17202D' : '#F4F8FD');
             Column.borderRadius(16);
             Column.onClick(() => {
                 postCardAction(this, {
                     action: 'router',
                     abilityName: 'EntryAbility',
-                    params: { targetPage: 'pages/Index' }
+                    params: { targetPage: this.locationId ? 'pages/Index' : 'Locations', locationId: this.locationId }
                 });
             });
         }, Column);
@@ -114,9 +163,9 @@ class WeatherForm extends ViewPU {
             Row.width('100%');
         }, Row);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            Text.create(this.locationName);
+            Text.create(this.locationName || (this.locationId === 'current' ? { "id": 50331661, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } : ''));
             Text.fontSize(12);
-            Text.fontColor('#7A8190');
+            Text.fontColor(this.dark ? '#C6CDD8' : '#465268');
             Text.layoutWeight(1);
             Text.maxLines(1);
             Text.textAlign(TextAlign.Start);
@@ -126,7 +175,7 @@ class WeatherForm extends ViewPU {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.updatedAt);
             Text.fontSize(10);
-            Text.fontColor('#9AA0A6');
+            Text.fontColor(this.dark ? '#C6CDD8' : '#465268');
             Text.maxLines(1);
         }, Text);
         Text.pop();
@@ -160,7 +209,7 @@ class WeatherForm extends ViewPU {
             Text.create(this.temperature);
             Text.fontSize(34);
             Text.fontWeight(FontWeight.Lighter);
-            Text.fontColor('#1A1A1A');
+            Text.fontColor(this.dark ? '#FFFFFF' : '#1A1A1A');
         }, Text);
         Text.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
@@ -170,7 +219,7 @@ class WeatherForm extends ViewPU {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.condition);
             Text.fontSize(13);
-            Text.fontColor('#4A4A4A');
+            Text.fontColor(this.dark ? '#C6CDD8' : '#4A4A4A');
             Text.maxLines(1);
         }, Text);
         Text.pop();
@@ -184,7 +233,7 @@ class WeatherForm extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.tempMax);
                         Text.fontSize(11);
-                        Text.fontColor('#6B6B6B');
+                        Text.fontColor(this.dark ? '#C6CDD8' : '#526171');
                     }, Text);
                     Text.pop();
                 });
@@ -202,7 +251,7 @@ class WeatherForm extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(this.tempMin);
                         Text.fontSize(11);
-                        Text.fontColor('#6B6B6B');
+                        Text.fontColor(this.dark ? '#C6CDD8' : '#526171');
                     }, Text);
                     Text.pop();
                 });
@@ -216,6 +265,78 @@ class WeatherForm extends ViewPU {
         Row.pop();
         Column.pop();
         Row.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (this.stale) {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create({ "id": 50331834, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.fontSize(11);
+                        Text.fontColor(this.dark ? '#F0C36A' : '#8D4A00');
+                    }, Text);
+                    Text.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                });
+            }
+        }, If);
+        If.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (this.source.length > 0) {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create(this.source);
+                        Text.fontSize(11);
+                        Text.fontColor(this.dark ? '#C6CDD8' : '#526171');
+                    }, Text);
+                    Text.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                });
+            }
+        }, If);
+        If.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (this.locationId.length > 0 && this.temperature === '--') {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create({ "id": 50331833, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.fontSize(12);
+                        Text.fontColor(this.dark ? '#FFFFFF' : '#1A1A1A');
+                    }, Text);
+                    Text.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                });
+            }
+        }, If);
+        If.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (this.locationId.length === 0) {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create({ "id": 50331832, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+                        Text.fontSize(14);
+                        Text.fontColor(this.dark ? '#FFFFFF' : '#1A1A1A');
+                    }, Text);
+                    Text.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                });
+            }
+        }, If);
+        If.pop();
         Column.pop();
     }
     rerender() {
@@ -229,11 +350,15 @@ class WeatherForm extends ViewPU {
         this.__tempMin.resetSource();
         this.__updatedAt.resetSource();
         this.__iconKey.resetSource();
+        this.__locationId.resetSource();
+        this.__stale.resetSource();
+        this.__source.resetSource();
+        this.__dark.resetSource();
     }
     static getEntryName(): string {
         return "WeatherForm";
     }
 }
 ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent());
-loadEtsCard(new WeatherForm(undefined, {}), "com.Lumio.Cirrus/entry/ets/features/widget/WeatherForm");
+loadEtsCard(new WeatherForm(undefined, {}, formStorage), "com.Lumio.Cirrus/entry/ets/features/widget/WeatherForm");
 ViewStackProcessor.StopGetAccessRecording();

@@ -67,13 +67,18 @@
 					}],
 				"descriptionId":	50331663,
 				"labelId":	50331648
+			}, {
+				"name":	"WeatherRefreshAbility",
+				"srcEntry":	"./ets/notify/WeatherRefreshAbility.ets",
+				"type":	"workScheduler",
+				"exported":	false
 			}],
 		"requestPermissions":	[{
 				"name":	"ohos.permission.INTERNET",
 				"reason":	"$string:perm_internet",
 				"usedScene":	{
 					"when":	"always",
-					"abilities":	["EntryAbility"]
+					"abilities":	["EntryAbility", "WeatherFormAbility", "WeatherRefreshAbility"]
 				},
 				"reasonId":	50331690
 			}, {
@@ -92,6 +97,14 @@
 					"abilities":	["EntryAbility"]
 				},
 				"reasonId":	50331691
+			}, {
+				"name":	"ohos.permission.DISTRIBUTED_DATASYNC",
+				"reason":	"$string:perm_sync",
+				"usedScene":	{
+					"when":	"inuse",
+					"abilities":	["EntryAbility"]
+				},
+				"reasonId":	50331861
 			}],
 		"packageName":	"entry",
 		"installationFree":	false,

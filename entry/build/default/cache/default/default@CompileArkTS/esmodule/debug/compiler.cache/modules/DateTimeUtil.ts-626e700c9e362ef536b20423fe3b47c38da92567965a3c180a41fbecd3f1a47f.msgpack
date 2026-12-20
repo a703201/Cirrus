@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\utils\DateTimeUtil.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../utils/DateTimeUtil¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚô/** Formats instants in the forecast location's IANA time zone. */
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\utils\DateTimeUtil.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../utils/DateTimeUtil¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚ³/** Formats instants in the forecast location's IANA time zone. */
 
 export class DateTimeUtil {
   static formatHour(ts: number, timezone: string = '', locale: string = 'en'): string {
@@ -55,8 +55,54 @@ export class DateTimeUtil {
     return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   }
 
-  static formatDate(dateStr: string): string {
-    return dateStr;
+  /** Calendar-only provider dates must not shift to the device's previous day. */
+  static formatDate(dateStr: string, locale: string = 'en'): string {
+    const ts: number = Date.parse(dateStr + 'T12:00:00Z');
+    if (!Number.isFinite(ts) || new Date(ts).toISOString().substring(0, 10) !== dateStr) { return 'â€”'; }
+    try {
+      return new Intl.DateTimeFormat(locale, {
+        timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric'
+      }).format(new Date(ts));
+    } catch (_) { return dateStr; }
+  }
+
+  static localStamp(ts: number, timezone: string, locale: string): string {
+    if (!Number.isFinite(ts) || ts <= 0) { return 'â€”'; }
+    return DateTimeUtil.formatDate(DateTimeUtil.dateKey(ts, timezone), locale) + ' Â· ' +
+      DateTimeUtil.formatHour(ts, timezone, locale);
+  }
+
+  /** Resolve a provider's local calendar clock without using the device zone. */
+  static parseLocalTime(date: string, clock: string, timezone: string): number {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(clock)) {
+      return 0;
+    }
+    const wall: number = Date.parse(`${date}T${clock}:00Z`);
+    if (!Number.isFinite(wall)) { return 0; }
+    if (new Date(wall).toISOString().substring(0, 16) !== `${date}T${clock}`) { return 0; }
+    let candidate: number = wall;
+    try {
+      const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone, calendar: 'gregory', numberingSystem: 'latn',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+        second: '2-digit', hourCycle: 'h23'
+      });
+      for (let attempt: number = 0; attempt < 4; attempt++) {
+        const parts: Intl.DateTimeFormatPart[] = formatter.formatToParts(new Date(candidate));
+        const fields: Record<string, number> = {};
+        for (const part of parts) {
+          if (part.type !== 'literal') { fields[part.type] = Number(part.value); }
+        }
+        const rendered: number = Date.UTC(fields['year'], fields['month'] - 1, fields['day'],
+          fields['hour'], fields['minute'], fields['second']);
+        const difference: number = wall - rendered;
+        if (difference === 0) { return candidate; }
+        candidate += difference;
+      }
+    } catch (_) {
+      return 0;
+    }
+    return 0;
   }
 }
 ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

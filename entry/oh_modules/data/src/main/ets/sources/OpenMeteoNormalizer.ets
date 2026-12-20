@@ -1,4 +1,5 @@
 import { LocationInfo, WeatherData, HourlyPoint, DailyPoint, MinutelyPoint, DateTimeUtil, UnitUtil } from 'common';
+import { weatherNumber } from './WeatherNumbers';
 
 interface OmEpochCurrent {
   time: number;
@@ -81,7 +82,7 @@ export function normalizeOpenMeteo(loc: LocationInfo, raw: string, lang: string,
       if (uv !== undefined && Number.isFinite(uv)) {
         uvIndex = uv;
       }
-      const probability: number = om.hourly.precipitation_probability[i];
+      const probability: number = om.hourly.precipitation_probability?.[i];
       if (precipProb === undefined && Number.isFinite(probability)) {
         precipProb = probability;
       }
@@ -91,8 +92,10 @@ export function normalizeOpenMeteo(loc: LocationInfo, raw: string, lang: string,
       continue;
     }
     hourly.push({ time: time, temperature: om.hourly.temperature_2m[i],
-      weatherCode: om.hourly.weather_code[i], precipProb: om.hourly.precipitation_probability[i],
-      precip: om.hourly.precipitation[i], windSpeed: om.hourly.wind_speed_10m[i] });
+      weatherCode: om.hourly.weather_code?.[i] ?? -1,
+      precipProb: weatherNumber(om.hourly.precipitation_probability?.[i], 0, 100),
+      precip: weatherNumber(om.hourly.precipitation?.[i], 0),
+      windSpeed: weatherNumber(om.hourly.wind_speed_10m?.[i], 0) });
   }
   const daily: DailyPoint[] = [];
   for (let i = 0; i < om.daily.time.length && daily.length < 16; i++) {
@@ -106,11 +109,12 @@ export function normalizeOpenMeteo(loc: LocationInfo, raw: string, lang: string,
       continue;
     }
     daily.push({ date: date, tempMax: om.daily.temperature_2m_max[i],
-      tempMin: om.daily.temperature_2m_min[i], weatherCodeDay: om.daily.weather_code[i],
-      weatherCodeNight: om.daily.weather_code[i], precipProb: om.daily.precipitation_probability_max[i],
-      sunrise: Number.isFinite(om.daily.sunrise[i]) ? om.daily.sunrise[i] * 1000 : 0,
-      sunset: Number.isFinite(om.daily.sunset[i]) ? om.daily.sunset[i] * 1000 : 0,
-      uvIndexMax: om.daily.uv_index_max[i] });
+      tempMin: om.daily.temperature_2m_min[i], weatherCodeDay: om.daily.weather_code?.[i] ?? -1,
+      weatherCodeNight: om.daily.weather_code?.[i] ?? -1,
+      precipProb: weatherNumber(om.daily.precipitation_probability_max?.[i], 0, 100),
+      sunrise: Number.isFinite(om.daily.sunrise?.[i]) ? om.daily.sunrise[i] * 1000 : 0,
+      sunset: Number.isFinite(om.daily.sunset?.[i]) ? om.daily.sunset[i] * 1000 : 0,
+      uvIndexMax: weatherNumber(om.daily.uv_index_max?.[i], 0) });
   }
   const minutely: MinutelyPoint[] = [];
   const minutes: OmEpochMinutely | undefined = om.minutely_15;
@@ -119,7 +123,7 @@ export function normalizeOpenMeteo(loc: LocationInfo, raw: string, lang: string,
       const time: number = minutes.time[i] * 1000;
       const precip: number = minutes.precipitation[i];
       if (time >= now && time < now + 2 * 3600000 && Number.isFinite(precip) && precip >= 0) {
-        minutely.push({ time: time, precip: precip });
+        minutely.push({ time: time, precip: precip, intervalMinutes: 15 });
       }
     }
   }
@@ -128,10 +132,13 @@ export function normalizeOpenMeteo(loc: LocationInfo, raw: string, lang: string,
     country: loc.country, population: loc.population, featureCode: loc.featureCode };
   return { schemaVersion: 2, language: lang, observedAt: now, cacheState: 'network',
     alertsStatus: 'unsupported', location: location,
-    current: { temperature: c.temperature_2m, apparent: c.apparent_temperature,
-      humidity: c.relative_humidity_2m, windSpeed: c.wind_speed_10m,
-      windDir: c.wind_direction_10m, pressure: c.surface_pressure, cloud: c.cloud_cover,
-      visibility: UnitUtil.visibilityMetersToKm(c.visibility), uvIndex: uvIndex,
-      weatherCode: c.weather_code, isDay: c.is_day === 1, precipProb: precipProb },
+    current: { temperature: c.temperature_2m, apparent: weatherNumber(c.apparent_temperature),
+      humidity: weatherNumber(c.relative_humidity_2m, 0, 100), windSpeed: weatherNumber(c.wind_speed_10m, 0),
+      windDir: weatherNumber(c.wind_direction_10m, 0, 360), pressure: weatherNumber(c.surface_pressure, 0),
+      cloud: weatherNumber(c.cloud_cover, 0, 100),
+      visibility: weatherNumber(c.visibility, 0) === undefined ? undefined : UnitUtil.visibilityMetersToKm(c.visibility),
+      uvIndex: weatherNumber(uvIndex, 0),
+      weatherCode: c.weather_code ?? -1, isDay: c.is_day === 1,
+      precipProb: weatherNumber(precipProb, 0, 100) },
     hourly: hourly, daily: daily, minutely: minutely, source: 'open-meteo', fetchedAt: fetchedAt };
 }

@@ -55,13 +55,13 @@ export function locationSubtitle(loc: LocationInfo): string {
 
 export interface CurrentWeather {
   temperature: number;
-  apparent: number;
-  humidity: number;
-  windSpeed: number;
-  windDir: number;
-  pressure: number;
-  cloud: number;
-  visibility: number;
+  apparent?: number;
+  humidity?: number;
+  windSpeed?: number;
+  windDir?: number;
+  pressure?: number;
+  cloud?: number;
+  visibility?: number;
   uvIndex?: number;
   weatherCode: number;
   isDay: boolean;
@@ -72,9 +72,9 @@ export interface HourlyPoint {
   time: number;
   temperature: number;
   weatherCode: number;
-  precipProb: number;
-  precip: number;
-  windSpeed: number;
+  precipProb?: number;
+  precip?: number;
+  windSpeed?: number;
 }
 
 export interface DailyPoint {
@@ -83,26 +83,32 @@ export interface DailyPoint {
   tempMin: number;
   weatherCodeDay: number;
   weatherCodeNight: number;
-  precipProb: number;
+  precipProb?: number;
   sunrise: number;
   sunset: number;
-  uvIndexMax: number;
+  uvIndexMax?: number;
 }
 
 /** 分钟级降水点（P2-5）：未来 2 小时的短时降水强度（mm）。 */
 export interface MinutelyPoint {
   time: number;
+  /** Amount accumulated over this interval, in mm. */
   precip: number;
+  intervalMinutes?: number;
 }
 
 export interface AirQuality {
   aqi: number;
-  pm25: number;
-  pm10: number;
+  pm25?: number;
+  pm10?: number;
+  category?: string;
+  observedAt?: number;
+  /** Provider-specific index code, such as `us-epa`. */
   standard?: string;
 }
 
 export interface WeatherAlert {
+  id?: string;
   level: string;
   title: string;
   description: string;
@@ -128,4 +134,5 @@ export interface WeatherData {
   minutelySummary?: string;
   source: string;
   fetchedAt: number;
+  attributions?: string[];
 }

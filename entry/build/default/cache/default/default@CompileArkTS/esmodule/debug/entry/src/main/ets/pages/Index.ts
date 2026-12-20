@@ -1,7 +1,7 @@
 if (!("finalizeConstruction" in ViewPU.prototype)) {
     Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
 }
-import mediaquery from "@ohos:mediaquery";
+import type mediaquery from "@ohos:mediaquery";
 import deviceInfo from "@ohos:deviceInfo";
 import { HdsNavigation } from "@hms:hds.hdsBaseComponent";
 import { HdsNavDestination } from "@hms:hds.hdsBaseComponent";
@@ -13,7 +13,8 @@ import type { HdsNavDestinationAttribute } from "@hms:hds.hdsBaseComponent";
 import type { HdsTabsAttribute } from "@hms:hds.hdsBaseComponent";
 import { MaterialTier, Tokens, setLanguageAppliedListener } from "@bundle:com.Lumio.Cirrus/entry@common/ets/common/Index";
 import { appStore } from "@bundle:com.Lumio.Cirrus/entry/ets/store/AppStore";
-import { uiState } from "@bundle:com.Lumio.Cirrus/entry/ets/store/UiState";
+import { uiState, launchRoute } from "@bundle:com.Lumio.Cirrus/entry/ets/store/UiState";
+import type { UiState, LaunchRoute } from "@bundle:com.Lumio.Cirrus/entry/ets/store/UiState";
 import { themeModel } from "@bundle:com.Lumio.Cirrus/entry/ets/store/ThemeModel";
 import { SystemBar } from "@bundle:com.Lumio.Cirrus/entry/ets/system/SystemBar";
 import { HomePage } from "@bundle:com.Lumio.Cirrus/entry/ets/features/home/HomePage";
@@ -21,16 +22,75 @@ import { LocationsPage } from "@bundle:com.Lumio.Cirrus/entry/ets/features/locat
 import { AlertsPage } from "@bundle:com.Lumio.Cirrus/entry/ets/features/alerts/AlertsPage";
 import { SettingsPage } from "@bundle:com.Lumio.Cirrus/entry/ets/features/settings/SettingsPage";
 import { PrivacyView } from "@bundle:com.Lumio.Cirrus/entry/ets/features/settings/PrivacyView";
+import { QWeatherConfigPage } from "@bundle:com.Lumio.Cirrus/entry/ets/features/settings/QWeatherConfigPage";
 import { TvHome } from "@bundle:com.Lumio.Cirrus/entry/ets/features/tv/TvHome";
 class Index extends ViewV2 {
     constructor(parent, params, __localStorage, elmtId = -1, paramsLambda, extraInfo) {
         super(parent, elmtId, extraInfo);
+        this.finalizeConstruction();
+    }
+    public resetStateVarsOnReuse(params: Object): void {
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (deviceInfo.deviceType === 'tv') {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    {
+                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                            if (isInitialRender) {
+                                let componentCall = new TvHome(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 32, col: 7 });
+                                ViewV2.create(componentCall);
+                                let paramsLambda = () => {
+                                    return {};
+                                };
+                                componentCall.paramsGenerator_ = paramsLambda;
+                            }
+                            else {
+                                this.updateStateVarsOfChildByElmtId(elmtId, {});
+                            }
+                        }, { name: "TvHome" });
+                    }
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                    {
+                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                            if (isInitialRender) {
+                                let componentCall = new WeatherNavigation(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 34, col: 7 });
+                                ViewV2.create(componentCall);
+                                let paramsLambda = () => {
+                                    return {};
+                                };
+                                componentCall.paramsGenerator_ = paramsLambda;
+                            }
+                            else {
+                                this.updateStateVarsOfChildByElmtId(elmtId, {});
+                            }
+                        }, { name: "WeatherNavigation" });
+                    }
+                });
+            }
+        }, If);
+        If.pop();
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+    static getEntryName(): string {
+        return "Index";
+    }
+}
+class WeatherNavigation extends ViewV2 {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda, extraInfo) {
+        super(parent, elmtId, extraInfo);
         this.isWide = false;
         this.isNarrow = false;
-        this.isTv = false;
         this.langEpoch = 0;
-        this.wideListener = mediaquery.matchMediaSync('(width >= 840vp)');
-        this.narrowListener = mediaquery.matchMediaSync('(width < 600vp)');
+        this.route = launchRoute;
+        this.navigationState = uiState;
+        this.wideListener = undefined;
         this.tabController = new HdsTabsController();
         this.scroller = new Scroller();
         this.pageStack = new NavPathStack();
@@ -39,45 +99,62 @@ class Index extends ViewV2 {
     public resetStateVarsOnReuse(params: Object): void {
         this.isWide = false;
         this.isNarrow = false;
-        this.isTv = false;
         this.langEpoch = 0;
+        this.route = launchRoute;
+        this.navigationState = uiState;
+        this.resetMonitorsOnReuse();
     }
     @Local
     isWide: boolean;
     @Local
     isNarrow: boolean;
     @Local
-    isTv: boolean;
-    @Local
     langEpoch: number;
-    private wideListener: mediaquery.MediaQueryListener;
-    private narrowListener: mediaquery.MediaQueryListener;
+    @Local
+    route: LaunchRoute;
+    @Local
+    navigationState: UiState;
+    private wideListener: mediaquery.MediaQueryListener | undefined;
     private tabController: HdsTabsController;
     private scroller: Scroller;
     private pageStack: NavPathStack;
     aboutToAppear(): void {
-        this.isTv = deviceInfo.deviceType === 'tv';
+        this.wideListener = this.getUIContext().getMediaQuery().matchMediaSync('(width >= 840vp)');
         this.wideListener.on('change', (mq: mediaquery.MediaQueryResult) => {
             this.isWide = mq.matches;
         });
-        this.narrowListener.on('change', (mq: mediaquery.MediaQueryResult) => {
-            this.isNarrow = mq.matches;
-        });
         this.isWide = this.wideListener.matches;
-        this.isNarrow = this.narrowListener.matches;
         setLanguageAppliedListener(() => {
             this.onLanguageApplied();
         });
     }
+    onDidBuild(): void {
+        this.openLaunchRoute();
+    }
+    @Monitor('route.request')
+    openLaunchRoute(): void {
+        if (!this.route.destination) {
+            return;
+        }
+        const target: string = this.route.destination;
+        this.route.destination = '';
+        this.pageStack.clear();
+        if (target === 'Locations' && !this.isWide) {
+            this.pageStack.pushPath({ name: 'Locations' });
+        }
+    }
     aboutToDisappear(): void {
-        this.wideListener.off('change');
-        this.narrowListener.off('change');
+        this.wideListener?.off('change');
         setLanguageAppliedListener(undefined);
     }
     private onLanguageApplied(): void {
         this.pageStack.clear();
         this.tabController.changeIndex(uiState.tabIndex);
         this.langEpoch++;
+    }
+    @Monitor('navigationState.tabIndex')
+    onRequestedTabChanged(): void {
+        this.tabController.changeIndex(this.navigationState.tabIndex);
     }
     private hdsLevel(): hdsMaterial.MaterialLevel {
         switch (appStore.settings.materialLevel) {
@@ -112,7 +189,7 @@ class Index extends ViewV2 {
         }, Image);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(label);
-            Text.fontSize(10);
+            Text.fontSize(12);
             Text.fontColor(this.tabInk(index === uiState.tabIndex));
             Text.fontWeight(index === uiState.tabIndex ? FontWeight.Medium : FontWeight.Normal);
         }, Text);
@@ -145,7 +222,7 @@ class Index extends ViewV2 {
                 {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         if (isInitialRender) {
-                            let componentCall = new HomePage(this, { scroller: this.scroller, pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 107, col: 9 });
+                            let componentCall = new HomePage(this, { scroller: this.scroller, pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 133, col: 9 });
                             ViewV2.create(componentCall);
                             let paramsLambda = () => {
                                 return {
@@ -173,7 +250,7 @@ class Index extends ViewV2 {
                 {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         if (isInitialRender) {
-                            let componentCall = new SettingsPage(this, { pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 112, col: 9 });
+                            let componentCall = new SettingsPage(this, { pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 138, col: 9 });
                             ViewV2.create(componentCall);
                             let paramsLambda = () => {
                                 return {
@@ -211,7 +288,7 @@ class Index extends ViewV2 {
         {
             this.observeComponentCreation2((elmtId, isInitialRender) => {
                 if (isInitialRender) {
-                    let componentCall = new LocationsPage(this, { compact: true }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 138, col: 7 });
+                    let componentCall = new LocationsPage(this, { compact: true }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 164, col: 7 });
                     ViewV2.create(componentCall);
                     let paramsLambda = () => {
                         return {
@@ -229,30 +306,93 @@ class Index extends ViewV2 {
         }
         __Common__.pop();
         this.observeComponentCreation2((elmtId, isInitialRender) => {
-            __Common__.create();
-            __Common__.layoutWeight(1);
-        }, __Common__);
-        {
-            this.observeComponentCreation2((elmtId, isInitialRender) => {
-                if (isInitialRender) {
-                    let componentCall = new HomePage(this, { scroller: this.scroller, pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 139, col: 7 });
-                    ViewV2.create(componentCall);
-                    let paramsLambda = () => {
-                        return {
-                            scroller: this.scroller,
-                            pageStack: this.pageStack
-                        };
-                    };
-                    componentCall.paramsGenerator_ = paramsLambda;
-                }
-                else {
-                    this.updateStateVarsOfChildByElmtId(elmtId, {
-                        scroller: this.scroller, pageStack: this.pageStack
-                    });
-                }
-            }, { name: "HomePage" });
-        }
-        __Common__.pop();
+            Column.create();
+            Column.layoutWeight(1);
+            Column.height('100%');
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create({ space: 8 });
+            Row.padding({ left: 16, right: 16, top: 12, bottom: 8 });
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Button.createWithLabel({ "id": 50331751, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.layoutWeight(1);
+            Button.onClick(() => {
+                uiState.tabIndex = 0;
+            });
+        }, Button);
+        Button.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Button.createWithLabel({ "id": 50331753, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" });
+            Button.layoutWeight(1);
+            Button.onClick(() => {
+                uiState.tabIndex = 1;
+            });
+        }, Button);
+        Button.pop();
+        Row.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (uiState.tabIndex === 0) {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        __Common__.create();
+                        __Common__.layoutWeight(1);
+                    }, __Common__);
+                    {
+                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                            if (isInitialRender) {
+                                let componentCall = new HomePage(this, { scroller: this.scroller, pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 180, col: 11 });
+                                ViewV2.create(componentCall);
+                                let paramsLambda = () => {
+                                    return {
+                                        scroller: this.scroller,
+                                        pageStack: this.pageStack
+                                    };
+                                };
+                                componentCall.paramsGenerator_ = paramsLambda;
+                            }
+                            else {
+                                this.updateStateVarsOfChildByElmtId(elmtId, {
+                                    scroller: this.scroller, pageStack: this.pageStack
+                                });
+                            }
+                        }, { name: "HomePage" });
+                    }
+                    __Common__.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        __Common__.create();
+                        __Common__.layoutWeight(1);
+                    }, __Common__);
+                    {
+                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                            if (isInitialRender) {
+                                let componentCall = new SettingsPage(this, { pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 182, col: 11 });
+                                ViewV2.create(componentCall);
+                                let paramsLambda = () => {
+                                    return {
+                                        pageStack: this.pageStack
+                                    };
+                                };
+                                componentCall.paramsGenerator_ = paramsLambda;
+                            }
+                            else {
+                                this.updateStateVarsOfChildByElmtId(elmtId, {
+                                    pageStack: this.pageStack
+                                });
+                            }
+                        }, { name: "SettingsPage" });
+                    }
+                    __Common__.pop();
+                });
+            }
+        }, If);
+        If.pop();
+        Column.pop();
         Row.pop();
     }
     /**
@@ -271,7 +411,7 @@ class Index extends ViewV2 {
                             {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     if (isInitialRender) {
-                                        let componentCall = new LocationsPage(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 155, col: 9 });
+                                        let componentCall = new LocationsPage(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 202, col: 9 });
                                         ViewV2.create(componentCall);
                                         let paramsLambda = () => {
                                             return {};
@@ -297,7 +437,6 @@ class Index extends ViewV2 {
                             content: { title: { mainTitle: { "id": 50331752, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
-                        HdsNavDestination.margin({ top: 38 });
                         HdsNavDestination.onShown(() => {
                             SystemBar.setTone(themeModel.resolveDark());
                         });
@@ -315,7 +454,7 @@ class Index extends ViewV2 {
                             {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     if (isInitialRender) {
-                                        let componentCall = new AlertsPage(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 179, col: 9 });
+                                        let componentCall = new AlertsPage(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 225, col: 9 });
                                         ViewV2.create(componentCall);
                                         let paramsLambda = () => {
                                             return {};
@@ -341,7 +480,6 @@ class Index extends ViewV2 {
                             content: { title: { mainTitle: { "id": 50331750, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
-                        HdsNavDestination.margin({ top: 38 });
                         HdsNavDestination.onShown(() => {
                             SystemBar.setTone(themeModel.resolveDark());
                         });
@@ -359,15 +497,19 @@ class Index extends ViewV2 {
                             {
                                 this.observeComponentCreation2((elmtId, isInitialRender) => {
                                     if (isInitialRender) {
-                                        let componentCall = new PrivacyView(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 203, col: 9 });
+                                        let componentCall = new PrivacyView(this, { pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 248, col: 9 });
                                         ViewV2.create(componentCall);
                                         let paramsLambda = () => {
-                                            return {};
+                                            return {
+                                                pageStack: this.pageStack
+                                            };
                                         };
                                         componentCall.paramsGenerator_ = paramsLambda;
                                     }
                                     else {
-                                        this.updateStateVarsOfChildByElmtId(elmtId, {});
+                                        this.updateStateVarsOfChildByElmtId(elmtId, {
+                                            pageStack: this.pageStack
+                                        });
                                     }
                                 }, { name: "PrivacyView" });
                             }
@@ -385,7 +527,53 @@ class Index extends ViewV2 {
                             content: { title: { mainTitle: { "id": 50331742, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
                         });
                         HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
-                        HdsNavDestination.margin({ top: 38 });
+                        HdsNavDestination.onShown(() => {
+                            SystemBar.setTone(themeModel.resolveDark());
+                        });
+                        HdsNavDestination.onHidden(() => {
+                            SystemBar.setTone(themeModel.resolveDark());
+                        });
+                    }, HdsNavDestination);
+                    HdsNavDestination.pop();
+                });
+            }
+            else if (name === 'QWeatherConfig') {
+                this.ifElseBranchUpdateFunction(3, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        HdsNavDestination.create(() => {
+                            {
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    if (isInitialRender) {
+                                        let componentCall = new QWeatherConfigPage(this, { pageStack: this.pageStack }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 271, col: 9 });
+                                        ViewV2.create(componentCall);
+                                        let paramsLambda = () => {
+                                            return {
+                                                pageStack: this.pageStack
+                                            };
+                                        };
+                                        componentCall.paramsGenerator_ = paramsLambda;
+                                    }
+                                    else {
+                                        this.updateStateVarsOfChildByElmtId(elmtId, {
+                                            pageStack: this.pageStack
+                                        });
+                                    }
+                                }, { name: "QWeatherConfigPage" });
+                            }
+                        }, { moduleName: "entry", pagePath: "entry/src/main/ets/pages/Index" });
+                        HdsNavDestination.titleBar({
+                            style: {
+                                originalStyle: {
+                                    backgroundStyle: { backgroundColor: Tokens.surfaceBg(themeModel.resolveDark()) },
+                                    contentStyle: {
+                                        titleStyle: { mainTitleColor: Tokens.ink(themeModel.resolveDark()) },
+                                        backIconStyle: { iconColor: Tokens.ink(themeModel.resolveDark()) }
+                                    }
+                                }
+                            },
+                            content: { title: { mainTitle: { "id": 50331812, "type": 10003, params: [], "bundleName": "com.Lumio.Cirrus", "moduleName": "entry" } } }
+                        });
+                        HdsNavDestination.backgroundColor(Tokens.surfaceBg(themeModel.resolveDark()));
                         HdsNavDestination.onShown(() => {
                             SystemBar.setTone(themeModel.resolveDark());
                         });
@@ -397,7 +585,7 @@ class Index extends ViewV2 {
                 });
             }
             else {
-                this.ifElseBranchUpdateFunction(3, () => {
+                this.ifElseBranchUpdateFunction(4, () => {
                 });
             }
         }, If);
@@ -405,64 +593,32 @@ class Index extends ViewV2 {
     }
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
+            HdsNavigation.create(this.pageStack, { moduleName: "entry", pagePath: "entry/src/main/ets/pages/Index", isUserCreateStack: true });
+            HdsNavigation.hideTitleBar(true);
+            HdsNavigation.mode(NavigationMode.Stack);
+            HdsNavigation.navDestination({ builder: this.routePage.bind(this) });
+            HdsNavigation.width('100%');
+            HdsNavigation.height('100%');
+            HdsNavigation.id(`lang-${this.langEpoch}`);
+        }, HdsNavigation);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
             If.create();
-            if (this.isTv) {
+            if (this.isWide) {
                 this.ifElseBranchUpdateFunction(0, () => {
-                    {
-                        this.observeComponentCreation2((elmtId, isInitialRender) => {
-                            if (isInitialRender) {
-                                let componentCall = new TvHome(this, {}, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/Index.ets", line: 230, col: 7 });
-                                ViewV2.create(componentCall);
-                                let paramsLambda = () => {
-                                    return {};
-                                };
-                                componentCall.paramsGenerator_ = paramsLambda;
-                            }
-                            else {
-                                this.updateStateVarsOfChildByElmtId(elmtId, {});
-                            }
-                        }, { name: "TvHome" });
-                    }
+                    this.masterDetail.bind(this)();
                 });
             }
             else {
                 this.ifElseBranchUpdateFunction(1, () => {
-                    if (!If.canRetake(`lang-${this.langEpoch}`)) {
-                        this.observeComponentCreation2((elmtId, isInitialRender) => {
-                            HdsNavigation.create(this.pageStack, { moduleName: "entry", pagePath: "entry/src/main/ets/pages/Index", isUserCreateStack: true });
-                            HdsNavigation.hideTitleBar(true);
-                            HdsNavigation.mode(NavigationMode.Stack);
-                            HdsNavigation.navDestination({ builder: this.routePage.bind(this) });
-                            HdsNavigation.width('100%');
-                            HdsNavigation.height('100%');
-                            HdsNavigation.id(`lang-${this.langEpoch}`);
-                        }, HdsNavigation);
-                        this.observeComponentCreation2((elmtId, isInitialRender) => {
-                            If.create();
-                            if (this.isWide) {
-                                this.ifElseBranchUpdateFunction(0, () => {
-                                    this.masterDetail.bind(this)();
-                                });
-                            }
-                            else {
-                                this.ifElseBranchUpdateFunction(1, () => {
-                                    this.phoneTabs.bind(this)();
-                                });
-                            }
-                        }, If);
-                        If.pop();
-                        HdsNavigation.pop();
-                    }
+                    this.phoneTabs.bind(this)();
                 });
             }
         }, If);
         If.pop();
+        HdsNavigation.pop();
     }
     rerender() {
         this.updateDirtyElements();
-    }
-    static getEntryName(): string {
-        return "Index";
     }
 }
 registerNamedRoute(() => new Index(undefined, {}), "", { bundleName: "com.Lumio.Cirrus", moduleName: "entry", pagePath: "pages/Index", pageFullPath: "entry/src/main/ets/pages/Index", integratedHsp: "false", moduleType: "followWithHap" });

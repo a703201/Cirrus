@@ -57,6 +57,50 @@
       "value": "QWeather APIキーを貼り付け"
     },
     {
+      "name": "qweather_v1_setup",
+      "value": "QWeather の設定"
+    },
+    {
+      "name": "qweather_host_hint",
+      "value": "your-host.qweatherapi.com"
+    },
+    {
+      "name": "qweather_token_hint",
+      "value": "短期 JWT を貼り付け"
+    },
+    {
+      "name": "qweather_v1_desc",
+      "value": "QWeather コンソールの API Host と短期 JWT を入力してください。確認後にこのデータソースを有効にします。"
+    },
+    {
+      "name": "qweather_not_configured",
+      "value": "Not configured"
+    },
+    {
+      "name": "qweather_host_invalid",
+      "value": "プロトコルやパスを含まない有効な API Host を入力してください"
+    },
+    {
+      "name": "qweather_token_empty",
+      "value": "アクセストークンを入力してください"
+    },
+    {
+      "name": "qweather_v1_cleared",
+      "value": "削除しました。キー不要のデータソースに切り替えました。"
+    },
+    {
+      "name": "action_show",
+      "value": "表示"
+    },
+    {
+      "name": "action_hide",
+      "value": "非表示"
+    },
+    {
+      "name": "qweather_v1_saved",
+      "value": "保存しました。QWeather を有効にしました。"
+    },
+    {
       "name": "action_save",
       "value": "保存"
     },
@@ -70,7 +114,7 @@
     },
     {
       "name": "qweather_key_invalid",
-      "value": "検証に失敗しました。ネットワークとキーを確認してください"
+      "value": "確認できませんでした。Host、トークン、通信と契約を確認してください。"
     },
     {
       "name": "qweather_key_cleared",
@@ -142,7 +186,7 @@
     },
     {
       "name": "privacy_flow_out_body",
-      "value": "おおよその座標（正確な位置を許可した場合のみ正確な座標）を、選択した天気予報源への問い合わせに HTTPS で送信します。端末 ID・アカウント・広告 ID は付加しません。"
+      "value": "検索語は検索時に送信します。予報取得時に座標と言語を選択したサービスへ HTTPS で送信します。"
     },
     {
       "name": "privacy_flow_local_title",
@@ -158,15 +202,15 @@
     },
     {
       "name": "privacy_flow_sync_body",
-      "value": "有効にすると、位置と設定は分散 KV でお使いの HarmonyOS 端末間で同期されます。設定からいつでもオフにできます。"
+      "value": "登録都市と削除、テーマ、温度単位、動きの軽減を接続端末と同期します。現在地と認証情報は端末に残ります。"
     },
     {
       "name": "privacy_flow_push_title",
-      "value": "警報プッシュ（任意）"
+      "value": "ローカル通知"
     },
     {
       "name": "privacy_flow_push_body",
-      "value": "通知を許可すると、気象警報が Push Kit とデータ提供元経由で配信されます。システム設定からいつでもオフにできます。"
+      "value": "通知を有効にしたときに許可を求めます。既定の都市の更新時刻はシステムが決定します。"
     },
     {
       "name": "privacy_flow_no_track_title",
@@ -214,7 +258,7 @@
     },
     {
       "name": "privacy_third_openmeteo_body",
-      "value": "キー不要の全球ソース。問い合わせ座標のみを受け取り、アカウントは不要です。"
+      "value": "キー不要の天気予報と都市検索。"
     },
     {
       "name": "privacy_third_qweather_title",
@@ -222,7 +266,7 @@
     },
     {
       "name": "privacy_third_qweather_body",
-      "value": "ご自身の API キーが必要です。端末内のアプリ専用ストレージに保存され、他の端末への同期も送信も行われません。デフォルトはオフで、いつでも戻せます。"
+      "value": "専用 API ホストと短期 JWT または旧キーを使用。端末に安全に保存し、QWeather の認証にのみ使用します。"
     },
     {
       "name": "privacy_policy_collect_title",
@@ -238,7 +282,7 @@
     },
     {
       "name": "privacy_policy_storage_body",
-      "value": "データは端末内にのみ保存されます。「位置」ページで位置の削除やキャッシュクリアがいつでも可能で、アンインストールですべて消去されます。"
+      "value": "キャッシュ消去では都市と設定を保持します。端末データの削除では都市、設定、キャッシュ、認証情報、ウィジェットの関連付けを消去し、この端末の通知を停止します。"
     },
     {
       "name": "privacy_policy_rights_title",
@@ -374,11 +418,11 @@
     },
     {
       "name": "label_minutely",
-      "value": "2時間降水"
+      "value": "短時間降水予報"
     },
     {
       "name": "minutely_no_rain",
-      "value": "今後2時間は降水なし"
+      "value": "提供された期間内に降水の予報はありません"
     },
     {
       "name": "msg_loading",
@@ -431,6 +475,206 @@
     {
       "name": "material_smooth",
       "value": "軽量"
+    },
+    {
+      "name": "qweather_host_label",
+      "value": "API Host"
+    },
+    {
+      "name": "qweather_token_label",
+      "value": "JWT アクセストークン"
+    },
+    {
+      "name": "qweather_token_invalid",
+      "value": "トークンが無効か有効期間前です。再生成してください。"
+    },
+    {
+      "name": "qweather_token_expired",
+      "value": "トークンの有効期限が切れています。再生成して確認してください。"
+    },
+    {
+      "name": "qweather_security_hint",
+      "value": "認証情報は端末の Asset Store で保護され、同期されません。期限切れ時は更新が必要です。署名用秘密鍵は保存しません。"
+    },
+    {
+      "name": "qweather_verifying",
+      "value": "確認して保存中…"
+    },
+    {
+      "name": "settings_save_failed",
+      "value": "保存できませんでした。変更は適用されていません。ストレージを確認して再試行してください。"
+    },
+    {
+      "name": "action_retry",
+      "value": "再試行"
+    },
+    {
+      "name": "weather_empty_title",
+      "value": "都市を追加しましょう"
+    },
+    {
+      "name": "weather_empty_hint",
+      "value": "都市を検索するか、現在地の天気を表示できます。"
+    },
+    {
+      "name": "weather_load_failed",
+      "value": "天気を更新できませんでした"
+    },
+    {
+      "name": "weather_stale",
+      "value": "更新できなかったため、保存済みの天気を表示しています。"
+    },
+    {
+      "name": "search_empty",
+      "value": "都市が見つかりません。別の名前を試してください。"
+    },
+    {
+      "name": "location_failed",
+      "value": "操作できませんでした。位置情報の権限、通信、ストレージを確認してください。"
+    },
+    {
+      "name": "label_saved_cities",
+      "value": "保存済みの都市"
+    },
+    {
+      "name": "label_source",
+      "value": "データ提供元"
+    },
+    {
+      "name": "label_observed",
+      "value": "観測時刻"
+    },
+    {
+      "name": "label_precip_scale",
+      "value": "降水量"
+    },
+    {
+      "name": "action_move_up",
+      "value": "上へ"
+    },
+    {
+      "name": "action_move_down",
+      "value": "下へ"
+    },
+    {
+      "name": "action_rename",
+      "value": "名前を変更"
+    },
+    {
+      "name": "watch_empty",
+      "value": "都市を検索して追加してください"
+    },
+    {
+      "name": "storage_unavailable",
+      "value": "端末のデータを読み込めません。再試行してください。"
+    },
+    {
+      "name": "search_failed",
+      "value": "検索できませんでした。通信を確認して再試行してください。"
+    },
+    {
+      "name": "settings_reduce_motion",
+      "value": "視差効果を減らす"
+    },
+    {
+      "name": "settings_local_alerts",
+      "value": "天気の警報通知"
+    },
+    {
+      "name": "settings_local_alerts_hint",
+      "value": "天気の更新時に警報を確認します。バックグラウンドの時刻はシステムが管理し、緊急時の配信は保証されません。"
+    },
+    {
+      "name": "forecast_coverage",
+      "value": "予報の対象期間"
+    },
+    {
+      "name": "action_details",
+      "value": "詳細を表示"
+    },
+    {
+      "name": "label_interval",
+      "value": "区間ごとの降水量"
+    },
+    {
+      "name": "action_back",
+      "value": "戻る"
+    },
+    {
+      "name": "label_probability",
+      "value": "降水確率"
+    },
+    {
+      "name": "label_daytime",
+      "value": "昼間"
+    },
+    {
+      "name": "label_nighttime",
+      "value": "夜間"
+    },
+    {
+      "name": "label_sunrise",
+      "value": "日の出"
+    },
+    {
+      "name": "label_sunset",
+      "value": "日の入り"
+    },
+    {
+      "name": "label_temperature",
+      "value": "気温"
+    },
+    {
+      "name": "action_collapse",
+      "value": "詳細を閉じる"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "削除を確定"
+    },
+    {
+      "name": "settings_summary",
+      "value": "毎日の天気"
+    },
+    {
+      "name": "settings_summary_hint",
+      "value": "既定の都市の現地時間で、指定時間帯に1回。遅延や未配信の場合があります。"
+    },
+    {
+      "name": "settings_off",
+      "value": "オフ"
+    },
+    {
+      "name": "settings_background_failed",
+      "value": "バックグラウンド設定に失敗しました。再試行してください。"
+    },
+    {
+      "name": "settings_asset_failed",
+      "value": "安全なストレージが使えず、認証情報を読み込めません。"
+    },
+    {
+      "name": "cache_label",
+      "value": "天気キャッシュ"
+    },
+    {
+      "name": "cache_clear",
+      "value": "天気キャッシュを消去"
+    },
+    {
+      "name": "clear_local",
+      "value": "端末のデータを削除"
+    },
+    {
+      "name": "clear_failed",
+      "value": "削除が完了していません。再試行してください。"
+    },
+    {
+      "name": "perm_sync",
+      "value": "接続端末と都市や外観を同期"
+    },
+    {
+      "name": "sync_waiting",
+      "value": "端末に接続できません。ローカルデータは保持されます。"
     }
   ]
 }

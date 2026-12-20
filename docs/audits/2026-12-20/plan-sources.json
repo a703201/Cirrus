@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://developer.huawei.com/consumer/en/doc/doccenter-release-notes/overview-2601",
+    "retrieved": "2026-12-20",
+    "use": "官方版本概览。核对 HarmonyOS Developer Suite 26.0.1 Release 的版本定位、发布日期和 SDK 版本。"
+  },
+  {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+    "retrieved": "2026-12-20",
+    "use": "Apple HIG 材质设计参考，用于分层、背景与控件材质的视觉建议。"
+  },
+  {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+    "retrieved": "2026-12-20",
+    "use": "Apple HIG 色彩参考，用于语义色、浅深色适配和信息可读性建议。"
+  },
+  {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "retrieved": "2026-12-20",
+    "use": "Apple HIG 无障碍设计参考，用于控制尺寸、对比度和多种输入方式建议。"
+  },
+  {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+    "retrieved": "2026-12-20",
+    "use": "Apple HIG 动效参考，用于克制反馈、减少动态和允许中断的设计建议。"
+  }
+]

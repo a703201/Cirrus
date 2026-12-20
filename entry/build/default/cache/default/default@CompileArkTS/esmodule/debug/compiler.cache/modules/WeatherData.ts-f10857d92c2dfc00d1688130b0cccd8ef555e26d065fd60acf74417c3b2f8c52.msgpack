@@ -1,4 +1,4 @@
-Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚG/**
+Ôr@œªassertions¤code´customTransformCache¢id¤meta¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies¨cacheAstÔrA ÂÙQE:\Codes\Project\Transplant\weather-app\common\src\main\ets\models\WeatherData.tsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath¬shouldEmitJs¦commonÃÂÙ.E:\Codes\Project\Transplant\weather-app\commonÙ'E:\Codes\Project\Transplant\weather-app¦common¥1.0.0ÔrC’§pkgNameªpkgVersion¦common¥1.0.0‘ÔrD’²hostDependencyName®hostModuleNameµ../models/WeatherData¦commonÙ.E:\Codes\Project\Transplant\weather-app\commonÃÚ7/**
  * Normalized weather data model (UI-consumed).
  * Mirrors æ¥å£æ–‡æ¡£ Â§2. Every weather source maps its raw response into these types.
  */
@@ -55,13 +55,13 @@ export function locationSubtitle(loc: LocationInfo): string {
 
 export interface CurrentWeather {
   temperature: number;
-  apparent: number;
-  humidity: number;
-  windSpeed: number;
-  windDir: number;
-  pressure: number;
-  cloud: number;
-  visibility: number;
+  apparent?: number;
+  humidity?: number;
+  windSpeed?: number;
+  windDir?: number;
+  pressure?: number;
+  cloud?: number;
+  visibility?: number;
   uvIndex?: number;
   weatherCode: number;
   isDay: boolean;
@@ -72,9 +72,9 @@ export interface HourlyPoint {
   time: number;
   temperature: number;
   weatherCode: number;
-  precipProb: number;
-  precip: number;
-  windSpeed: number;
+  precipProb?: number;
+  precip?: number;
+  windSpeed?: number;
 }
 
 export interface DailyPoint {
@@ -83,26 +83,32 @@ export interface DailyPoint {
   tempMin: number;
   weatherCodeDay: number;
   weatherCodeNight: number;
-  precipProb: number;
+  precipProb?: number;
   sunrise: number;
   sunset: number;
-  uvIndexMax: number;
+  uvIndexMax?: number;
 }
 
 /** åˆ†é’Ÿçº§é™æ°´ç‚¹ï¼ˆP2-5ï¼‰ï¼šæœªæ¥ 2 å°æ—¶çš„çŸ­æ—¶é™æ°´å¼ºåº¦ï¼ˆmmï¼‰ã€‚ */
 export interface MinutelyPoint {
   time: number;
+  /** Amount accumulated over this interval, in mm. */
   precip: number;
+  intervalMinutes?: number;
 }
 
 export interface AirQuality {
   aqi: number;
-  pm25: number;
-  pm10: number;
+  pm25?: number;
+  pm10?: number;
+  category?: string;
+  observedAt?: number;
+  /** Provider-specific index code, such as `us-epa`. */
   standard?: string;
 }
 
 export interface WeatherAlert {
+  id?: string;
   level: string;
   title: string;
   description: string;
@@ -128,5 +134,6 @@ export interface WeatherData {
   minutelySummary?: string;
   source: string;
   fetchedAt: number;
+  attributions?: string[];
 }
 ÀAÂÔrE”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache

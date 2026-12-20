@@ -1,6 +1,5 @@
-import { promptAction } from '@kit.ArkUI';
-import { TemperatureUnit, ThemeMode, MaterialTier, Tokens } from 'common';
-import { listAllSources, WeatherSource, QWeatherSource } from 'data';
+import { AppSettings, TemperatureUnit, ThemeMode, MaterialTier, Tokens } from 'common';
+import { listAllSources, WeatherSource } from 'data';
 import { appStore } from '../../store/AppStore';
 import { themeModel } from '../../store/ThemeModel';
 
@@ -17,19 +16,70 @@ import { themeModel } from '../../store/ThemeModel';
 @ComponentV2
 export struct SettingsPage {
   @Param pageStack: NavPathStack = new NavPathStack();
-
-  private keyDialog: CustomDialogController = new CustomDialogController({
-    builder: QWeatherKeyDialog({}),
-    alignment: DialogAlignment.Center,
-    autoCancel: true
-  });
+  @Local saving: boolean = false;
+  @Local saveError: boolean = false;
 
   private openKeyDialog(): void {
-    this.keyDialog.open();
+    this.pageStack.pushPath({ name: 'QWeatherConfig' });
+  }
+
+  private async saveSettings(patch: Partial<AppSettings>): Promise<void> {
+    if (this.saving) { return; }
+    this.saving = true;
+    this.saveError = false;
+    try {
+      await appStore.updateSettings(patch);
+    } catch (_) {
+      this.saveError = true;
+    } finally { this.saving = false; }
+  }
+
+  private async setNotifications(enabled: boolean): Promise<void> {
+    if (this.saving) { return; }
+    this.saving = true;
+    this.saveError = false;
+    try { await appStore.setAlertNotifications(enabled); }
+    catch (_) { this.saveError = true; }
+    finally { this.saving = false; }
+  }
+
+  private async switchSync(enabled: boolean): Promise<void> {
+    if (this.saving) { return; }
+    this.saving = true;
+    this.saveError = false;
+    try { await appStore.setDeviceSync(enabled); }
+    catch (_) { this.saveError = true; }
+    finally { this.saving = false; }
+  }
+
+  private async chooseSummary(hour: number): Promise<void> {
+    if (this.saving) { return; }
+    this.saving = true;
+    this.saveError = false;
+    try { await appStore.setSummaryHour(hour); }
+    catch (_) { this.saveError = true; }
+    finally { this.saving = false; }
+  }
+
+  private summaryLabel(hour: number): ResourceStr {
+    if (hour === 6) { return '06:00 – 12:00'; }
+    if (hour === 12) { return '12:00 – 18:00'; }
+    if (hour === 18) { return '18:00 – 24:00'; }
+    return $r('app.string.settings_off');
+  }
+
+  @Builder
+  summaryMenu() {
+    Menu() {
+      ForEach([-1, 6, 12, 18], (hour: number) => {
+        MenuItem({ content: this.summaryLabel(hour) }).selected(hour === appStore.settings.summaryHour)
+          .onClick(() => { this.chooseSummary(hour); })
+      }, (hour: number): string => hour.toString())
+    }
   }
 
   private async setLanguage(lang: string): Promise<void> {
-    await appStore.updateSettings({ language: lang });
+    await this.saveSettings({ language: lang });
   }
 
   private dk(): boolean {
@@ -46,6 +96,14 @@ export struct SettingsPage {
           .fontColor(Tokens.ink(this.dk()))
           .width('100%')
 
+        if (this.saveError) {
+          Text($r('app.string.settings_save_failed')).fontSize(Tokens.FONT_BODY)
+            .fontColor(Tokens.danger(this.dk())).width('100%')
+        }
+        if (this.saving) {
+          Text($r('app.string.msg_loading')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.subInk(this.dk()))
+        }
+
         // ── 外观 ──
         Column() {
           Row({ space: 8 }) {
@@ -56,6 +114,7 @@ export struct SettingsPage {
           .width('100%')
           .padding({ left: 16, right: 16, top: 15, bottom: 15 })
           .accessibilityGroup(true)
+          .focusable(true)
           .bindMenu(this.themeMenu, { placement: Placement.BottomRight })
 
           Divider().color(Tokens.hairline(this.dk())).strokeWidth(0.5).margin({ left: 16, right: 16 })
@@ -68,6 +127,7 @@ export struct SettingsPage {
           .width('100%')
           .padding({ left: 16, right: 16, top: 15, bottom: 15 })
           .accessibilityGroup(true)
+          .focusable(true)
           .bindMenu(this.materialMenu, { placement: Placement.BottomRight })
 
           Divider().color(Tokens.hairline(this.dk())).strokeWidth(0.5).margin({ left: 16, right: 16 })
@@ -80,6 +140,7 @@ export struct SettingsPage {
           .width('100%')
           .padding({ left: 16, right: 16, top: 15, bottom: 15 })
           .accessibilityGroup(true)
+          .focusable(true)
           .bindMenu(this.unitMenu, { placement: Placement.BottomRight })
         }
         .width('100%')
@@ -96,25 +157,34 @@ export struct SettingsPage {
           .width('100%')
           .padding({ left: 16, right: 16, top: 15, bottom: 15 })
           .accessibilityGroup(true)
+          .focusable(true)
           .bindMenu(this.sourceMenu, { placement: Placement.BottomRight })
 
-          if (appStore.settings.sourceId === 'qweather') {
+            if (appStore.protectedStorageUnavailable) {
+              Text($r('app.string.settings_asset_failed')).padding(16).fontColor(Tokens.danger(this.dk()))
+            }
             Divider().color(Tokens.hairline(this.dk())).strokeWidth(0.5).margin({ left: 16, right: 16 })
             Row({ space: 8 }) {
-              Text($r('app.string.settings_qweather_key')).fontSize(Tokens.FONT_HEADLINE).fontColor(Tokens.ink(this.dk())).layoutWeight(1)
-              Text($r('app.string.qweather_key_configured')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.subInk(this.dk()))
+              Column({ space: 3 }) {
+                Text($r('app.string.qweather_v1_setup'))
+                  .fontSize(Tokens.FONT_HEADLINE).fontColor(Tokens.ink(this.dk()))
+                Text(appStore.settings.qweatherApiKey.length > 0 || appStore.settings.qweatherApiHost.length > 0 &&
+                  appStore.settings.qweatherAccessToken.length > 0
+                  ? $r('app.string.qweather_key_configured') : $r('app.string.qweather_not_configured'))
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.subInk(this.dk()))
+              }
+              .layoutWeight(1)
               Text($r('app.string.action_edit'))
                 .fontSize(Tokens.FONT_BODY)
                 .fontColor(Tokens.accent(this.dk()))
                 .padding({ left: 10, right: 4, top: 4, bottom: 4 })
-                .onClick(() => {
-                  this.openKeyDialog();
-                })
             }
             .width('100%')
             .padding({ left: 16, right: 16, top: 15, bottom: 15 })
             .accessibilityGroup(true)
-          }
+            .onClick(() => {
+              this.pageStack.pushPath({ name: 'QWeatherConfig' });
+            })
         }
         .width('100%')
         .backgroundColor(Tokens.cardBg(this.dk()))
@@ -130,11 +200,61 @@ export struct SettingsPage {
           .width('100%')
           .padding({ left: 16, right: 16, top: 15, bottom: 15 })
           .accessibilityGroup(true)
+          .focusable(true)
           .bindMenu(this.languageMenu, { placement: Placement.BottomRight })
         }
         .width('100%')
         .backgroundColor(Tokens.cardBg(this.dk()))
         .borderRadius(Tokens.RADIUS_LG)
+
+        Column({ space: 16 }) {
+          Row({ space: 12 }) {
+            Text($r('app.string.settings_reduce_motion')).layoutWeight(1)
+              .fontSize(Tokens.FONT_BODY).fontColor(Tokens.ink(this.dk()))
+            Toggle({ type: ToggleType.Switch, isOn: appStore.settings.reduceMotion })
+              .enabled(!this.saving).accessibilityText($r('app.string.settings_reduce_motion'))
+              .onChange((isOn: boolean) => { this.saveSettings({ reduceMotion: isOn }); })
+          }
+          Row({ space: 12 }) {
+            Column({ space: 4 }) {
+              Text($r('app.string.settings_local_alerts')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.ink(this.dk()))
+              Text(appStore.settings.sourceId === 'qweather' ? $r('app.string.settings_local_alerts_hint') :
+                $r('app.string.alerts_unsupported')).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(Tokens.subInk(this.dk()))
+            }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+            Toggle({ type: ToggleType.Switch, isOn: appStore.settings.alertNotifications })
+              .enabled(!this.saving && (appStore.settings.alertNotifications || appStore.settings.sourceId === 'qweather'))
+              .accessibilityText($r('app.string.settings_local_alerts'))
+              .onChange((isOn: boolean) => { this.setNotifications(isOn); })
+          }
+          Divider().color(Tokens.hairline(this.dk()))
+          Column({ space: 8 }) {
+            Text($r('app.string.settings_summary')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.ink(this.dk()))
+            Text($r('app.string.settings_summary_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.subInk(this.dk()))
+            Button(this.summaryLabel(appStore.settings.summaryHour)).buttonStyle(ButtonStyleMode.NORMAL)
+              .enabled(!this.saving).constraintSize({ minHeight: Tokens.TOUCH_TARGET })
+              .bindMenu(this.summaryMenu, { placement: Placement.BottomRight })
+          }.alignItems(HorizontalAlign.Start).width('100%')
+          if (appStore.backgroundError) {
+            Text($r('app.string.settings_background_failed')).fontColor(Tokens.danger(this.dk()))
+            Button($r('app.string.action_retry')).onClick(() => { appStore.reconcileBackground(); })
+          }
+        }.padding(16).width('100%').backgroundColor(Tokens.cardBg(this.dk())).borderRadius(Tokens.RADIUS_LG)
+
+        Column({ space: 10 }) {
+          Row({ space: 8 }) {
+            Text($r('app.string.privacy_flow_sync_title')).fontColor(Tokens.ink(this.dk())).layoutWeight(1)
+            Toggle({ type: ToggleType.Switch, isOn: appStore.settings.deviceSyncEnabled })
+              .enabled(!this.saving).accessibilityText($r('app.string.privacy_flow_sync_title'))
+              .onChange((enabled: boolean) => { this.switchSync(enabled); })
+          }
+          Text($r('app.string.privacy_flow_sync_body')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.subInk(this.dk()))
+          if (appStore.settings.deviceSyncEnabled && appStore.syncUnavailable) {
+            Text($r('app.string.sync_waiting')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.danger(this.dk()))
+            Button($r('app.string.action_retry')).onClick(() => { appStore.retrySync(); })
+          }
+        }.width('100%').alignItems(HorizontalAlign.Start).padding(16)
+          .backgroundColor(Tokens.cardBg(this.dk())).borderRadius(Tokens.RADIUS_LG)
 
         // ── 更多（入口页）──
         Column() {
@@ -168,8 +288,9 @@ export struct SettingsPage {
         .backgroundColor(Tokens.cardBg(this.dk()))
         .borderRadius(Tokens.RADIUS_LG)
       }
-      .padding({ top: 44, left: 16, right: 16, bottom: 108 })
+      .padding({ top: 24, left: 16, right: 16, bottom: 108 })
       .width('100%')
+      .constraintSize({ maxWidth: 760 })
     }
     .width('100%')
     .height('100%')
@@ -192,7 +313,7 @@ export struct SettingsPage {
               this.openKeyDialog();
               return;
             }
-            appStore.updateSettings({ sourceId: src.id });
+            this.saveSettings({ sourceId: src.id });
           })
       }, (src: WeatherSource) => src.id)
     }
@@ -204,12 +325,12 @@ export struct SettingsPage {
       MenuItem({ content: $r('app.string.unit_celsius') })
         .selected(appStore.settings.temperatureUnit === TemperatureUnit.CELSIUS)
         .onClick(() => {
-          appStore.updateSettings({ temperatureUnit: TemperatureUnit.CELSIUS });
+          this.saveSettings({ temperatureUnit: TemperatureUnit.CELSIUS });
         })
       MenuItem({ content: $r('app.string.unit_fahrenheit') })
         .selected(appStore.settings.temperatureUnit === TemperatureUnit.FAHRENHEIT)
         .onClick(() => {
-          appStore.updateSettings({ temperatureUnit: TemperatureUnit.FAHRENHEIT });
+          this.saveSettings({ temperatureUnit: TemperatureUnit.FAHRENHEIT });
         })
     }
   }
@@ -220,17 +341,17 @@ export struct SettingsPage {
       MenuItem({ content: $r('app.string.settings_theme_auto') })
         .selected(appStore.settings.theme === ThemeMode.AUTO)
         .onClick(() => {
-          appStore.updateSettings({ theme: ThemeMode.AUTO });
+          this.saveSettings({ theme: ThemeMode.AUTO });
         })
       MenuItem({ content: $r('app.string.settings_theme_light') })
         .selected(appStore.settings.theme === ThemeMode.LIGHT)
         .onClick(() => {
-          appStore.updateSettings({ theme: ThemeMode.LIGHT });
+          this.saveSettings({ theme: ThemeMode.LIGHT });
         })
       MenuItem({ content: $r('app.string.settings_theme_dark') })
         .selected(appStore.settings.theme === ThemeMode.DARK)
         .onClick(() => {
-          appStore.updateSettings({ theme: ThemeMode.DARK });
+          this.saveSettings({ theme: ThemeMode.DARK });
         })
     }
   }
@@ -241,22 +362,22 @@ export struct SettingsPage {
       MenuItem({ content: $r('app.string.material_auto') })
         .selected(appStore.settings.materialLevel === MaterialTier.AUTO)
         .onClick(() => {
-          appStore.updateSettings({ materialLevel: MaterialTier.AUTO });
+          this.saveSettings({ materialLevel: MaterialTier.AUTO });
         })
       MenuItem({ content: $r('app.string.material_exquisite') })
         .selected(appStore.settings.materialLevel === MaterialTier.EXQUISITE)
         .onClick(() => {
-          appStore.updateSettings({ materialLevel: MaterialTier.EXQUISITE });
+          this.saveSettings({ materialLevel: MaterialTier.EXQUISITE });
         })
       MenuItem({ content: $r('app.string.material_gentle') })
         .selected(appStore.settings.materialLevel === MaterialTier.GENTLE)
         .onClick(() => {
-          appStore.updateSettings({ materialLevel: MaterialTier.GENTLE });
+          this.saveSettings({ materialLevel: MaterialTier.GENTLE });
         })
       MenuItem({ content: $r('app.string.material_smooth') })
         .selected(appStore.settings.materialLevel === MaterialTier.SMOOTH)
         .onClick(() => {
-          appStore.updateSettings({ materialLevel: MaterialTier.SMOOTH });
+          this.saveSettings({ materialLevel: MaterialTier.SMOOTH });
         })
     }
   }
@@ -362,92 +483,5 @@ export struct SettingsPage {
       default:
         return $r('app.string.settings_language_system');
     }
-  }
-}
-
-/**
- * 和风天气 API Key 配置弹窗。
- */
-@CustomDialog
-struct QWeatherKeyDialog {
-  controller?: CustomDialogController;
-  @State input: string = '';
-  @State verifying: boolean = false;
-
-  private close(): void {
-    if (this.controller) {
-      this.controller.close();
-    }
-  }
-
-  private async save(): Promise<void> {
-    const key: string = this.input.trim();
-    if (key.length === 0) {
-      promptAction.showToast({ message: $r('app.string.qweather_key_empty') });
-      return;
-    }
-    this.verifying = true;
-    const ok: boolean = await QWeatherSource.verify(key);
-    this.verifying = false;
-    if (!ok) {
-      promptAction.showToast({ message: $r('app.string.qweather_key_invalid') });
-      return;
-    }
-    await appStore.updateSettings({ qweatherApiKey: key });
-    promptAction.showToast({ message: $r('app.string.qweather_key_saved') });
-    this.close();
-  }
-
-  private async clear(): Promise<void> {
-    await appStore.updateSettings({ qweatherApiKey: '' });
-    promptAction.showToast({ message: $r('app.string.qweather_key_cleared') });
-    this.close();
-  }
-
-  build() {
-    Column({ space: 12 }) {
-      Text($r('app.string.qweather_key_dialog_title'))
-        .fontSize(18)
-        .fontWeight(FontWeight.Medium)
-        .width('100%')
-
-      Text($r('app.string.qweather_key_dialog_desc'))
-        .fontSize(13)
-        .fontColor('#595959')
-        .lineHeight(19)
-        .width('100%')
-
-      TextInput({ placeholder: $r('app.string.qweather_key_hint'), text: this.input })
-        .type(InputType.Password)
-        .onChange((v: string) => {
-          this.input = v;
-        })
-        .width('100%')
-
-      Row({ space: 8 }) {
-        if (appStore.settings.qweatherApiKey.length > 0) {
-          Button($r('app.string.action_clear'))
-            .layoutWeight(1)
-            .onClick(() => {
-              this.clear();
-            })
-        }
-        Button($r('app.string.action_cancel'))
-          .layoutWeight(1)
-          .onClick(() => {
-            this.close();
-          })
-        Button($r('app.string.action_save'))
-          .layoutWeight(1)
-          .enabled(!this.verifying)
-          .onClick(() => {
-            this.save();
-          })
-      }
-      .width('100%')
-    }
-    .padding(20)
-    .width('100%')
-    .alignItems(HorizontalAlign.Start)
   }
 }

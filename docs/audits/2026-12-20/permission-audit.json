@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T01:39:03.368Z",
-  "scope": "entry and watch module permission declarations, network dependency, and location runtime requests",
+  "generatedAt": "2026-12-20T12:01:05.204Z",
+  "scope": "entry and watch module permission declarations, network dependency, and runtime location and device sync requests",
   "status": "pass",
   "modules": [
     {
@@ -11,11 +11,13 @@
       "declared": [
         "ohos.permission.INTERNET",
         "ohos.permission.LOCATION",
-        "ohos.permission.APPROXIMATELY_LOCATION"
+        "ohos.permission.APPROXIMATELY_LOCATION",
+        "ohos.permission.DISTRIBUTED_DATASYNC"
       ],
       "requestedAtRuntime": [
         "ohos.permission.APPROXIMATELY_LOCATION",
-        "ohos.permission.LOCATION"
+        "ohos.permission.LOCATION",
+        "ohos.permission.DISTRIBUTED_DATASYNC"
       ],
       "checks": [
         {
@@ -23,6 +25,16 @@
           "kind": "normal",
           "result": "pass",
           "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        },
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "usedScene",
+          "result": "pass",
+          "abilities": [
+            "EntryAbility",
+            "WeatherFormAbility",
+            "WeatherRefreshAbility"
+          ]
         },
         {
           "permission": "ohos.permission.LOCATION",
@@ -33,6 +45,13 @@
         },
         {
           "permission": "ohos.permission.APPROXIMATELY_LOCATION",
+          "kind": "runtime",
+          "declared": true,
+          "requestedAtRuntime": true,
+          "result": "pass"
+        },
+        {
+          "permission": "ohos.permission.DISTRIBUTED_DATASYNC",
           "kind": "runtime",
           "declared": true,
           "requestedAtRuntime": true,
@@ -55,6 +74,14 @@
           "kind": "normal",
           "result": "pass",
           "evidence": "Module imports data, whose sources create NetworkKit HTTP clients."
+        },
+        {
+          "permission": "ohos.permission.INTERNET",
+          "kind": "usedScene",
+          "result": "pass",
+          "abilities": [
+            "WatchAbility"
+          ]
         }
       ],
       "review": []

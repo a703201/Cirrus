@@ -475,6 +475,12 @@
       "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
     },
     {
+      "TASK_NAME": "default@MoveCangjieLibs",
+      "GROUP": "",
+      "DESCRIPTION": "Move cangjie har libs.",
+      "SOURCE_PLUGIN_ID": ""
+    },
+    {
       "TASK_NAME": "tasks",
       "GROUP": "Help",
       "DESCRIPTION": "Displays the tasks of the HvigorCoreNode.",
@@ -490,6 +496,12 @@
       "TASK_NAME": "init",
       "GROUP": "Sync",
       "DESCRIPTION": "Sync and refresh project",
+      "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
+    },
+    {
+      "TASK_NAME": "default@DoNativeStrip",
+      "GROUP": "Native",
+      "DESCRIPTION": "Strip .so files to decrease size.",
       "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
     }
   ],
@@ -2029,6 +2041,12 @@
       "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
     },
     {
+      "TASK_NAME": "default@MoveCangjieLibs",
+      "GROUP": "",
+      "DESCRIPTION": "Move cangjie har libs.",
+      "SOURCE_PLUGIN_ID": ""
+    },
+    {
       "TASK_NAME": "tasks",
       "GROUP": "Help",
       "DESCRIPTION": "Displays the tasks of the HvigorCoreNode.",
@@ -2044,6 +2062,12 @@
       "TASK_NAME": "init",
       "GROUP": "Sync",
       "DESCRIPTION": "Sync and refresh project",
+      "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
+    },
+    {
+      "TASK_NAME": "default@DoNativeStrip",
+      "GROUP": "Native",
+      "DESCRIPTION": "Strip .so files to decrease size.",
       "SOURCE_PLUGIN_ID": "hvigor-ohos-plugin"
     }
   ],

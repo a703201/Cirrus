@@ -30,8 +30,17 @@ export interface AppSettings {
   language: string;
   /** 沉浸光感材质档位。 */
   materialLevel: MaterialTier;
-  /** 和风天气 API Key：由用户自填，仅本机持久化（个人开发者场景）。 */
+  /** 旧版和风 API Key，升级设置时保留，仅本机持久化。 */
   qweatherApiKey: string;
+  /** 账号专属和风 API Host，空值时继续保留旧版连接方式。 */
+  qweatherApiHost: string;
+  /** 用户提供的短期访问令牌，仅本机持久化，不同步。 */
+  qweatherAccessToken: string;
+  /** Local start of a six-hour delivery window. -1 disables the daily digest. */
+  summaryHour: number;
+  alertNotifications: boolean;
+  reduceMotion: boolean;
+  deviceSyncEnabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -40,7 +49,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: ThemeMode.AUTO,
   language: 'system',
   materialLevel: MaterialTier.AUTO,
-  qweatherApiKey: ''
+  qweatherApiKey: '',
+  qweatherApiHost: '',
+  qweatherAccessToken: '',
+  summaryHour: -1,
+  alertNotifications: false,
+  reduceMotion: false,
+  deviceSyncEnabled: false
 };
 
 /**
